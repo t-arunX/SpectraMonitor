@@ -13,6 +13,8 @@ import {
   MessageSquare,
   Plus,
   Calendar,
+  ChevronDown,
+  ChevronRight,
 } from "lucide-react";
 import { analyzeLogs, summarizeLogs } from "../../services/geminiService";
 import { apiClient } from "../../services/apiClient";
@@ -58,48 +60,8 @@ const LogViewer: React.FC<LogViewerProps> = ({
 
   const [logsError, setlogsError] = useState<string>(``);
 
-  // Fetch Logs
-  // useEffect(() => {
-  //   let active = true;
-
-  //   const fetchLogs = async () => {
-  //     try {
-  //       const newLogs = await apiClient.getLogs(deviceId);
-  //       if (active) setLogs(newLogs);
-  //       setisLoading(false);
-  //     } catch (e) {
-  //       console.error("Failed to load logs", e);
-  //     }
-  //   };
-
-  //   fetchLogs();
-
-  //   // const interval = setInterval(() => {
-  //   //   if (!isPaused) fetchLogs();
-  //   // }, 5000);
-
-  //   return () => {
-  //     active = false;
-  //     // clearInterval(interval);
-  //   };
-  // }, [deviceId, isPaused]);
-
   // Auto-scroll
   const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = bottomRef.current;
-    if (!el) return;
-
-    const onScroll = () => {
-      if (el.scrollTop + el.clientHeight >= el.scrollHeight - 10) {
-        console.log("Reached bottom!");
-      }
-    };
-
-    el.addEventListener("scroll", onScroll);
-    return () => el.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -107,19 +69,18 @@ const LogViewer: React.FC<LogViewerProps> = ({
     const el = containerRef.current;
 
     const isAtBottom =
-      el.scrollHeight - el.scrollTop - el.clientHeight < 50; // threshold
+      el.scrollHeight - el.scrollTop - el.clientHeight < 100; // threshold
 
     if (!isPaused && isAtBottom) {
       el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
     }
   }, [logs, isPaused]);
 
-  console.log("Rendered LogViewer with logs:", logs);
-
   const filteredLogs: LogEntry[] = logs.filter((log) => {
+    const logMessage = typeof log.data === 'object' ? JSON.stringify(log.data) : log.data;
     const matchesText =
       !filter.trim() ||
-      log.data?.toLowerCase().includes(filter.toLowerCase()) ||
+      logMessage?.toLowerCase().includes(filter.toLowerCase()) ||
       log.tag?.toLowerCase().includes(filter.toLowerCase());
 
     const matchesLevel =
@@ -159,22 +120,22 @@ const LogViewer: React.FC<LogViewerProps> = ({
   const getLevelBadge = (level: string) => {
     return {
       error:
-        "border-red-500/60 bg-red-100 dark:bg-red-500/10 text-red-800 dark:text-red-300",
+        "border-red-500/60 bg-red-500/10 text-red-500",
       warn:
-        "border-yellow-400/60 bg-yellow-100 dark:bg-yellow-400/10 text-yellow-800 dark:text-yellow-200",
+        "border-yellow-400/60 bg-yellow-400/10 text-yellow-400",
       info:
-        "border-sky-400/60 bg-sky-100 dark:bg-sky-400/10 text-sky-800 dark:text-sky-200",
+        "border-sky-400/60 bg-sky-400/10 text-sky-400",
       debug:
-        "border-slate-500/60 bg-slate-200 dark:bg-slate-500/10 text-slate-800 dark:text-slate-200",
+        "border-slate-500/60 bg-slate-500/10 text-slate-400",
     }[level] ?? "border-slate-300 bg-slate-200 dark:bg-slate-600/20";
   };
 
   const getLevelColor = (level: string) => {
     return {
-      error: "text-red-700 dark:text-red-400",
-      warn: "text-yellow-700 dark:text-yellow-400",
-      info: "text-sky-700 dark:text-sky-400",
-      debug: "text-slate-700 dark:text-slate-400",
+      error: "text-red-500",
+      warn: "text-yellow-500",
+      info: "text-sky-500",
+      debug: "text-slate-500",
     }[level];
   };
 
@@ -182,7 +143,6 @@ const LogViewer: React.FC<LogViewerProps> = ({
     navigator.clipboard.writeText(JSON.stringify(log, null, 2)).catch(() => { });
   };
 
-  /// simple dialog to show not implemented
   const showNotImplementedDialog = (message = "This feature is not yet implemented.") => {
     alert(message);
   };
@@ -191,29 +151,21 @@ const LogViewer: React.FC<LogViewerProps> = ({
     try {
       setactiveSessionId(sessionId);
       function fixBrokenLogJson(line: string) {
-        // Remove control chars (safe)
         line = line.replace(/[\x00-\x1F\x7F]/g, "");
-
-        // Fix the broken "message" + "stackTrace" merge
-        // Replace:  stackTrace":"   that appears INSIDE message
         line = line.replace(
           /"message":"(.*)"stackTrace":"(.*)","tag"/,
           (match, message, stack, tag) => {
-            // Rebuild proper JSON sections
             const fixedMessage = message.replace(/"/g, '\\"');
             const fixedStack = stack.replace(/"/g, '\\"');
-
             return `"message":"${fixedMessage}","stackTrace":"${fixedStack}","tag"`;
           }
         );
-
         return JSON.parse(line);
       }
 
       setLogs([]);
       setisLoading(true);
       const logsBySession = await apiClient.getLogsBySessionId(sessionId);
-      console.log("Fetched session:", logsBySession);
       if (typeof logsBySession === "string") {
         setlogsError(logsBySession as string);
       } else {
@@ -231,12 +183,9 @@ const LogViewer: React.FC<LogViewerProps> = ({
             isAnomaly: log.isAnomaly,
           };
         });
-
-        // setLogs(Array.isArray(newSession.data) ? newSession.data : []);
         setLogs(parsedData);
         setlogsError(``);
       }
-
     } catch (e) {
       console.error("Failed to load session logs", e);
       showNotImplementedDialog("Something went wrong");
@@ -245,43 +194,34 @@ const LogViewer: React.FC<LogViewerProps> = ({
     }
   };
 
-
   return (
-    <div className="flex h-full">
-      <div className="relative flex flex-col h-full">
-        <SessionSidebar deviceId={deviceId} onSelect={fetchLogs} onNewSession={() => {
-
-        }} />
-      </div>
-      <div className="relative flex flex-col w-[calc(100%-280px)] h-full 
-      bg-white dark:bg-slate-950 
+    <div className="flex h-full gap-4 bg-slate-100 dark:bg-slate-950 p-4 font-sans">
+      <SessionSidebar deviceId={deviceId} onSelect={fetchLogs} onNewSession={() => { }} />
+      <div className="relative flex flex-col flex-1 h-full bg-white dark:bg-slate-900 
       text-slate-800 dark:text-slate-200 
-      border border-slate-300 dark:border-slate-800 
-      rounded-lg shadow-sm overflow-hidden">
+      border border-slate-200 dark:border-slate-800 
+      rounded-xl shadow-lg shadow-slate-300/20 dark:shadow-black/20 overflow-hidden">
 
-        {/* Clear confirmation */}
         {showClearConfirm && (
           <div className="absolute inset-0 z-40 bg-black/50 flex items-center justify-center backdrop-blur-sm">
             <div className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-300 dark:border-slate-700 w-[320px] shadow-xl">
               <div className="w-12 h-12 bg-red-100 dark:bg-red-500/20 text-red-600 dark:text-red-300 rounded-full mx-auto flex items-center justify-center mb-4">
                 <Trash2 size={24} />
               </div>
-
               <h3 className="text-lg font-semibold text-center">Clear All Logs?</h3>
-              <p className="text-xs text-slate-600 dark:text-slate-400 text-center mt-2">
+              <p className="text-sm text-slate-600 dark:text-slate-400 text-center mt-2">
                 This action cannot be undone.
               </p>
-
-              <div className="flex justify-center gap-4 mt-5">
+              <div className="flex justify-center gap-4 mt-6">
                 <button
                   onClick={() => setShowClearConfirm(false)}
-                  className="px-4 py-2 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+                  className="px-4 py-2 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 w-24"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={confirmClear}
-                  className="px-4 py-2 rounded-lg bg-red-600 text-white hover:bg-red-700"
+                  className="px-4 py-2 rounded-lg bg-red-600 text-white hover:bg-red-700 w-24"
                 >
                   Clear
                 </button>
@@ -290,41 +230,35 @@ const LogViewer: React.FC<LogViewerProps> = ({
           </div>
         )}
 
-        {/* Toolbar */}
-        <div className="flex items-center justify-between px-2 py-2 
-        bg-slate-100 dark:bg-slate-950 
-        border-b border-slate-300 dark:border-slate-800">
+        <div className="flex items-center justify-between px-4 py-2 
+        bg-slate-50/50 dark:bg-slate-950/50 
+        border-b border-slate-200 dark:border-slate-800">
 
-          {/* Left controls */}
           <div className="flex items-center gap-2">
-
-            {/* Search */}
             <div className="relative">
-              <Search className="absolute left-2 top-1.5 w-4 h-4 text-slate-500" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
               <input
                 type="text"
                 placeholder="Filter logs…"
-                className="bg-white dark:bg-slate-900 
+                className="bg-white dark:bg-slate-800/50 
                 text-slate-700 dark:text-slate-200
                 border border-slate-300 dark:border-slate-700 
                 placeholder:text-slate-400 dark:placeholder:text-slate-500 
-                text-xs pl-7 pr-2 py-1.5 rounded-md
-                w-52 md:w-64"
+                text-sm pl-9 pr-3 py-1.5 rounded-lg
+                w-52 md:w-64 focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 outline-none transition"
                 value={filter}
                 onChange={(e) => setFilter(e.target.value)}
               />
             </div>
-
-            {/* Level chips */}
-            <div className="hidden md:flex items-center gap-1">
+            <div className="hidden md:flex items-center gap-1 p-1 bg-slate-200 dark:bg-slate-800/60 rounded-lg">
               {["all", "error", "warn", "info", "debug"].map((lf) => (
                 <button
                   key={lf}
                   onClick={() => setLevelFilter(lf as any)}
-                  className={`px-2 py-0.5 rounded-full text-[11px] border transition-colors
+                  className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors
                   ${levelFilter === lf
-                      ? "bg-white dark:bg-slate-700 text-slate-900 dark:text-white border-slate-400 dark:border-slate-600"
-                      : "bg-slate-200 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-600 hover:bg-slate-300 dark:hover:bg-slate-800"
+                      ? "bg-white dark:bg-slate-700 text-indigo-600 dark:text-white shadow-sm"
+                      : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/50"
                     }
                 `}
                 >
@@ -332,294 +266,218 @@ const LogViewer: React.FC<LogViewerProps> = ({
                 </button>
               ))}
             </div>
+          </div>
 
-            {/* Clear */}
-            <button
-              onClick={() => setShowClearConfirm(true)}
-              className="px-3 py-1 bg-red-100 dark:bg-red-500/10
-              text-red-700 dark:text-red-400
-              hover:bg-red-200 dark:hover:bg-red-500
-              hover:text-red-900 dark:hover:text-white
-              rounded text-xs flex items-center gap-1"
-            >
-              <Trash2 size={14} /> Clear
-            </button>
-
-            {/* Pause / Live */}
+          <div className="flex items-center gap-2">
             <button
               onClick={() => setPaused(!isPaused)}
-              className={`px-2 py-1 border rounded text-xs flex items-center gap-1 transition-colors
+              className={`px-3 py-1.5 border rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors
               ${isPaused
-                  ? "text-yellow-700 dark:text-yellow-300 bg-yellow-200 dark:bg-yellow-500/10 border-yellow-400/40"
-                  : "text-emerald-700 dark:text-emerald-300 bg-emerald-200 dark:bg-emerald-500/10 border-emerald-500/40"
+                  ? "text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-500/10 border-amber-300 dark:border-amber-500/30"
+                  : "text-green-700 dark:text-green-300 bg-green-100 dark:bg-green-500/10 border-green-300 dark:border-green-500/30"
                 }
             `}
             >
               {isPaused ? <Pause size={14} /> : <Play size={14} />}
               {isPaused ? "Paused" : "Live"}
             </button>
-          </div>
-
-          {/* Right controls */}
-          <div className="flex items-center gap-2">
-            <span className="text-[11px] text-slate-600 dark:text-slate-500">
-              {logs.length} events
-            </span>
-
+            <button
+              onClick={() => setShowClearConfirm(true)}
+              className="px-3 py-1.5 bg-red-100 dark:bg-red-500/10
+              text-red-700 dark:text-red-300
+              hover:bg-red-200 dark:hover:bg-red-500/20
+              rounded-lg text-xs flex items-center gap-1.5 font-semibold"
+            >
+              <Trash2 size={14} /> Clear
+            </button>
+            <div className="w-px h-6 bg-slate-300 dark:bg-slate-700 mx-1"></div>
             <button
               onClick={handleSummarize}
-              className="flex items-center gap-1 px-3 py-1 bg-slate-700 hover:bg-slate-600 text-white text-xs rounded"
+              disabled={isSummarizing || logs.length === 0}
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-white text-xs rounded-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <FileText size={14} /> Summary
             </button>
-
-            <button
+            {/* <button
               onClick={handleAnalyze}
-              className="flex items-center gap-1 px-3 py-1 bg-indigo-600 hover:bg-indigo-500 text-white text-xs rounded"
+              disabled={isAnalyzing || logs.length === 0}
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs rounded-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <BrainCircuit size={14} /> AI
-            </button>
+            </button> */}
           </div>
         </div>
 
-        {/* Summary Panel */}
         {summary && (
-          <div className="p-3 bg-slate-100 dark:bg-slate-900/50 border-b border-slate-300 dark:border-slate-800 text-xs max-h-40 overflow-y-auto">
-            <div className="flex justify-between mb-1">
-              <h4 className="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1">
+          <div className="p-3 bg-slate-100 dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800 text-sm max-h-48 overflow-y-auto">
+            <div className="flex justify-between items-center mb-1">
+              <h4 className="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                 <FileText size={14} /> Summary
               </h4>
               <button
                 onClick={() => setSummary(null)}
                 className="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white"
               >
-                ×
+                <X size={16} />
               </button>
             </div>
-            <pre className="whitespace-pre-wrap font-mono text-[11px] text-slate-700 dark:text-slate-300">
+            <pre className="whitespace-pre-wrap font-mono text-xs text-slate-700 dark:text-slate-300">
               {summary}
             </pre>
           </div>
         )}
 
-        {/* AI Panel */}
         {aiAnalysis && (
-          <div className="p-3 bg-indigo-100 dark:bg-indigo-950/40 border-b border-indigo-300 dark:border-indigo-500/30 text-xs max-h-40 overflow-y-auto">
-            <div className="flex justify-between mb-1">
-              <h4 className="font-semibold text-indigo-800 dark:text-indigo-200 flex items-center gap-1">
+          <div className="p-3 bg-indigo-50 dark:bg-indigo-950/40 border-b border-indigo-200 dark:border-indigo-500/30 text-sm max-h-48 overflow-y-auto">
+            <div className="flex justify-between items-center mb-1">
+              <h4 className="font-semibold text-indigo-800 dark:text-indigo-200 flex items-center gap-1.5">
                 <BrainCircuit size={14} /> AI Analysis
               </h4>
               <button
                 onClick={() => setAiAnalysis(null)}
                 className="text-indigo-600 dark:text-indigo-300 hover:text-indigo-800 dark:hover:text-white"
               >
-                ×
+                <X size={16} />
               </button>
             </div>
-            <pre className="whitespace-pre-wrap font-mono text-[11px] text-indigo-700 dark:text-indigo-200">
+            <pre className="whitespace-pre-wrap font-mono text-xs text-indigo-700 dark:text-indigo-200">
               {aiAnalysis}
             </pre>
           </div>
         )}
 
-
-        {/* Skeleton Loader (fade out when done) */}
-        <div className="relative w-full h-full">
-
-          {/* YOUR REAL CONTENT */}
-          <div
-            className={`
-      transition-opacity duration-500
-      ${isLoading ? "opacity-00" : "opacity-100"}`}
-          >
-            {/* Logs List */}
-            <div className="flex-1 overflow-y-auto p-2 font-mono text-[11px]">
-
-              {filteredLogs.map((log) => (
-                <div
-                  key={log.id}
-                  onClick={() => setSelectedLog(log)}
-                  className="flex items-start gap-2 px-2 py-1 rounded cursor-pointer
-              hover:bg-slate-200 dark:hover:bg-slate-800/60 transition-colors"
-                >
-                  {/* Timestamp */}
-                  <span className="text-slate-600 dark:text-slate-500 min-w-[50px]">
-                    {/* with date and time */}
-                    {new Date(log.timestamp).toLocaleTimeString()}
-                  </span>
-
-                  {/* Level */}
-                  <span
-                    className={`min-w-[30px] text-center uppercase font-semibold text-[10px] border rounded-full px-1 ${getLevelBadge(
-                      log.level || "debug"
-                    )}`}
-                  >
-                    {log.level || "debug"}
-                  </span>
-
-
-                  {/* Tag */}
-                  {log.tag && (
-                    <span className="text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 rounded px-1 text-[10px]">
-                      {log.tag}
-                    </span>
-                  )}
-
-                  {/* Message */}
-                  <span className="text-slate-800 dark:text-slate-100 break-all flex-1">
-                    {log.data}
-                  </span>
-                </div>
-              ))}
-
-              {logsError.length === 0 && filteredLogs.length === 0 && (
-                <div className="text-center text-slate-600 dark:text-slate-500 mt-10 text-xs">
-                  No logs match the filters
-                </div>
-              )}
-
-              {logsError.length > 0 && (
-                <div className="flex flex-col h-full items-center justify-center mt-10 text-center px-4 animate-fade-in">
-
-                  {/* Illustration */}
-                  <img
-                    src="https://cdn-icons-png.flaticon.com/512/748/748122.png"
-                    alt="Error"
-                    className="w-12 h-12 opacity-70 dark:invert mb-3"
-                  />
-
-                  {/* Title */}
-                  <h3 className="text-sm font-semibold text-red-600 dark:text-red-400">
-                    Something went wrong
-                  </h3>
-
-                  {/* Error Message */}
-                  <pre className="text-[14px] text-slate-300 dark:text-slate-400 mt-2 max-w-s">
-                    {logsError}
-                  </pre>
-
-                  {/* Retry button (optional) */}
-                  <button
-                    onClick={() => {
-                      fetchLogs(activeSessionId);
-                    }}
-                    className="mt-4 px-4 py-1.5 text-xs bg-slate-200 dark:bg-slate-800 
-                 hover:bg-slate-300 dark:hover:bg-slate-700 
-                 rounded-md text-slate-700 dark:text-slate-300"
-                  >
-                    Retry
-                  </button>
-
-                </div>
-              )}
-              <div ref={bottomRef} />
-            </div>
-          </div>
-
-          {/* SKELETON OVERLAY */}
-          <div
-            className={`
-      absolute inset-0 transition-opacity duration-500
-      ${isLoading ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}
-    `}
-          >
-            <div className="flex flex-col h-full bg-white dark:bg-slate-950 
-                    border border-slate-200 dark:border-slate-800 
-                    rounded-lg shadow-sm p-4 space-y-4">
-
-              {/* HEADER skeleton */}
-              <div className="flex items-center justify-between">
-                <div className="flex gap-2">
-                  <div className="h-8 w-24 rounded bg-slate-300 dark:bg-slate-700 animate-pulse" />
-                  <div className="h-8 w-20 rounded bg-slate-300 dark:bg-slate-700 animate-pulse delay-75" />
-                </div>
-                <div className="h-8 w-24 rounded bg-slate-300 dark:bg-slate-700 animate-pulse delay-100" />
-              </div>
-
-              {/* BODY skeleton */}
-              <div className="space-y-2 overflow-auto flex-1 pr-1">
-                {Array.from({ length: 35 }).map((_, i) => (
-                  <div
-                    key={i}
-                    className="h-3 w-full rounded bg-slate-300 dark:bg-slate-700 animate-pulse"
-                    style={{ animationDelay: `${(i % 5) * 80}ms` }}
-                  />
+        {isLoading &&
+          (<div className="flex-1 overflow-hidden">
+            <div className="flex flex-col h-full p-4 space-y-4">
+              <div className="space-y-2.5 animate-pulse">
+                {Array.from({ length: 20 }).map((_, i) => (
+                  <div key={i} className="flex items-center w-full space-x-2">
+                    <div className="h-2.5 bg-gray-200 rounded-full dark:bg-gray-700 w-32"></div>
+                    <div className="h-2.5 bg-gray-300 rounded-full dark:bg-gray-600 w-24"></div>
+                    <div className="h-2.5 bg-gray-300 rounded-full dark:bg-gray-600 w-full"></div>
+                  </div>
                 ))}
               </div>
-
-              {/* FOOTER skeleton */}
-              <div className="h-6 w-1/2 mx-auto rounded bg-slate-300 dark:bg-slate-700 animate-pulse delay-150 opacity-70" />
             </div>
-          </div>
+          </div>)
+        }
 
+        <div ref={containerRef} className="flex-1 overflow-y-auto font-mono text-xs p-2">
+          {!isLoading && filteredLogs.map((log) => (
+            <div
+              key={log.id}
+              onClick={() => setSelectedLog(log)}
+              className="grid grid-cols-[auto_auto_auto_1fr] items-start gap-x-3 px-2 py-1.5 rounded-lg cursor-pointer
+              hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors"
+            >
+              <span className="text-slate-500 dark:text-slate-500 whitespace-nowrap">
+                {new Date(log.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+              </span>
+              <span
+                className={`min-w-[40px] text-center uppercase font-bold text-[10px] border rounded-full px-1.5 py-0.5 ${getLevelBadge(
+                  log.level || "debug"
+                )}`}
+              >
+                {log.level || "debug"}
+              </span>
+              {log.tag && (
+                <span className="text-slate-600 dark:text-slate-400 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 rounded-md px-1.5 py-0.5 text-[10px] font-semibold">
+                  {log.tag}
+                </span>
+              )}
+              {!log.tag && <span />}
+              <span className="text-slate-800 dark:text-slate-200 break-words whitespace-pre-wrap">
+                {typeof log.data === 'object' ? JSON.stringify(log.data) : log.data}
+              </span>
+            </div>
+          ))}
+
+          {!isLoading && logsError.length === 0 && filteredLogs.length === 0 && (
+            <div className="flex flex-col items-center justify-center h-full text-center text-slate-500 dark:text-slate-400">
+              <MessageSquare size={40} className="mb-4 opacity-50" />
+              <h3 className="text-lg font-semibold">No Logs Found</h3>
+              <p className="text-sm">No logs match the current filters, or the session is empty.</p>
+            </div>
+          )}
+
+          {!isLoading && logsError.length > 0 && (
+            <div className="flex flex-col h-full items-center justify-center text-center px-4 animate-fade-in">
+              <img
+                src="https://cdn-icons-png.flaticon.com/512/748/748122.png"
+                alt="Error"
+                className="w-16 h-16 opacity-70 dark:invert mb-4"
+              />
+              <h3 className="text-lg font-semibold text-red-600 dark:text-red-400">
+                Something went wrong
+              </h3>
+              <pre className="text-sm text-slate-600 dark:text-slate-400 mt-2 max-w-md bg-slate-100 dark:bg-slate-800 p-3 rounded-lg">
+                {logsError}
+              </pre>
+              <button
+                onClick={() => {
+                  fetchLogs(activeSessionId);
+                }}
+                className="mt-6 px-4 py-2 text-sm bg-indigo-600 text-white
+                 hover:bg-indigo-700
+                 rounded-lg"
+              >
+                Retry
+              </button>
+            </div>
+          )}
+          <div ref={bottomRef} />
         </div>
 
-
-
-
-
-        {/* Slide-in detail panel */}
         {selectedLog && (
-          <div className="absolute inset-y-0 right-0 w-full sm:w-[400px] bg-white dark:bg-slate-950 border-l border-slate-300 dark:border-slate-800 shadow-xl flex flex-col">
-
-            <div className="flex items-center justify-between px-3 py-2 border-b border-slate-300 dark:border-slate-800 bg-slate-200 dark:bg-slate-900">
+          <div className="absolute inset-y-0 right-0 w-full md:w-[450px] lg:w-[550px] bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900/80">
               <div className="flex items-center gap-2">
-                <Info className="w-4 h-4 text-sky-600 dark:text-sky-400" />
-                <span className="text-sm font-semibold">Log Details</span>
+                <Info className="w-5 h-5 text-sky-600 dark:text-sky-400" />
+                <span className="text-md font-semibold">Log Details</span>
               </div>
               <button
                 onClick={() => setSelectedLog(null)}
-                className="text-slate-700 dark:text-slate-400 hover:text-black dark:hover:text-white"
+                className="text-slate-600 dark:text-slate-400 hover:text-black dark:hover:text-white p-1 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800"
               >
-                <X size={16} />
+                <X size={18} />
               </button>
             </div>
 
-            <div className="p-3 flex-1 overflow-y-auto text-[11px] space-y-3">
-
-              <DetailRow label="Timestamp" value={selectedLog.timestamp} />
-
+            <div className="p-4 flex-1 overflow-y-auto text-sm space-y-4">
+              <DetailRow label="Timestamp" value={new Date(selectedLog.timestamp).toLocaleString()} />
               <DetailRow
                 label="Level"
-                value={selectedLog.level}
-                valueClass={getLevelColor(selectedLog.level)}
+                value={selectedLog.level.toUpperCase()}
+                valueClass={`${getLevelColor(selectedLog.level)} font-bold`}
               />
-
               {selectedLog.tag && (
                 <DetailRow label="Tag" value={selectedLog.tag} />
               )}
-
-              {/* Message */}
               <div>
-                <span className="text-slate-600 dark:text-slate-400 block mb-1">
+                <span className="text-slate-500 dark:text-slate-400 block mb-1 font-semibold">
                   Message
                 </span>
-                <pre className="bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded p-2 text-[11px] text-slate-800 dark:text-slate-100 whitespace-pre-wrap">
-                  {selectedLog.data}
+                <pre className="bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-3 text-xs text-slate-800 dark:text-slate-100 whitespace-pre-wrap font-mono">
+                  {typeof selectedLog.data === 'object' ? JSON.stringify(selectedLog.data, null, 2) : selectedLog.data}
                 </pre>
               </div>
-
-              {/* Raw JSON */}
               <div>
-                <span className="text-slate-600 dark:text-slate-400 block mb-1">
+                <span className="text-slate-500 dark:text-slate-400 block mb-1 font-semibold">
                   Raw JSON
                 </span>
-                <pre className="bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded p-2 text-[11px] text-slate-800 dark:text-slate-100 whitespace-pre-wrap max-h-40 overflow-auto">
+                <pre className="bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg p-3 text-xs text-slate-800 dark:text-slate-100 whitespace-pre-wrap max-h-60 overflow-auto font-mono">
                   {JSON.stringify(selectedLog, null, 2)}
                 </pre>
               </div>
             </div>
 
-            <div className="px-3 py-2 border-t border-slate-300 dark:border-slate-800 bg-slate-200 dark:bg-slate-900 flex justify-between items-center">
+            <div className="px-4 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900/80 flex justify-between items-center">
               <button
                 onClick={() => copyLogToClipboard(selectedLog)}
-                className="flex items-center gap-1 text-xs px-2 py-1 rounded bg-slate-300 dark:bg-slate-800 hover:bg-slate-400 dark:hover:bg-slate-700"
+                className="flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700"
               >
-                <Copy size={12} /> Copy
+                <Copy size={14} /> Copy JSON
               </button>
-              <span className="text-[10px] text-slate-600 dark:text-slate-500">
-                Click close to return
-              </span>
             </div>
           </div>
         )}
@@ -628,7 +486,6 @@ const LogViewer: React.FC<LogViewerProps> = ({
   );
 };
 
-// Subcomponent for cleaner detail rows
 const DetailRow = ({
   label,
   value,
@@ -638,8 +495,8 @@ const DetailRow = ({
   value: string;
   valueClass?: string;
 }) => (
-  <div className="flex justify-between">
-    <span className="text-slate-600 dark:text-slate-400">{label}</span>
+  <div className="flex justify-between items-center">
+    <span className="text-slate-500 dark:text-slate-400 font-semibold">{label}</span>
     <span className={`text-slate-800 dark:text-slate-100 ${valueClass}`}>
       {value}
     </span>
@@ -654,194 +511,99 @@ const SessionSidebar: React.FC<Props> = ({
 }) => {
 
   const [sessions, setSessions] = useState<SessionCard[]>([]);
+  const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchSessions = async () => {
       try {
-        const sessions = await apiClient.getSessions(deviceId);
-        setSessions(sessions);
+        const fetchedSessions = await apiClient.getSessions(deviceId);
+        setSessions(fetchedSessions);
+        if (fetchedSessions.length > 0) {
+          const latestSessionId = fetchedSessions[0].id;
+          setActiveSessionId(latestSessionId);
+          onSelect(latestSessionId);
+        }
       } catch (e) {
         console.error("Failed to load sessions", e);
       }
-      // Auto-scroll to active session
     }
     fetchSessions();
-  }, []);
+  }, [deviceId]);
+
+  const handleSelect = (sessionId: string) => {
+    setActiveSessionId(sessionId);
+    onSelect(sessionId);
+  }
 
   return (
-    <div className="
-        w-72 h-full bg-white dark:bg-slate-900 
-        border-r border-slate-200 dark:border-slate-800 
-        flex flex-col
-    ">
-
-      {/* Header */}
-      <div className="
-        flex items-center justify-between 
-        px-4 py-3 
-        border-b border-slate-200 dark:border-slate-800
-        bg-slate-50 dark:bg-slate-900/80
-      ">
+    <div className="w-80 h-full bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm flex flex-col">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800">
         <div className="flex items-center gap-2">
           <MessageSquare className="w-5 h-5 text-indigo-500" />
-          <span className="font-semibold text-sm">Sessions</span>
+          <span className="font-semibold text-md">Sessions</span>
         </div>
-
         <button
           onClick={onNewSession}
-          className="
-            p-1.5 rounded-md 
-            bg-slate-200/60 dark:bg-slate-800 
-            hover:bg-slate-300 dark:hover:bg-slate-700 
-            transition-colors
-          "
+          className="p-1.5 rounded-lg bg-slate-200/60 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors"
         >
           <Plus className="w-4 h-4" />
         </button>
       </div>
 
-      <div className="relative w-50 mx-2 max-w-xs">
-        <Search
-          className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 
-               text-slate-500 dark:text-slate-400 transition-colors"
-        />
-
-        <input
-          type="text"
-          placeholder="Search logs…"
-          className="
-      w-full
-      pl-9 pr-3 py-2
-      text-xs
-      bg-white dark:bg-slate-900
-      text-slate-700 dark:text-slate-200
-      border border-slate-300 dark:border-slate-700
-      rounded-lg shadow-sm
-      placeholder:text-slate-400 dark:placeholder:text-slate-500
-
-      focus:outline-none
-      focus:ring-2 focus:ring-indigo-500/50
-      dark:focus:ring-indigo-400/40
-      focus:border-indigo-500 dark:focus:border-indigo-400
-      
-      transition-all duration-300
-    "
-          onChange={(e) => console.log(e.target.value)}
-        />
-      </div>
-      <div className="flex items-center gap-5 flex-wrap mx-2 mt-3">
-
-        {/* FROM */}
-        <div className="flex items-center gap-1">
+      <div className="p-3 border-b border-slate-200 dark:border-slate-800">
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
           <input
-            type="date"
-            className="
-        h-6 px-1.5
-        text-[10px]
-        bg-white dark:bg-slate-900
-        border border-slate-300 dark:border-slate-700
-        text-slate-700 dark:text-slate-200
-        rounded
-        focus:outline-none focus:ring-1 focus:ring-indigo-500/40
-      "
+            type="text"
+            placeholder="Search sessions…"
+            className="w-full pl-9 pr-3 py-2 text-sm bg-slate-100 dark:bg-slate-800/50 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 rounded-lg placeholder:text-slate-400 dark:placeholder:text-slate-500
+            focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition"
+            onChange={(e) => console.log(e.target.value)}
           />
         </div>
-        <span className="text-[10px] text-slate-600 dark:text-slate-400">
-          TO
-        </span>
-        {/* TO */}
-        <div className="flex items-center gap-1">
-          <input
-            type="date"
-            className="
-        h-6 px-1.5
-        text-[10px]
-        bg-white dark:bg-slate-900
-        border border-slate-300 dark:border-slate-700
-        text-slate-700 dark:text-slate-200
-        rounded
-        focus:outline-none focus:ring-1 focus:ring-indigo-500/40
-      "
-          />
+        <div className="flex items-center justify-between gap-2 mt-3 text-xs">
+          <input type="date" className="h-8 px-2 text-xs bg-slate-100 dark:bg-slate-800/50 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500/40" />
+          <span className="text-slate-500">-</span>
+          <input type="date" className="h-8 px-2 text-xs bg-slate-100 dark:bg-slate-800/50 border border-slate-300 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500/40" />
         </div>
-
       </div>
 
-
-
-      {/* Sessions List */}
-      <div className="flex-1 overflow-y-auto px-2 py-3 space-y-1 no-scrollbar">
-
+      <div className="flex-1 overflow-y-auto p-2 space-y-1 no-scrollbar">
         {sessions.length === 0 && (
-          <div className="text-xs text-slate-500 text-center mt-10 opacity-70">
-            No sessions yet. Create one!
+          <div className="text-sm text-slate-500 text-center mt-10 opacity-70 px-4">
+            No sessions found. Start a new session to begin logging.
           </div>
         )}
 
         {sessions.map((s) => {
-          const isActive = s.id === sessions[0]?.id;
-
+          const isActive = s.id === activeSessionId;
           return (
-            <>
-              <button
-                key={s.id}
-                onClick={() => {
-                  onSelect(s.id);
-                }}
-                className={`
-              w-full text-left px-4 py-3 rounded-xl transition-all duration-200 relative overflow-hidden
-              group border shadow-sm
+            <button
+              key={s.id}
+              onClick={() => handleSelect(s.id)}
+              className={`w-full text-left px-3 py-3 rounded-lg transition-all duration-200 border
               ${isActive
-                    ? "bg-gradient-to-r from-indigo-600 to-indigo-500 border-indigo-500 text-white shadow-lg shadow-indigo-700/20 ring-2 ring-indigo-400"
-                    : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700"
-                  }
-              ${sessions[0].id === s.id ? "" : "mt-3"}
-              `}
-                style={{
-                  boxShadow: isActive
-                    ? "0 4px 24px 0 rgba(99,102,241,0.15)"
-                    : undefined,
-                }}
-              >
-                {/* Glow effect for active */}
-                {isActive && (
-                  <span className="absolute inset-0 bg-indigo-400/10 blur-lg rounded-xl pointer-events-none" />
-                )}
-
-                <div className="flex justify-between items-start">
-                  {/* Title */}
-                  <p className={`font-semibold text-[15px] truncate ${isActive ? "text-white" : "text-slate-800 dark:text-slate-200"}`}>
-                    {s.title}
-                  </p>
-
-                  {/* Timestamp */}
-                  <span
-                    className={`
-              text-[11px] ml-2 flex items-center gap-1 whitespace-nowrap
-              ${isActive ? "text-indigo-100" : "text-slate-500 dark:text-slate-400"}
-              `}
-                  >
-                    <Clock className="w-3.5 h-3.5" />
-                    {new Date(s.timestamp).toLocaleDateString([], { day: "2-digit", month: '2-digit', hour: "2-digit", minute: "2-digit", })}
-                  </span>
-                </div>
-
-                {/* Preview text */}
-                <p
-                  className={`
-              text-xs mt-1 line-clamp-2 leading-snug 
-              ${isActive ? "text-indigo-100" : "text-slate-500 dark:text-slate-400"}
-              `}
-                >
-                  {s.preview}
+                  ? "bg-indigo-600 border-indigo-500 text-white shadow-lg shadow-indigo-600/20"
+                  : "bg-white dark:bg-slate-800/50 border-slate-200 dark:border-slate-700/50 hover:bg-slate-50 dark:hover:bg-slate-700/50 hover:border-slate-300 dark:hover:border-slate-600"
+                }
+            `}
+            >
+              <div className="flex justify-between items-start">
+                <p className={`font-semibold text-sm truncate ${isActive ? "text-white" : "text-slate-800 dark:text-slate-200"}`}>
+                  {s.title}
                 </p>
-              </button>
-              <div></div>
-            </>
+                <span className={`text-xs ml-2 flex items-center gap-1 whitespace-nowrap ${isActive ? "text-indigo-200" : "text-slate-500 dark:text-slate-400"}`}>
+                  <Clock className="w-3.5 h-3.5" />
+                  {new Date(s.timestamp).toLocaleDateString([], { day: "2-digit", month: 'short' })}
+                </span>
+              </div>
+              <p className={`text-xs mt-1.5 line-clamp-2 leading-snug ${isActive ? "text-indigo-100" : "text-slate-500 dark:text-slate-400"}`}>
+                {s.preview}
+              </p>
+            </button>
           );
         })}
       </div>
-
     </div>
   );
 };

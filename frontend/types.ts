@@ -89,7 +89,7 @@ export interface ChatMessage {
 
 export interface Tab {
   id: string;
-  type: 'dashboard' | 'device' | 'settings' | 'profile' | 'app-overview';
+  type: 'dashboard' | 'device' | 'settings' | 'profile' | 'app-overview' | 'analytics';
   title: string;
   data?: any; 
 }

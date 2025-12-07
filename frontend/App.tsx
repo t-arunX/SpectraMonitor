@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 
-import { X, Layers, Settings, UserCircle, LayoutDashboard, Menu, HelpCircle, Moon, Sun } from 'lucide-react';
+import { X, Layers, Settings, UserCircle, LayoutDashboard, Menu, HelpCircle, Moon, Sun, BarChart } from 'lucide-react';
 import AppOnboarding from './components/AppOnboarding';
 import AppSelector from './components/AppSelector';
 import Dashboard from './components/DashBoard';
@@ -13,6 +13,7 @@ import UserGuide from './components/UserGuide';
 import { apiClient } from './services/apiClient';
 import { AppDefinition, Device, Tab, AppConfig } from './types';
 import Sidebar from './components/Sidebar';
+import Analytics from './components/Analytics';
 
 const App: React.FC = () => {
   const [apps, setApps] = useState<AppDefinition[]>([]);
@@ -180,6 +181,15 @@ const App: React.FC = () => {
     const id = 'profile_tab';
     if (!tabs.find(t => t.id === id)) {
       setTabs([...tabs, { id, type: 'profile', title: 'My Profile' }]);
+    }
+    setActiveTabId(id);
+    setIsMobileMenuOpen(false);
+  };
+
+  const openAnalytics = () => {
+    const id = 'analytics_tab';
+    if (!tabs.find(t => t.id === id)) {
+      setTabs([...tabs, { id, type: 'analytics', title: 'Analytics' }]);
     }
     setActiveTabId(id);
     setIsMobileMenuOpen(false);
@@ -357,6 +367,18 @@ const App: React.FC = () => {
           >
             <Layers size={14} /> Apps
           </button>
+          <button
+            onClick={openAnalytics}
+            className="
+            mr-2 px-3 py-1.5 text-xs font-semibold text-[#607AD6]
+            bg-slate-50 dark:bg-slate-900/40 
+            hover:bg-blue-100 dark:hover:bg-blue-900/30 
+            active:scale-[0.97]
+            rounded-md flex items-center gap-1 transition-all shadow-sm dark:shadow-none
+        "
+          >
+            <BarChart size={14} /> Analytics
+          </button>
 
           {/* Divider */}
           <div className="w-[1px] h-6 bg-slate-300/70 dark:bg-slate-700/70 mx-1 self-center"></div>
@@ -428,6 +450,9 @@ const App: React.FC = () => {
           )}
           {activeTab?.type === 'profile' && (
             <ProfileScreen />
+          )}
+          {activeTab?.type === 'analytics' && (
+            <Analytics />
           )}
           {activeTab?.type === 'app-overview' && activeTab.data && (
             // <AppDashboard app={activeTab.data} />
