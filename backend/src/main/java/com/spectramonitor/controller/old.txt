@@ -1,0 +1,63 @@
+//package com.spectramonitor.controller;
+
+//
+//import com.spectramonitor.services.LogsFromFilesService;
+//import com.spectramonitor.services.LogsFromFilesService.LogEntry;
+//import lombok.RequiredArgsConstructor;
+//import org.springframework.beans.factory.annotation.Autowired;
+//import org.springframework.format.annotation.DateTimeFormat;
+//import org.springframework.web.bind.annotation.*;
+//
+//import java.time.LocalDate;
+//import java.time.LocalDateTime;
+//import java.util.List;
+//
+//@RestController
+//@RequiredArgsConstructor
+//@RequestMapping("/api/logs")
+//public class LogsController {
+//
+//    private final LogsFromFilesService logsService;
+//
+//    // --------------------------------------------------------------
+//    // GET logs for a specific date
+//    // --------------------------------------------------------------
+//    @GetMapping("/by-date")
+//    public List<LogEntry> getLogsByDate(
+//            @RequestParam("date")
+//            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date
+//    ) throws Exception {
+//        return logsService.loadLogsForDate(date);
+//    }
+//
+//    // --------------------------------------------------------------
+//    // GET logs by date + time range + keyword
+//    // --------------------------------------------------------------
+//    @GetMapping("/query")
+//    public List<LogEntry> queryLogs(
+//            @RequestParam("from")
+//            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime from,
+//
+//            @RequestParam("to")
+//            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime to,
+//
+//            @RequestParam(value = "keyword", required = false) String keyword
+//    ) throws Exception {
+//        return logsService.query(from, to, keyword);
+//    }
+//
+//    // --------------------------------------------------------------
+//    // GET logs across multiple days
+//    // --------------------------------------------------------------
+//    @GetMapping("/range")
+//    public List<LogEntry> getLogsByRange(
+//            @RequestParam("start")
+//            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate start,
+//
+//            @RequestParam("end")
+//            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate end
+//    ) throws Exception {
+//        return logsService.loadLogs(start, end);
+//    }
+//}
+

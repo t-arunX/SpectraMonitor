@@ -1,16 +1,25 @@
 package com.spectramonitor.controller;
 
 import com.spectramonitor.model.*;
+import com.spectramonitor.model.responseEntities.LogSessionResponse;
 import com.spectramonitor.repository.*;
+import com.spectramonitor.services.LogsFromFilesService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 
+@Slf4j
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/api")
 @CrossOrigin(origins = "*")
 public class ApiController {
@@ -35,6 +44,12 @@ public class ApiController {
 
     @Autowired
     private NetworkRequestRepository networkRequestRepository;
+
+    @Autowired
+    private LogSessionsRepo logSessionsRepo;
+
+    private final LogsFromFilesService logsService;
+
 
     @GetMapping("/apps")
     public List<App> getApps() {
@@ -134,6 +149,40 @@ public class ApiController {
                     return ResponseEntity.ok(updated);
                 })
                 .orElse(ResponseEntity.notFound().build());
+    }
+
+    @GetMapping("/devices/{deviceId}/logSessions")
+    public ResponseEntity<List<LogSessionResponse>> getLogSessions(@PathVariable String deviceId) {
+        try {
+            final List<LogSession> result = logSessionsRepo.findByDeviceId(deviceId);
+            final List<LogSessionResponse> response = result.stream().map(LogSessionResponse::toResponse).toList();
+            return ResponseEntity.ok(response);
+        } catch (Exception ex) {
+            log.error(ex.toString());
+        }
+        return ResponseEntity.status(500).body(Collections.emptyList());
+    }
+
+
+    @GetMapping("/devices/{sessionId}/logBySessionId")
+    public CompletableFuture<LogsPage> getLogBySessionId(
+            @PathVariable String sessionId,
+            @RequestParam(value = "page", defaultValue = "0") int page, @RequestParam(value = "size", defaultValue = "50") int size) {
+        return CompletableFuture.supplyAsync(() -> {
+            try {
+                final Optional<LogSession> foundSession = logSessionsRepo.findById(sessionId);
+                if(foundSession.isPresent()) {
+                    final LogSession.IdxMetadata fromTo = foundSession.get().getIdxMetadata();
+                    System.out.println(fromTo);
+                    LocalDateTime fromDateTime = LocalDateTime.parse(fromTo.getFromTimestamp());
+                    LocalDateTime toDateTime = LocalDateTime.parse(fromTo.getToTimestamp());
+                    return logsService.queryPaged(fromDateTime, toDateTime, null, page, size);
+                }
+                return null;
+            } catch (Exception ex) {
+                throw new RuntimeException(ex);
+            }
+        });
     }
 
     @PostMapping("/devices/{deviceId}/logs")
