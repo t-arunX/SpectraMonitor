@@ -38,14 +38,17 @@ class ApiClient {
     }
   }
 
-  async getSessionByDeviceId(sessionId: String): Promise<LogsPage> {
+  async getLogsBySessionId(sessionId: String): Promise<LogsPage | String> {
     try {
       const res = await fetch(`${API_URL}/devices/${sessionId}/logBySessionId`);
-      if (!res.ok) throw new Error('Failed to fetch apps');
+      if (!res.ok) {
+        const errorData = await res.json();
+        throw new Error(errorData?.status + ': ' + errorData?.error + '\n\n' + errorData?.message || 'Failed to fetch logs');
+      }
       return res.json();
     } catch (e) {
       console.warn("Backend unavailable or network error", e);
-      return ;
+      return String(e.message);
     }
   }
 

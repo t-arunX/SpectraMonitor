@@ -170,6 +170,10 @@ public class ApiController {
             @RequestParam(value = "page", defaultValue = "0") int page, @RequestParam(value = "size", defaultValue = "50") int size) {
         return CompletableFuture.supplyAsync(() -> {
             try {
+                try {
+                    Thread.sleep(800); // ← Delay 1.5 seconds
+                } catch (InterruptedException ignored) {}
+
                 final Optional<LogSession> foundSession = logSessionsRepo.findById(sessionId);
                 if(foundSession.isPresent()) {
                     final LogSession.IdxMetadata fromTo = foundSession.get().getIdxMetadata();

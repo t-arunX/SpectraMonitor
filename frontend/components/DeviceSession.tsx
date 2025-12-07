@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Device, LogEntry, CrashReport, ChatSession, NetworkRequest } from '../frontend/types';
 import ScreenMirror from './ScreenMirror';
-import LogViewer from './logs/LogViewer';
+import LogViewer from './logsComponents/LogViewer';
 import { apiClient } from '../services/apiClient';
 import { getPerformanceTips } from '../services/geminiService';
 import OverviewScreen from './OverViewScreen';
@@ -12,13 +12,13 @@ import {
     SendHorizontal, Archive, PlusCircle, Wrench, Globe, Download, Moon, Sun
 } from 'lucide-react';
 import { AreaChart, Area, ResponsiveContainer, YAxis } from 'recharts';
-import CrashView from './logs/crash';
+import CrashView from './logsComponents/crash';
 import DirectoryView from './DirectoryView';
 import NetworkLogs from './NetworkLogs';
 import ChatScreen from './ChatView';
 import DatabaseView from './DatabaseView';
 import DeveloperTools from './DeveloperTools';
-import LiveLogViewer from './logs/LiveLogs';
+import LiveLogViewer from './logsComponents/LiveLogs';
 
 interface DeviceSessionProps {
     device: Device;

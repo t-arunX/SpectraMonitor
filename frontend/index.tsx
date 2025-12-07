@@ -1,6 +1,6 @@
 import ReactDOM from 'react-dom/client';
 import App from './App';
-import { MqttProvider } from './components/logs/MqttClient';
+import { MqttProvider } from './components/logsComponents/MqttClient';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {

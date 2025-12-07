@@ -42,8 +42,8 @@ export interface LogEntry {
 }
 
 export interface LogsPage {
-  logs: LogEntry[];
-  totalCount: number;
+  data: LogEntry[];
+  total: number;
   page: number;
   size: number;
 }
