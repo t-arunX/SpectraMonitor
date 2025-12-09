@@ -48,22 +48,6 @@ export interface LogsPage {
   size: number;
 }
 
-export interface CrashReport {
-  id: string;
-  timestamp: string;
-  type: 'crash' | 'anr' | 'non-fatal';
-  title: string;       // e.g. "RealmCoreAccessor.get"
-  subtitle: string;    // e.g. "com.fleet_enable.fms"
-  error: string;       // Full error message
-  stackTrace: string;
-  affectedFile: string;
-  reproductionSteps?: string[];
-  // Metrics for list view
-  eventsCount: number;
-  usersCount: number;
-  versions: string;
-  trend: number[]; // 7 days of data for sparkline
-}
 
 export interface DatabaseNode {
   key: string;
@@ -175,7 +159,6 @@ export interface NetworkRequest {
   responseHeaders?: Record<string, string>;
   requestBody?: string;
   responseBody?: string;
-
 }
 
 export interface DirectoryItem {
@@ -210,3 +193,94 @@ export interface Props {
   onSelect: (id: string) => void;
   onNewSession: () => void;
 }
+
+
+export interface CrashMetric {
+  date: string;
+  crashes: number;
+  handled: number;
+  anr: number;
+}
+
+export interface UserActivityMetric {
+  time: string;
+  online: number;
+  offline: number;
+}
+
+export interface ApiHeatmapData {
+  hour: number;
+  day: string;
+  value: number;
+}
+
+export interface StackFrame {
+  method: string;
+  file: string;
+  lineNumber: number;
+}
+
+export interface NetworkRequestItem {
+  method: string;
+  url: string;
+  status: number;
+  duration: number; // ms
+  bytesSent: number;
+  bytesReceived: number;
+}
+
+export interface NetworkAnalytics {
+  totalRequests: number;
+  avgDuration: number;
+  totalBytesSent: number;
+  totalBytesReceived: number;
+
+  fastestRequest: {
+    url: string;
+    duration: number;
+  };
+
+  slowestRequest: {
+    url: string;
+    duration: number;
+  };
+
+  requests: NetworkRequestItem[];
+}
+
+export interface DeviceInfo {
+  model: string;
+  brand: string;
+  cpu: string;
+  ram: string;
+  storage: string;
+  orientation: string;
+}
+
+export interface CrashReport {
+  title: string;
+  summary: string;
+  eventId: string;
+
+  appVersion: string;
+  device: string;
+  osVersion: string;
+  timestamp: string;
+
+  causedBy?: string;
+
+  keys: Record<string, any>;
+  logs: string[];
+  data: Record<string, any>;
+  deviceInfo: DeviceInfo;
+
+  networkAnalytics?: NetworkAnalytics;
+
+  rollouts?: string[];
+  downloadable?: boolean;
+  textFormat?: string;
+
+  stackFrames: StackFrame[];
+}
+
+

@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { AppDefinition, FeatureFlag, PushCampaign, SdkConfig } from '../frontend/types';
 import { apiClient } from '../services/apiClient';
 import Heatmap from './Heatmap';
 import { 
     BarChart3, Settings2, Bell, Code, Copy, Download, ToggleLeft, ToggleRight, Plus
 } from 'lucide-react';
+import { AppDefinition, FeatureFlag } from '@/types';
 
 interface AppDashboardProps {
   app: AppDefinition;

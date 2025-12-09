@@ -152,7 +152,7 @@ const LiveLogViewer: React.FC<LogViewerProps> = ({
                         <Loader2 className="w-8 h-8 text-indigo-600 dark:text-indigo-400 animate-spin" />
 
                         <p className="text-sm text-slate-700 dark:text-slate-300">
-                            Establishing MQTT Connection
+                            Establishing Connection
                         </p>
                     </div>
                 </div>

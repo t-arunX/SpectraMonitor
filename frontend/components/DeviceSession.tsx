@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { Device, LogEntry, CrashReport, ChatSession, NetworkRequest } from '../frontend/types';
 import ScreenMirror from './ScreenMirror';
 import LogViewer from './logsComponents/LogViewer';
 import { apiClient } from '../services/apiClient';
@@ -18,6 +17,7 @@ import NetworkLogs from './NetworkLogs';
 import ChatScreen from './ChatView';
 import DatabaseView from './DatabaseView';
 import DeveloperTools from './DeveloperTools';
+import { Device, ChatSession, LogEntry } from '@/types';
 import LiveLogViewer from './logsComponents/LiveLogs';
 
 interface DeviceSessionProps {
@@ -262,13 +262,13 @@ const DeviceSession: React.FC<DeviceSessionProps> = ({ device, onToggleTheme, is
                         />
                     </div>
                 )}
-                {activeTab === 'logs' && <LogViewer deviceId={device.deviceId} isPaused={isPaused} setPaused={setPaused} logs={[]} onSetLogs={function (logs: LogEntry[]): void {
+                {activeTab === 'logs' && <LogViewer deviceId={device.deviceId} isPaused={isPaused} setPaused={setPaused} logs={[]} onClear={function (): void {
                     throw new Error('Function not implemented.');
-                }} onClear={function (): void {
+                } } onSetLogs={function (logs: LogEntry[]): void {
                     throw new Error('Function not implemented.');
-                }} />}
+                } } />}
                 
-                {activeTab === 'livelogs' && <LiveLogViewer deviceId={device.deviceId} isPaused={isPaused} setPaused={setPaused} logs={[]} onSetLogs={function (logs: LogEntry[]): void {
+                {activeTab === 'livelogs' && <LiveLogViewer deviceId={device.deviceId} isPaused={isPaused} setPaused={setPaused} logs={[]} onSetLogs={function (logs): void {
                     throw new Error('Function not implemented.');
                 }} onClear={function (): void {
                     throw new Error('Function not implemented.');

@@ -11,7 +11,7 @@ import {
   Copy,
   Clock,
   MessageSquare,
-  Plus,
+  // Plus,
   Calendar,
 } from "lucide-react";
 import { analyzeLogs, summarizeLogs } from "../../services/geminiService";
@@ -424,7 +424,7 @@ const LogViewer: React.FC<LogViewerProps> = ({
 
 
         {/* Skeleton Loader (fade out when done) */}
-        <div className="relative w-full h-full">
+        {isLoading && <div className="relative w-full h-full">
 
           {/* YOUR REAL CONTENT */}
           <div
@@ -432,7 +432,49 @@ const LogViewer: React.FC<LogViewerProps> = ({
       transition-opacity duration-500
       ${isLoading ? "opacity-00" : "opacity-100"}`}
           >
-            {/* Logs List */}
+            {/* (content) */}
+          </div>
+
+          {/* SKELETON OVERLAY */}
+          <div
+            className={`
+      absolute inset-0 transition-opacity duration-500
+      ${isLoading ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}
+    `}
+          >
+            <div className="flex flex-col h-full bg-white dark:bg-slate-950 
+                    border border-slate-200 dark:border-slate-800 
+                    rounded-lg shadow-sm p-4 space-y-4">
+
+              {/* HEADER skeleton */}
+              <div className="flex items-center justify-between">
+                <div className="flex gap-2">
+                  <div className="h-8 w-24 rounded bg-slate-300 dark:bg-slate-700 animate-pulse" />
+                  <div className="h-8 w-20 rounded bg-slate-300 dark:bg-slate-700 animate-pulse delay-75" />
+                </div>
+                <div className="h-8 w-24 rounded bg-slate-300 dark:bg-slate-700 animate-pulse delay-100" />
+              </div>
+
+              {/* BODY skeleton */}
+              <div className="space-y-2 overflow-auto flex-1 pr-1">
+                {Array.from({ length: 35 }).map((_, i) => (
+                  <div
+                    key={i}
+                    className="h-3 w-full rounded bg-slate-300 dark:bg-slate-700 animate-pulse"
+                    style={{ animationDelay: `${(i % 5) * 80}ms` }}
+                  />
+                ))}
+              </div>
+
+              {/* FOOTER skeleton */}
+              <div className="h-6 w-1/2 mx-auto rounded bg-slate-300 dark:bg-slate-700 animate-pulse delay-150 opacity-70" />
+            </div>
+          </div>
+
+        </div>}
+        
+
+        {/* Logs List */}
             <div className="flex-1 overflow-y-auto p-2 font-mono text-[11px]">
 
               {filteredLogs.map((log) => (
@@ -514,48 +556,6 @@ const LogViewer: React.FC<LogViewerProps> = ({
               )}
               <div ref={bottomRef} />
             </div>
-          </div>
-
-          {/* SKELETON OVERLAY */}
-          <div
-            className={`
-      absolute inset-0 transition-opacity duration-500
-      ${isLoading ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}
-    `}
-          >
-            <div className="flex flex-col h-full bg-white dark:bg-slate-950 
-                    border border-slate-200 dark:border-slate-800 
-                    rounded-lg shadow-sm p-4 space-y-4">
-
-              {/* HEADER skeleton */}
-              <div className="flex items-center justify-between">
-                <div className="flex gap-2">
-                  <div className="h-8 w-24 rounded bg-slate-300 dark:bg-slate-700 animate-pulse" />
-                  <div className="h-8 w-20 rounded bg-slate-300 dark:bg-slate-700 animate-pulse delay-75" />
-                </div>
-                <div className="h-8 w-24 rounded bg-slate-300 dark:bg-slate-700 animate-pulse delay-100" />
-              </div>
-
-              {/* BODY skeleton */}
-              <div className="space-y-2 overflow-auto flex-1 pr-1">
-                {Array.from({ length: 35 }).map((_, i) => (
-                  <div
-                    key={i}
-                    className="h-3 w-full rounded bg-slate-300 dark:bg-slate-700 animate-pulse"
-                    style={{ animationDelay: `${(i % 5) * 80}ms` }}
-                  />
-                ))}
-              </div>
-
-              {/* FOOTER skeleton */}
-              <div className="h-6 w-1/2 mx-auto rounded bg-slate-300 dark:bg-slate-700 animate-pulse delay-150 opacity-70" />
-            </div>
-          </div>
-
-        </div>
-
-
-
 
 
         {/* Slide-in detail panel */}
@@ -653,6 +653,8 @@ const SessionSidebar: React.FC<Props> = ({
   onNewSession
 }) => {
 
+  const [currentSessionId, setCurrentSessionId] = useState<string | null>(null);
+
   const [sessions, setSessions] = useState<SessionCard[]>([]);
 
   useEffect(() => {
@@ -687,7 +689,7 @@ const SessionSidebar: React.FC<Props> = ({
           <span className="font-semibold text-sm">Sessions</span>
         </div>
 
-        <button
+        {/* <button
           onClick={onNewSession}
           className="
             p-1.5 rounded-md 
@@ -697,7 +699,7 @@ const SessionSidebar: React.FC<Props> = ({
           "
         >
           <Plus className="w-4 h-4" />
-        </button>
+        </button> */}
       </div>
 
       <div className="relative w-50 mx-2 max-w-xs">
@@ -729,18 +731,18 @@ const SessionSidebar: React.FC<Props> = ({
           onChange={(e) => console.log(e.target.value)}
         />
       </div>
-      <div className="flex items-center gap-5 flex-wrap mx-2 mt-3">
+      <div className="flex items-center gap-1 flex-wrap mx-2 mt-2">
 
         {/* FROM */}
         <div className="flex items-center gap-1">
           <input
             type="date"
             className="
-        h-6 px-1.5
-        text-[10px]
+        h-8 px-1.5
+        text-[12px]
         bg-white dark:bg-slate-900
         border border-slate-300 dark:border-slate-700
-        text-slate-700 dark:text-slate-200
+        text-slate-700 dark:text-slate-400
         rounded
         focus:outline-none focus:ring-1 focus:ring-indigo-500/40
       "
@@ -754,11 +756,11 @@ const SessionSidebar: React.FC<Props> = ({
           <input
             type="date"
             className="
-        h-6 px-1.5
-        text-[10px]
+        h-8 px-1.5
+        text-[12px]
         bg-white dark:bg-slate-900
         border border-slate-300 dark:border-slate-700
-        text-slate-700 dark:text-slate-200
+        text-slate-700 dark:text-slate-400
         rounded
         focus:outline-none focus:ring-1 focus:ring-indigo-500/40
       "
@@ -779,7 +781,7 @@ const SessionSidebar: React.FC<Props> = ({
         )}
 
         {sessions.map((s) => {
-          const isActive = s.id === sessions[0]?.id;
+          const isActive = s.id === currentSessionId;
 
           return (
             <>
@@ -787,6 +789,7 @@ const SessionSidebar: React.FC<Props> = ({
                 key={s.id}
                 onClick={() => {
                   onSelect(s.id);
+                  setCurrentSessionId(s.id);
                 }}
                 className={`
               w-full text-left px-4 py-3 rounded-xl transition-all duration-200 relative overflow-hidden

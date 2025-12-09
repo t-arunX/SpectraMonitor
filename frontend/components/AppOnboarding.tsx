@@ -1,8 +1,8 @@
 
 import React, { useState } from 'react';
-import { AppDefinition } from '../frontend/types';
 import { apiClient } from '../services/apiClient';
 import { Check, Copy, Terminal, Smartphone, Globe, Layers, ArrowRight, Loader2 } from 'lucide-react';
+import { AppDefinition } from '@/types';
 
 interface AppOnboardingProps {
     onComplete: (app: AppDefinition) => void;

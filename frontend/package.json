@@ -10,12 +10,15 @@
   },
   "dependencies": {
     "@google/genai": "^1.30.0",
+    "d3": "^7.9.0",
     "lucide-react": "^0.555.0",
     "mqtt": "^5.14.1",
+    "or": "^0.2.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "recharts": "^3.5.0",
-    "socket.io-client": "^4.8.1"
+    "socket.io-client": "^4.8.1",
+    "world-map-country-shapes": "^1.0.0"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",

@@ -1,4 +1,6 @@
+import { ChevronDown } from "lucide-react";
 import React from "react";
+import WorldMapAnalytics from "./map";
 
 export default function Dashboard({ sessions, logs }: any) {
   return (
@@ -11,6 +13,9 @@ export default function Dashboard({ sessions, logs }: any) {
         <MetricCard title="Errors (Last 1h)" value={logs.filter(l => l.level === "ERROR").length} change="-3%" />
         <MetricCard title="Crash Rate" value="0.28%" change="-0.04%" />
       </div>
+      {/* <CountryAnalyticsCard /> */}
+
+      <WorldMapAnalytics />
 
       {/* --- ANALYTICS ROW 1 --- */}
       <div className="grid grid-cols-3 gap-4">

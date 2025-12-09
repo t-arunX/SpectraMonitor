@@ -1,4 +1,3 @@
-import { NetworkRequest } from "../frontend/types";
 import { useEffect, useState, useRef } from "react";
 import {
   ArrowLeft,
@@ -9,6 +8,8 @@ import {
   Plus,
 } from "lucide-react";
 import { apiClient } from "../services/apiClient";
+import { NetworkRequest } from "@/types";
+import { sampleNetworkRequests } from "../services/mockData";
 
 const NetworkLogs = ({ deviceId }: { deviceId: string }) => {
   const [networkRequests, setNetworkRequests] = useState<NetworkRequest[]>([]);
@@ -43,6 +44,7 @@ const NetworkLogs = ({ deviceId }: { deviceId: string }) => {
   useEffect(() => {
     const load = async () => {
       const logs = await apiClient.getNetworkLogs(deviceId);
+      console.warn("Fetched network logs:", logs);
       setNetworkRequests(logs);
     };
     load();

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Info,
   X,
@@ -7,9 +7,11 @@ import {
   Copy,
   Download,
   BrainCircuit,
+  ChevronDown,
 } from "lucide-react";
-import { crashList } from "../../services/mockData";
+import { crashList, sampleCrashReport } from "../../services/mockData";
 import { Crash } from "@/types";
+import CrashlyticsUI from "./CrashlyticsComponent";
 
 /* ---------------- MAIN COMPONENT ---------------- */
 const CrashView: React.FC = () => {
@@ -17,6 +19,14 @@ const CrashView: React.FC = () => {
   const [showFullStack, setShowFullStack] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  // const [crashList, setCrashList] = useState<Crash[]>([]);
+
+
+  useEffect(() => {
+    // In real implementation, fetch crash list from backend API
+    // setCrashList(crashList);
+
+  }, []);
 
   /* NEW: RESIZABLE PANEL WIDTH */
   const MIN_WIDTH = 600;
@@ -158,155 +168,14 @@ const CrashView: React.FC = () => {
       </div>
 
       {/* RIGHT SIDE — RESIZABLE PANEL */}
-{activeCrash && (
-  <div
-    className="relative h-full flex-shrink-0 z-30 transition-all duration-300"
-    style={{ width: `${panelWidth}px` }}
-  >
-    {/* Resize handle */}
-    <div
-      onMouseDown={startDrag}
-      className="absolute left-0 top-0 h-full w-1 cursor-ew-resize bg-transparent hover:bg-slate-400/20 z-50"
-    />
+      
 
-    {/* Panel content */}
-    <div className="relative h-full bg-white dark:bg-slate-950 border-l border-slate-200 dark:border-slate-800 shadow-xl flex flex-col">
-      {/* PANEL CONTENT */}
-        <div className="relative h-full bg-white dark:bg-slate-950 border-l border-slate-200 dark:border-slate-800 shadow-xl flex flex-col">
-          {/* HEADER */}
-          <div className="flex items-center justify-between px-4 py-2 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
-            <div className="flex items-center gap-3">
-              <button
-                onClick={closeCrash}
-                className="p-1 rounded hover:bg-slate-200 dark:hover:bg-slate-800"
-              >
-                <X size={18} />
-              </button>
-              <div>
-                <div className="text-xs text-slate-600 dark:text-slate-400">
-                  Crash Details
-                </div>
-                <div className="font-medium text-sm">
-                  {activeCrash?.id ?? "—"}
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                onClick={copyStack}
-                className="px-2 py-1 rounded text-xs bg-slate-100 dark:bg-slate-800"
-              >
-                <Copy size={14} />
-              </button>
-              <button
-                onClick={exportCrash}
-                disabled={isExporting}
-                className="px-2 py-1 rounded text-xs bg-indigo-600 text-white"
-              >
-                <Download size={14} />
-              </button>
-              <button
-                onClick={analyzeCrash}
-                disabled={isAnalyzing}
-                className="px-2 py-1 rounded text-xs bg-purple-600 text-white"
-              >
-                <BrainCircuit size={14} />
-              </button>
-            </div>
-          </div>
-
-          {/* CONTENT */}
-          <div className="p-4 overflow-auto flex-1 space-y-4">
-            {!activeCrash ? (
-              <div className="text-sm text-slate-500">
-                Select a crash to view details.
-              </div>
-            ) : (
-              <>
-                {/* SUMMARY CARD */}
-                <div className="w-full bg-white dark:bg-slate-900 border border-slate-700 rounded-md p-3 shadow-sm">
-                  <div className="flex items-start gap-3">
-                    <div className={`rounded-md p-2 ${badgeBg(activeCrash.level)}`}>
-                      <Bug size={20} className={badgeIconColor(activeCrash.level)} />
-                    </div>
-                    <div className="flex-1">
-                      <div className="text-sm font-semibold">{activeCrash.id}</div>
-                      <div className="text-xs text-slate-500 mt-1">
-                        {activeCrash.description}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-                    <div>
-                      <div className="text-xs text-slate-500">Location</div>
-                      <div className="font-medium">{activeCrash.location}</div>
-                    </div>
-
-                    <div>
-                      <div className="text-xs text-slate-500">Date</div>
-                      <div className="font-medium">{activeCrash.date}</div>
-                    </div>
-
-                    <div>
-                      <div className="text-xs text-slate-500">Events</div>
-                      <div className="font-medium">1</div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* STACK TRACE */}
-                {activeCrash.StackTrace ? (
-                  <div className="w-full bg-white dark:bg-slate-900 border border-slate-700 rounded-md p-3">
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center gap-2">
-                        <Info size={14} className="text-sky-500" />
-                        <div className="text-sm font-semibold">Stack Trace</div>
-                      </div>
-                      <button
-                        onClick={() => setShowFullStack((s) => !s)}
-                        className="text-xs text-slate-500"
-                      >
-                        {showFullStack ? "Show Less" : "Show More"}
-                      </button>
-                    </div>
-
-                    <pre className="text-xs max-h-64 overflow-y-auto p-2 bg-slate-50 dark:bg-slate-800 rounded">
-                      {(showFullStack
-                        ? activeCrash.StackTrace
-                        : activeCrash.StackTrace.slice(0, 4)
-                      ).join("\n")}
-                    </pre>
-                  </div>
-                ) : null}
-
-                {/* RAW JSON */}
-                <div className="w-full bg-white dark:bg-slate-900 border border-slate-700 rounded-md p-3">
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-2">
-                      <Info size={14} className="text-sky-500" />
-                      <div className="text-sm font-semibold">Raw JSON</div>
-                    </div>
-                    <span className="text-xs text-slate-500">JSON</span>
-                  </div>
-
-                  <pre className="text-xs max-h overflow-y-auto p-2 bg-slate-50 dark:bg-slate-800 rounded">
-                    {JSON.stringify(activeCrash, null, 2)}
-                  </pre>
-                </div>
-              </>
-            )}
-          </div>
-
-          {/* FOOTER */}
-          <div className="px-4 py-2 border-t bg-slate-50 dark:bg-slate-900 text-xs flex justify-between">
-            <span className="text-slate-500">Tip: Export to download crash JSON</span>
-          </div>
-        </div>
-    </div>
-  </div>
-)}
+      {
+        activeCrash && (
+          // <StackTraceCard report={sampleCrash} />
+          <CrashlyticsUI report= {sampleCrashReport}/>
+        )
+      }
 
     </div>
   );

@@ -1,8 +1,9 @@
-import { DirectoryItem } from "@/frontend/types";
-import { Crash } from "@/frontend/types";
+
 
 // Mock data has been removed to enforce backend integration.
 // All data types are now fetched via apiClient.ts
+
+import { DirectoryItem, Crash, NetworkRequest, CrashReport } from "@/types";
 
 export const MOCK_APPS = [];
 export const generateDevices = () => [];
@@ -378,3 +379,272 @@ export const crashList: Crash[] = [
     ],
   },
 ];
+
+
+export const sampleNetworkRequests: NetworkRequest[] = [
+  {
+    id: "req_001",
+    method: "GET",
+    url: "/api/users?limit=20",
+    statusCode: 200,
+    duration: 118,
+    timestamp: "2025-02-10T12:14:32.523Z",
+    size: "12.3 KB",
+    requestHeaders: {
+      Accept: "application/json",
+      Authorization: "Bearer abc123",
+    },
+    responseHeaders: {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-cache",
+    },
+    responseBody: JSON.stringify({
+      users: [{ id: 1, name: "Alice" }, { id: 2, name: "Bob" }],
+      count: 2,
+    }),
+  },
+
+  {
+    id: "req_002",
+    method: "POST",
+    url: "/api/auth/login",
+    statusCode: 201,
+    duration: 245,
+    timestamp: "2025-02-10T12:15:01.101Z",
+    size: "2.8 KB",
+    requestHeaders: {
+      "Content-Type": "application/json",
+    },
+    requestBody: JSON.stringify({
+      email: "user@example.com",
+      password: "••••••",
+    }),
+    responseHeaders: {
+      "Content-Type": "application/json",
+    },
+    responseBody: JSON.stringify({
+      token: "jwt_token_123",
+      expiresIn: 3600,
+    }),
+  },
+
+  {
+    id: "req_003",
+    method: "PUT",
+    url: "/api/profile/9918",
+    statusCode: 204,
+    duration: 331,
+    timestamp: "2025-02-10T12:16:40.022Z",
+    size: "1.1 KB",
+    requestHeaders: {
+      "Content-Type": "application/json",
+      Authorization: "Bearer jwt_token_123",
+    },
+    requestBody: JSON.stringify({
+      name: "John Doe",
+      avatar: "https://example.com/avatar.png",
+    }),
+    responseHeaders: {
+      "Content-Type": "application/json",
+    },
+  },
+
+  {
+    id: "req_004",
+    method: "DELETE",
+    url: "/api/users/55",
+    statusCode: 404,
+    duration: 192,
+    timestamp: "2025-02-10T12:17:11.319Z",
+    size: "0.9 KB",
+    requestHeaders: {
+      Authorization: "Bearer jwt_token_123",
+    },
+    responseHeaders: {
+      "Content-Type": "application/json",
+    },
+    responseBody: JSON.stringify({
+      error: "User not found",
+    }),
+  },
+
+  {
+    id: "req_005",
+    method: "GET",
+    url: "https://cdn.example.com/assets/main.css",
+    statusCode: 200,
+    duration: 89,
+    timestamp: "2025-02-10T12:17:55.602Z",
+    size: "45.7 KB",
+    requestHeaders: {
+      Accept: "text/css",
+    },
+    responseHeaders: {
+      "Content-Type": "text/css",
+    },
+  },
+];
+
+
+export const sampleCrashReport: CrashReport = {
+  title:
+    "android.app.RemoteServiceException$ForegroundServiceDidNotStartInTimeException",
+  summary:
+    "Context.startForegroundService() did not then call Service.startForeground().",
+  eventId: "evt_001",
+
+  appVersion: "1.1.5 (17)",
+  device: "Pixel 6a",
+  osVersion: "Android 14",
+  timestamp: "2025-12-09T11:21:47Z",
+
+  causedBy: "android.app.StackTrace",
+  downloadable: true,
+  textFormat: "",
+
+  keys: {
+    sessionId: "abc-99118",
+    loggedIn: true,
+    region: "IN",
+  },
+
+  logs: [
+    "12:11:04 Service created",
+    "12:11:05 Attempting startForegroundService",
+    "12:11:47 ERROR Foreground service did not start",
+  ],
+
+  data: {
+    battery: "82%",
+    memoryUsed: "411 MB",
+    memoryFree: "1.4 GB",
+    network: "WiFi",
+    isRooted: false,
+  },
+
+  deviceInfo: {
+    model: "Pixel 6a",
+    brand: "Google",
+    cpu: "ARM64",
+    ram: "6 GB",
+    storage: "128 GB",
+    orientation: "portrait",
+  },
+
+  networkAnalytics: {
+    totalRequests: 6,
+    avgDuration: 188,
+    totalBytesSent: 4321,
+    totalBytesReceived: 88412,
+
+    fastestRequest: {
+      url: "/auth/login",
+      duration: 92,
+    },
+
+    slowestRequest: {
+      url: "/api/v1/profile",
+      duration: 411,
+    },
+
+    requests: [
+      {
+        method: "GET",
+        url: "/api/v1/profile",
+        status: 200,
+        duration: 411,
+        bytesSent: 210,
+        bytesReceived: 20480,
+      },
+      {
+        method: "POST",
+        url: "/auth/login",
+        status: 201,
+        duration: 92,
+        bytesSent: 890,
+        bytesReceived: 4096,
+      },
+      {
+        method: "GET",
+        url: "/cdn/main.js",
+        status: 200,
+        duration: 132,
+        bytesSent: 112,
+        bytesReceived: 502400,
+      },
+      {
+        method: "PUT",
+        url: "/api/user/553",
+        status: 500,
+        duration: 332,
+        bytesSent: 1520,
+        bytesReceived: 1024,
+      },
+      {
+        method: "GET",
+        url: "/api/config",
+        status: 200,
+        duration: 143,
+        bytesSent: 130,
+        bytesReceived: 1290,
+      },
+      {
+        method: "DELETE",
+        url: "/api/cart/88",
+        status: 404,
+        duration: 220,
+        bytesSent: 540,
+        bytesReceived: 450,
+      },
+    ],
+  },
+
+  rollouts: [],
+  stackFrames: [
+    {
+      method:
+        "android.app.ActivityThread.generateForegroundServiceDidNotStartInTimeException",
+      file: "ActivityThread.java",
+      lineNumber: 2404,
+    },
+    {
+      method: "android.app.ContextImpl.startServiceCommon",
+      file: "ContextImpl.java",
+      lineNumber: 2049,
+    },
+    {
+      method: "androidx.core.content.ContextCompat.startForegroundService",
+      file: "ContextCompat.java",
+      lineNumber: 1,
+    },
+    {
+      method:
+        "id.flutter.background_service.FlutterBackgroundServicePlugin.start",
+      file: "FlutterBackgroundServicePlugin.java",
+      lineNumber: 24,
+    },
+    {
+      method:
+        "android.app.ActivityThread.generateForegroundServiceDidNotStartInTimeException",
+      file: "ActivityThread.java",
+      lineNumber: 2404,
+    },
+    {
+      method: "android.app.ContextImpl.startServiceCommon",
+      file: "ContextImpl.java",
+      lineNumber: 2049,
+    },
+    {
+      method: "androidx.core.content.ContextCompat.startForegroundService",
+      file: "ContextCompat.java",
+      lineNumber: 1,
+    },
+    {
+      method:
+        "id.flutter.background_service.FlutterBackgroundServicePlugin.start",
+      file: "FlutterBackgroundServicePlugin.java",
+      lineNumber: 24,
+    },
+  ],
+};
+

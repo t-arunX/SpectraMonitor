@@ -1,5 +1,5 @@
 import { GoogleGenAI } from "@google/genai";
-import { LogEntry, CrashReport } from '../frontend/types';
+import { LogEntry, CrashReport } from '@/types';
 
 let aiClient: GoogleGenAI | null = null;
 
@@ -12,7 +12,7 @@ const getClient = () => {
 
 export const analyzeLogs = async (logs: LogEntry[]): Promise<string> => {
   const ai = getClient();
-  const logsText = logs.map(l => `[${l.timestamp}] [${l.level}] ${l.message}`).join('\n');
+  const logsText = logs.map(l => `[${l.timestamp}] [${l.level}] ${l.data}`).join('\n');
   
   try {
     const response = await ai.models.generateContent({
@@ -30,7 +30,7 @@ export const summarizeLogs = async (logs: LogEntry[]): Promise<string> => {
   const ai = getClient();
   // Take last 50 logs for summary to avoid token limits if list is huge
   const recentLogs = logs.slice(-50);
-  const logsText = recentLogs.map(l => `[${l.timestamp}] [${l.level}] ${l.message}`).join('\n');
+  const logsText = recentLogs.map(l => `[${l.timestamp}] [${l.level}] ${l.data}`).join('\n');
   
   try {
     const response = await ai.models.generateContent({
@@ -60,7 +60,7 @@ export const explainCrash = async (crash: CrashReport): Promise<string> => {
 export const generateBugReport = async (logs: LogEntry[], crash: CrashReport | null): Promise<string> => {
     const ai = getClient();
     const context = crash ? `Crash: ${crash.error}` : 'User reported issue.';
-    const recentLogs = logs.slice(-20).map(l => `${l.timestamp}: ${l.message}`).join('\n');
+    const recentLogs = logs.slice(-20).map(l => `${l.timestamp}: ${l.data}`).join('\n');
 
     try {
         const response = await ai.models.generateContent({
