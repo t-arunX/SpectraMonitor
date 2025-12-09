@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { AppDefinition } from '../frontend/types';
 import { Plus, ChevronRight, Trash2 } from 'lucide-react';
 import { apiClient } from '../services/apiClient';
+import { AppDefinition } from '@/types';
 
 interface AppSelectorProps {
     apps: AppDefinition[];

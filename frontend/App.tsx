@@ -4,7 +4,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { X, Layers, Settings, UserCircle, LayoutDashboard, Menu, HelpCircle, Moon, Sun } from 'lucide-react';
 import AppOnboarding from './components/AppOnboarding';
 import AppSelector from './components/AppSelector';
-import Dashboard from './components/DashBoard';
 import DeviceList from './components/DeviceList';
 import DeviceSession from './components/DeviceSession';
 import ProfileScreen from './components/ProfileScreen';
@@ -13,6 +12,7 @@ import UserGuide from './components/UserGuide';
 import { apiClient } from './services/apiClient';
 import { AppDefinition, Device, Tab, AppConfig } from './types';
 import Sidebar from './components/Sidebar';
+import { Dashboard } from './components/dashboard2/Dashboard';
 
 const App: React.FC = () => {
   const [apps, setApps] = useState<AppDefinition[]>([]);
@@ -431,92 +431,93 @@ const App: React.FC = () => {
           )}
           {activeTab?.type === 'app-overview' && activeTab.data && (
             // <AppDashboard app={activeTab.data} />
-            <Dashboard sessions={[
-              {
-                id: "sess_001",
-                title: "Crash: NullPointerException",
-                preview: "NullPointerException at MainActivity.onCreate",
-                timestamp: "2025-02-01T10:12:03Z",
-                severity: "error",
-              },
-              {
-                id: "sess_002",
-                title: "Slow Startup Detected",
-                preview: "App startup exceeded threshold (3200ms)",
-                timestamp: "2025-02-01T10:40:55Z",
-                severity: "warning",
-              },
-              {
-                id: "sess_003",
-                title: "User Logged In",
-                preview: "User completed login successfully",
-                timestamp: "2025-02-01T11:02:18Z",
-                severity: "info",
-              },
-              {
-                id: "sess_004",
-                title: "Network Timeout",
-                preview: "Timeout calling /v2/orders",
-                timestamp: "2025-02-01T11:14:10Z",
-                severity: "warning",
-              },
-              {
-                id: "sess_005",
-                title: "Image Decode OOM",
-                preview: "OutOfMemoryError in ImageLoader.decode",
-                timestamp: "2025-02-01T11:35:29Z",
-                severity: "error",
-              },
-            ]} logs={[
-              {
-                id: "log_001",
-                timestamp: "2025-02-01T10:05:12Z",
-                level: "INFO",
-                tag: "Auth",
-                message: "User signed in (uid_9234)",
-              },
-              {
-                id: "log_002",
-                timestamp: "2025-02-01T10:12:56Z",
-                level: "ERROR",
-                tag: "Crash",
-                message: "NullPointerException at MainActivity.onCreate",
-                stack: "at MainActivity.onCreate(MainActivity.java:58)",
-                sessionId: "sess_001",
-              },
-              {
-                id: "log_003",
-                timestamp: "2025-02-01T10:24:12Z",
-                level: "WARN",
-                tag: "Network",
-                message: "Retrying call /orders (attempt 2)",
-              },
-              {
-                id: "log_004",
-                timestamp: "2025-02-01T10:40:44Z",
-                level: "INFO",
-                tag: "App",
-                message: "App startup: 3240ms",
-                sessionId: "sess_002",
-              },
-              {
-                id: "log_005",
-                timestamp: "2025-02-01T11:05:12Z",
-                level: "INFO",
-                tag: "UI",
-                message: "User navigated to Sessions screen",
-                sessionId: "sess_003",
-              },
-              {
-                id: "log_006",
-                timestamp: "2025-02-01T11:12:33Z",
-                level: "ERROR",
-                tag: "Image",
-                message: "OutOfMemoryError decoding image",
-                stack: "at ImageLoader.decode(ImageLoader.java:210)",
-                sessionId: "sess_005",
-              },
-            ]} />
+            // <Dashboard sessions={[
+            //   {
+            //     id: "sess_001",
+            //     title: "Crash: NullPointerException",
+            //     preview: "NullPointerException at MainActivity.onCreate",
+            //     timestamp: "2025-02-01T10:12:03Z",
+            //     severity: "error",
+            //   },
+            //   {
+            //     id: "sess_002",
+            //     title: "Slow Startup Detected",
+            //     preview: "App startup exceeded threshold (3200ms)",
+            //     timestamp: "2025-02-01T10:40:55Z",
+            //     severity: "warning",
+            //   },
+            //   {
+            //     id: "sess_003",
+            //     title: "User Logged In",
+            //     preview: "User completed login successfully",
+            //     timestamp: "2025-02-01T11:02:18Z",
+            //     severity: "info",
+            //   },
+            //   {
+            //     id: "sess_004",
+            //     title: "Network Timeout",
+            //     preview: "Timeout calling /v2/orders",
+            //     timestamp: "2025-02-01T11:14:10Z",
+            //     severity: "warning",
+            //   },
+            //   {
+            //     id: "sess_005",
+            //     title: "Image Decode OOM",
+            //     preview: "OutOfMemoryError in ImageLoader.decode",
+            //     timestamp: "2025-02-01T11:35:29Z",
+            //     severity: "error",
+            //   },
+            // ]} logs={[
+            //   {
+            //     id: "log_001",
+            //     timestamp: "2025-02-01T10:05:12Z",
+            //     level: "INFO",
+            //     tag: "Auth",
+            //     message: "User signed in (uid_9234)",
+            //   },
+            //   {
+            //     id: "log_002",
+            //     timestamp: "2025-02-01T10:12:56Z",
+            //     level: "ERROR",
+            //     tag: "Crash",
+            //     message: "NullPointerException at MainActivity.onCreate",
+            //     stack: "at MainActivity.onCreate(MainActivity.java:58)",
+            //     sessionId: "sess_001",
+            //   },
+            //   {
+            //     id: "log_003",
+            //     timestamp: "2025-02-01T10:24:12Z",
+            //     level: "WARN",
+            //     tag: "Network",
+            //     message: "Retrying call /orders (attempt 2)",
+            //   },
+            //   {
+            //     id: "log_004",
+            //     timestamp: "2025-02-01T10:40:44Z",
+            //     level: "INFO",
+            //     tag: "App",
+            //     message: "App startup: 3240ms",
+            //     sessionId: "sess_002",
+            //   },
+            //   {
+            //     id: "log_005",
+            //     timestamp: "2025-02-01T11:05:12Z",
+            //     level: "INFO",
+            //     tag: "UI",
+            //     message: "User navigated to Sessions screen",
+            //     sessionId: "sess_003",
+            //   },
+            //   {
+            //     id: "log_006",
+            //     timestamp: "2025-02-01T11:12:33Z",
+            //     level: "ERROR",
+            //     tag: "Image",
+            //     message: "OutOfMemoryError decoding image",
+            //     stack: "at ImageLoader.decode(ImageLoader.java:210)",
+            //     sessionId: "sess_005",
+            //   },
+            // ]} />
+            <Dashboard />
           )}
           {!activeTab && (
             <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-300 dark:text-slate-800 pointer-events-none select-none">
