@@ -11,7 +11,7 @@ import SettingsModal from './components/SettingsModal';
 import UserGuide from './components/UserGuide';
 import { apiClient } from './services/apiClient';
 import { AppDefinition, Device, Tab, AppConfig } from './types';
-import Sidebar from './components/Sidebar';
+import UnifiedSidebar from './components/UnifiedSidebar';
 import { Dashboard } from './components/dashboard2/Dashboard';
 
 const App: React.FC = () => {
@@ -290,36 +290,31 @@ const App: React.FC = () => {
         </div>
       </div>
 
-      {/* Sidebar Container */}
-      <div className={`fixed inset-0 z-50 transform ${isMobileMenuOpen ? 'tranzinc-x-0' : '-tranzinc-x-full'} md:relative md:tranzinc-x-0 md:flex md:flex-row transition-transform duration-300 ease-in-out`}>
-
-        <Sidebar
-          apps={apps}
-          selectedAppId={selectedAppId}
-          onSelectApp={(id) => { setSelectedAppId(id); }}
-          onAddApp={() => setIsOnboarding(true)}
-          className="h-full"
-        />
-
+      {/* Unified Sidebar */}
+      <div className={`fixed inset-0 z-50 transform ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'} md:relative md:translate-x-0 transition-transform duration-300 ease-in-out`}>
         {selectedApp ? (
-          <DeviceList
-            appName={selectedApp.name}
-            appId={selectedApp.id}
+          <UnifiedSidebar
+            apps={apps}
+            selectedAppId={selectedAppId}
+            onSelectApp={(id) => { setSelectedAppId(id); setIsMobileMenuOpen(false); }}
+            onAddApp={() => setIsOnboarding(true)}
             devices={devices}
             onSelectDevice={handleDeviceSelect}
             onDeviceAdded={handleDeviceAdded}
-            className="h-full shadow-xl md:shadow-none"
-            isLoading={isLoadingDevices}
+            appName={selectedApp.name}
+            appId={selectedApp.id}
+            isLoadingDevices={isLoadingDevices}
             onNavigateBack={() => setShowAppSelector(true)}
+            className="h-full shadow-xl md:shadow-none"
           />
         ) : (
-          <div className="w-80 bg-white dark:bg-black border-r border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-400">
-            {isLoadingApps ? <div className="w-8 h-8 border-4 border-zinc-300 border-t-[#607AD6] rounded-full animate-spin"></div> : "Select an App"}
+          <div className="w-[20vw] min-w-[280px] max-w-[320px] bg-white dark:bg-zinc-950 border-r border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-400 h-full">
+            {isLoadingApps ? <div className="w-8 h-8 border-4 border-zinc-300 border-t-blue-600 rounded-full animate-spin"></div> : "Select an App"}
           </div>
         )}
 
         <div
-          className="md:hidden absolute inset-0 -z-10 bg-black/50"
+          className="md:hidden absolute inset-0 -z-10 bg-black/50 backdrop-blur-sm"
           onClick={() => setIsMobileMenuOpen(false)}
           style={{ display: isMobileMenuOpen ? 'block' : 'none' }}
         ></div>
