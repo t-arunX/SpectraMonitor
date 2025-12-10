@@ -39,21 +39,21 @@ const DeveloperTools = ({ deviceId }: { deviceId: string }) => {
     };
 
     return (
-        <div className="p-6 h-full overflow-y-auto space-y-8 bg-gradient-to-b from-slate-950 to-slate-900">
+        <div className="p-6 h-full overflow-y-auto space-y-8 bg-gradient-to-b from-zinc-50 to-zinc-100 dark:from-zinc-950 dark:to-zinc-900">
 
             {/* HEADER */}
             <div className="flex items-center justify-between">
                 <div>
-                    <h2 className="text-3xl font-semibold text-white tracking-tight">
+                    <h2 className="text-3xl font-semibold text-zinc-900 dark:text-white tracking-tight">
                         Developer Tools
                     </h2>
-                    <p className="text-sm text-slate-400 mt-1">
+                    <p className="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
                         Debug, analyze and control your device remotely.
                     </p>
                 </div>
 
-                <div className="p-3 rounded-xl bg-slate-800/60 backdrop-blur shadow-md border border-slate-700">
-                    <Settings className="text-slate-300" size={22} />
+                <div className="p-3 rounded-xl bg-zinc-200 dark:bg-zinc-800/60 backdrop-blur shadow-md border border-zinc-300 dark:border-zinc-700">
+                    <Settings className="text-zinc-700 dark:text-zinc-300" size={22} />
                 </div>
             </div>
 
@@ -82,8 +82,8 @@ const DeveloperTools = ({ deviceId }: { deviceId: string }) => {
                     <button
                         key={i}
                         onClick={onClick}
-                        className="group flex flex-col items-center p-4 rounded-2xl bg-slate-900/60 backdrop-blur border 
-                        border-slate-800 hover:border-slate-700 hover:bg-slate-800/80 transition-all 
+                        className="group flex flex-col items-center p-4 rounded-2xl bg-white dark:bg-zinc-900/60 backdrop-blur border 
+                        border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 transition-all 
                         shadow-md hover:shadow-lg"
                     >
                         <div
@@ -92,7 +92,7 @@ const DeveloperTools = ({ deviceId }: { deviceId: string }) => {
                         >
                             <Icon size={22} />
                         </div>
-                        <span className="text-sm font-medium text-slate-200 group-hover:text-white">
+                        <span className="text-sm font-medium text-zinc-700 dark:text-zinc-200 group-hover:text-zinc-900 dark:group-hover:text-white">
                             {label}
                         </span>
                     </button>
@@ -100,8 +100,8 @@ const DeveloperTools = ({ deviceId }: { deviceId: string }) => {
             </div>
 
             {/* SYSTEM ACTIONS */}
-            <div className="rounded-xl p-5 bg-slate-900/60 border border-slate-800 shadow-lg backdrop-blur">
-                <h3 className="text-sm font-semibold text-slate-300 mb-3 uppercase tracking-wide">
+            <div className="rounded-xl p-5 bg-white dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 shadow-lg backdrop-blur">
+                <h3 className="text-sm font-semibold text-zinc-700 dark:text-zinc-300 mb-3 uppercase tracking-wide">
                     System Actions
                 </h3>
 
@@ -132,15 +132,15 @@ const DeveloperTools = ({ deviceId }: { deviceId: string }) => {
                         <button
                             key={i}
                             onClick={action}
-                            className="flex items-start gap-4 p-4 rounded-lg bg-slate-800/40 hover:bg-slate-800/70 
-                            transition-all border border-slate-800 hover:border-slate-700 w-full"
+                            className="flex items-start gap-4 p-4 rounded-lg bg-zinc-100 dark:bg-zinc-800/40 hover:bg-zinc-200 dark:hover:bg-zinc-800/70 
+                            transition-all border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 w-full"
                         >
                             <Icon className={`mt-1 ${color}`} size={22} />
                             <div className="text-left">
-                                <p className="text-sm font-semibold text-slate-200">
+                                <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-200">
                                     {title}
                                 </p>
-                                <p className="text-xs text-slate-400 mt-1">
+                                <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1">
                                     {desc}
                                 </p>
                             </div>
@@ -150,8 +150,8 @@ const DeveloperTools = ({ deviceId }: { deviceId: string }) => {
             </div>
 
             {/* DIAGNOSTICS */}
-            <div className="rounded-xl p-5 bg-slate-900/60 border border-slate-800 shadow-lg backdrop-blur">
-                <h3 className="text-sm font-semibold text-slate-300 mb-3 uppercase tracking-wide">
+            <div className="rounded-xl p-5 bg-zinc-900/60 border border-zinc-800 shadow-lg backdrop-blur">
+                <h3 className="text-sm font-semibold text-zinc-300 mb-3 uppercase tracking-wide">
                     Quick Diagnostics
                 </h3>
 
@@ -178,8 +178,8 @@ const DeveloperTools = ({ deviceId }: { deviceId: string }) => {
                     ].map(({ label, icon: Icon, value, color }, i) => (
                         <div
                             key={i}
-                            className="p-4 rounded-xl bg-slate-800/40 border border-slate-700/50 
-                            hover:bg-slate-800 transition-all"
+                            className="p-4 rounded-xl bg-zinc-800/40 border border-zinc-700/50 
+                            hover:bg-zinc-800 transition-all"
                         >
                             <div className={`flex items-center gap-2 ${color}`}>
                                 <Icon size={16} />
@@ -196,22 +196,22 @@ const DeveloperTools = ({ deviceId }: { deviceId: string }) => {
             </div>
 
             {/* EXPORT SECTION */}
-            <div className="rounded-xl p-5 bg-slate-900/60 border border-slate-800 shadow-lg backdrop-blur">
-                <h3 className="text-sm font-semibold text-slate-300 mb-3 uppercase tracking-wide">
+            <div className="rounded-xl p-5 bg-zinc-900/60 border border-zinc-800 shadow-lg backdrop-blur">
+                <h3 className="text-sm font-semibold text-zinc-300 mb-3 uppercase tracking-wide">
                     Export Data
                 </h3>
 
                 <button
                     onClick={() => setShowExportLogs(true)}
-                    className="flex items-start gap-4 p-4 rounded-lg bg-slate-800/40 hover:bg-slate-800/70 
-                    transition-all border border-slate-800 hover:border-slate-700 w-full"
+                    className="flex items-start gap-4 p-4 rounded-lg bg-zinc-800/40 hover:bg-zinc-800/70 
+                    transition-all border border-zinc-800 hover:border-zinc-700 w-full"
                 >
                     <Download className="text-indigo-400 mt-1" size={22} />
                     <div>
-                        <p className="text-sm font-semibold text-slate-200">
+                        <p className="text-sm font-semibold text-zinc-200">
                             Export Logs
                         </p>
-                        <p className="text-xs text-slate-400 mt-1">
+                        <p className="text-xs text-zinc-400 mt-1">
                             Download all logs collected from this device.
                         </p>
                     </div>
@@ -221,7 +221,7 @@ const DeveloperTools = ({ deviceId }: { deviceId: string }) => {
             {/* CONFIRM MODAL */}
             {confirmType && (
                 <div className="fixed inset-0 bg-black/60 backdrop-blur-md flex justify-center items-center z-50 p-4 animate-fadeIn">
-                    <div className="bg-slate-900 border border-slate-700 rounded-2xl p-6 w-full max-w-sm shadow-xl animate-scaleIn">
+                    <div className="bg-zinc-900 border border-zinc-700 rounded-2xl p-6 w-full max-w-sm shadow-xl animate-scaleIn">
                         <div className="w-14 h-14 mx-auto rounded-full bg-red-500/20 flex items-center justify-center text-red-400 shadow-inner">
                             <AlertTriangle size={28} />
                         </div>
@@ -229,14 +229,14 @@ const DeveloperTools = ({ deviceId }: { deviceId: string }) => {
                         <h3 className="text-lg text-white font-bold mt-5 text-center">
                             {confirmData[confirmType].title}
                         </h3>
-                        <p className="text-sm text-slate-400 mt-2 text-center">
+                        <p className="text-sm text-zinc-400 mt-2 text-center">
                             {confirmData[confirmType].desc}
                         </p>
 
                         <div className="mt-6 flex justify-center gap-3">
                             <button
                                 onClick={() => setConfirmType(null)}
-                                className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+                                className="px-4 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 transition"
                             >
                                 Cancel
                             </button>
@@ -251,22 +251,22 @@ const DeveloperTools = ({ deviceId }: { deviceId: string }) => {
             {/* DEVICE INFO MODAL */}
             {showDeviceInfo && (
                 <div className="fixed inset-0 bg-black/60 backdrop-blur-md flex justify-center items-center z-50 p-4 animate-fadeIn">
-                    <div className="bg-slate-900 rounded-2xl border border-slate-700 shadow-xl w-full max-w-lg overflow-hidden animate-scaleIn">
+                    <div className="bg-zinc-900 rounded-2xl border border-zinc-700 shadow-xl w-full max-w-lg overflow-hidden animate-scaleIn">
 
-                        <div className="flex items-center justify-between p-4 border-b border-slate-700">
+                        <div className="flex items-center justify-between p-4 border-b border-zinc-700">
                             <div className="flex items-center gap-2 text-white">
                                 <Smartphone size={18} className="text-green-400" />
                                 <span className="font-semibold">Device Info</span>
                             </div>
                             <button
                                 onClick={() => setShowDeviceInfo(false)}
-                                className="text-slate-400 hover:text-white"
+                                className="text-zinc-400 hover:text-white"
                             >
                                 <X size={20} />
                             </button>
                         </div>
 
-                        <pre className="p-4 text-xs text-slate-300 whitespace-pre-wrap font-mono leading-relaxed">
+                        <pre className="p-4 text-xs text-zinc-300 whitespace-pre-wrap font-mono leading-relaxed">
                             {JSON.stringify(
                                 {
                                     id: deviceId,
@@ -288,13 +288,13 @@ const DeveloperTools = ({ deviceId }: { deviceId: string }) => {
             {/* EXPORT LOGS MODAL */}
             {showExportLogs && (
                 <div className="fixed inset-0 bg-black/60 backdrop-blur-md flex justify-center items-center z-50 p-4 animate-fadeIn">
-                    <div className="bg-slate-900 rounded-2xl border border-slate-700 shadow-xl p-6 max-w-sm w-full text-center animate-scaleIn">
+                    <div className="bg-zinc-900 rounded-2xl border border-zinc-700 shadow-xl p-6 max-w-sm w-full text-center animate-scaleIn">
                         <Download className="text-indigo-400 mx-auto" size={36} />
 
                         <h3 className="text-lg text-white font-semibold mt-4">
                             Export Logs
                         </h3>
-                        <p className="text-sm text-slate-400 mt-2">
+                        <p className="text-sm text-zinc-400 mt-2">
                             Download all logs captured from this device.
                         </p>
 

@@ -5,13 +5,10 @@ interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   glow?: boolean;
 }
 
-export const Card: React.FC<CardProps> = ({ children, className, glow, ...props }) => {
+export const Card: React.FC<CardProps> = ({ children, className = '', ...props }) => {
   return (
-    <div 
-      className={twMerge(
-        "bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-xl p-3 shadow-sm relative overflow-hidden transition-all duration-300 hover:border-zinc-300 dark:hover:border-zinc-700",
-        className
-      )} 
+    <div
+      className={`bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 shadow-sm ${className}`}
       {...props}
     >
       {children}

@@ -15,12 +15,12 @@ const userStats: Record<string, number> = {
 
 /* ---------- FIREBASE COLOR PALETTE (EXACT MATCH) ---------- */
 
-const FIREBASE_BG = "#0f172a";          // slate-900 (replaces #1A1C1E)
-const FIREBASE_CARD = "#1e293b";        // slate-800 (replaces #212326)
-const FIREBASE_BORDER = "#334155";      // slate-700 (replaces #2C2F33)
+const FIREBASE_BG = "#0f172a";          // zinc-900 (replaces #1A1C1E)
+const FIREBASE_CARD = "#1e293b";        // zinc-800 (replaces #212326)
+const FIREBASE_BORDER = "#334155";      // zinc-700 (replaces #2C2F33)
 
-const FIREBASE_TEXT = "#e2e8f0";        // slate-100 (replaces #E5E7EB)
-const FIREBASE_TEXT_MUTED = "#94a3b8";  // slate-400 (replaces #9CA3AF)
+const FIREBASE_TEXT = "#e2e8f0";        // zinc-100 (replaces #E5E7EB)
+const FIREBASE_TEXT_MUTED = "#94a3b8";  // zinc-400 (replaces #9CA3AF)
 
 const FIREBASE_BLUE = "#60a5fa";        // blue-400 (same purpose)
 const FIREBASE_BLUE_DARK = "#2563eb";   // blue-600 (same purpose)

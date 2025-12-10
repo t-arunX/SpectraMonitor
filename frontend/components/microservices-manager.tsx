@@ -195,7 +195,7 @@ const MicroservicesManager = () => {
           }}
         >
           {/* Input Ports */}
-          <div className="absolute -left-2 top-1/2 -translate-y-1/2 flex flex-col gap-2">
+          <div className="absolute -left-2 top-1/2 -tranzinc-y-1/2 flex flex-col gap-2">
             {Array.from({ length: node.ports.input }).map((_, i) => (
               <div
                 key={`in-${i}`}
@@ -211,7 +211,7 @@ const MicroservicesManager = () => {
           </div>
 
           {/* Output Ports */}
-          <div className="absolute -right-2 top-1/2 -translate-y-1/2 flex flex-col gap-2">
+          <div className="absolute -right-2 top-1/2 -tranzinc-y-1/2 flex flex-col gap-2">
             {Array.from({ length: node.ports.output }).map((_, i) => (
               <div
                 key={`out-${i}`}
@@ -786,7 +786,7 @@ const MicroservicesManager = () => {
           )}
 
           {connecting && (
-            <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-blue-600 text-white px-4 py-2 rounded-lg shadow-lg text-sm font-medium">
+            <div className="absolute top-4 left-1/2 -tranzinc-x-1/2 bg-blue-600 text-white px-4 py-2 rounded-lg shadow-lg text-sm font-medium">
               Click on a target port to connect
             </div>
           )}

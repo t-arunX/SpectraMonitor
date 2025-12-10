@@ -144,8 +144,8 @@ const DatabaseManager = () => {
         if (!activeDB) return null;
 
         return (
-            <div className="p-4 border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-lg mb-4 shadow-sm">
-                <h3 className="text-lg font-semibold flex items-center gap-2 mb-3 text-slate-700 dark:text-slate-200">
+            <div className="p-4 border border-zinc-300 dark:border-zinc-800 bg-white dark:bg-black rounded-lg mb-4 shadow-sm">
+                <h3 className="text-lg font-semibold flex items-center gap-2 mb-3 text-zinc-700 dark:text-zinc-200">
                     <Settings size={18} className="text-indigo-500" />
                     Database Configuration
                 </h3>
@@ -160,11 +160,11 @@ const DatabaseManager = () => {
                         "journalMode"
                     ].map((key) => (
                         <div key={key}>
-                            <label className="text-slate-600 dark:text-slate-400">
+                            <label className="text-zinc-600 dark:text-zinc-400">
                                 {key}
                             </label>
                             <input
-                                className="w-full bg-white dark:bg-slate-800 text-slate-800 dark:text-white border border-slate-300 dark:border-slate-700 rounded px-2 py-1"
+                                className="w-full bg-white dark:bg-zinc-800 text-zinc-800 dark:text-white border border-zinc-300 dark:border-zinc-700 rounded px-2 py-1"
                                 value={(activeDB as any)[key]}
                                 onChange={(e) =>
                                     setActiveDB({
@@ -177,11 +177,11 @@ const DatabaseManager = () => {
                     ))}
 
                     <div>
-                        <label className="text-slate-600 dark:text-slate-400">
+                        <label className="text-zinc-600 dark:text-zinc-400">
                             Encrypted
                         </label>
                         <select
-                            className="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded px-2 py-1"
+                            className="w-full bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded px-2 py-1"
                             value={activeDB.encrypted ? "yes" : "no"}
                             onChange={(e) =>
                                 setActiveDB({
@@ -197,11 +197,11 @@ const DatabaseManager = () => {
 
                     {activeDB.encrypted && (
                         <div>
-                            <label className="text-slate-600 dark:text-slate-400">
+                            <label className="text-zinc-600 dark:text-zinc-400">
                                 Encryption Key
                             </label>
                             <input
-                                className="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded px-2 py-1"
+                                className="w-full bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded px-2 py-1"
                                 value={activeDB.encryptionKey || ""}
                                 onChange={(e) =>
                                     setActiveDB({
@@ -214,11 +214,11 @@ const DatabaseManager = () => {
                     )}
 
                     <div>
-                        <label className="text-slate-600 dark:text-slate-400">
+                        <label className="text-zinc-600 dark:text-zinc-400">
                             Auto Backup
                         </label>
                         <select
-                            className="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded px-2 py-1"
+                            className="w-full bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded px-2 py-1"
                             value={activeDB.autoBackup ? "yes" : "no"}
                             onChange={(e) =>
                                 setActiveDB({
@@ -240,9 +240,9 @@ const DatabaseManager = () => {
         if (!activeDB) return null;
 
         return (
-            <div className="flex border border-slate-300 dark:border-slate-800 rounded-lg overflow-hidden">
-                <aside className="w-52 bg-slate-100 dark:bg-slate-900 border-r border-slate-300 dark:border-slate-800">
-                    <h3 className="p-3 font-semibold text-sm border-b border-slate-300 dark:border-slate-800 flex items-center gap-2 text-slate-700 dark:text-slate-200">
+            <div className="flex border border-zinc-300 dark:border-zinc-800 rounded-lg overflow-hidden">
+                <aside className="w-52 bg-zinc-100 dark:bg-black border-r border-zinc-300 dark:border-zinc-800">
+                    <h3 className="p-3 font-semibold text-sm border-b border-zinc-300 dark:border-zinc-800 flex items-center gap-2 text-zinc-700 dark:text-zinc-200">
                         <Database size={16} /> Tables
                     </h3>
 
@@ -256,8 +256,8 @@ const DatabaseManager = () => {
                                     }}
                                     className={`w-full px-2 py-1 rounded text-left ${
                                         activeTable?.name === table.name
-                                            ? "bg-indigo-100 dark:bg-slate-700 text-slate-900 dark:text-white border border-indigo-400 dark:border-indigo-500"
-                                            : "hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300"
+                                            ? "bg-indigo-100 dark:bg-zinc-700 text-zinc-900 dark:text-white border border-indigo-400 dark:border-indigo-500"
+                                            : "hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
                                     }`}
                                 >
                                     {table.name}
@@ -267,20 +267,20 @@ const DatabaseManager = () => {
                     </ul>
                 </aside>
 
-                <div className="flex-1 p-4 overflow-auto bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200">
+                <div className="flex-1 p-4 overflow-auto bg-white dark:bg-zinc-950 text-zinc-800 dark:text-zinc-200">
                     {activeTable ? (
-                        <table className="w-full text-xs border border-slate-300 dark:border-slate-700">
-                            <thead className="bg-slate-200 dark:bg-slate-800">
+                        <table className="w-full text-xs border border-zinc-300 dark:border-zinc-700">
+                            <thead className="bg-zinc-200 dark:bg-zinc-800">
                                 <tr>
                                     {Object.keys(activeTable.rows[0] || {}).map((key) => (
                                         <th
-                                            className="border border-slate-300 dark:border-slate-700 p-2 text-slate-700 dark:text-slate-200"
+                                            className="border border-zinc-300 dark:border-zinc-700 p-2 text-zinc-700 dark:text-zinc-200"
                                             key={key}
                                         >
                                             {key}
                                         </th>
                                     ))}
-                                    <th className="border border-slate-300 dark:border-slate-700 p-2 text-slate-700 dark:text-slate-200">
+                                    <th className="border border-zinc-300 dark:border-zinc-700 p-2 text-zinc-700 dark:text-zinc-200">
                                         Actions
                                     </th>
                                 </tr>
@@ -290,16 +290,16 @@ const DatabaseManager = () => {
                                 {activeTable.rows.map((row) => (
                                     <tr
                                         key={row.id}
-                                        className="bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800"
+                                        className="bg-white dark:bg-black hover:bg-zinc-50 dark:hover:bg-zinc-800"
                                     >
                                         {Object.keys(row).map((key) => (
                                             <td
                                                 key={key}
-                                                className="border border-slate-300 dark:border-slate-700 p-2"
+                                                className="border border-zinc-300 dark:border-zinc-700 p-2"
                                             >
                                                 {editingRowId === row.id ? (
                                                     <input
-                                                        className="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded px-1 py-0.5 text-slate-700 dark:text-slate-200"
+                                                        className="w-full bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded px-1 py-0.5 text-zinc-700 dark:text-zinc-200"
                                                         value={editRowData[key]}
                                                         onChange={(e) =>
                                                             setEditRowData({
@@ -314,7 +314,7 @@ const DatabaseManager = () => {
                                             </td>
                                         ))}
 
-                                        <td className="border border-slate-300 dark:border-slate-700 p-2">
+                                        <td className="border border-zinc-300 dark:border-zinc-700 p-2">
                                             {editingRowId === row.id ? (
                                                 <button
                                                     className="px-2 py-1 bg-green-600 hover:bg-green-700 text-white rounded text-xs flex gap-1 items-center"
@@ -324,7 +324,7 @@ const DatabaseManager = () => {
                                                 </button>
                                             ) : (
                                                 <button
-                                                    className="px-2 py-1 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 rounded text-xs flex gap-1 items-center text-slate-700 dark:text-slate-200"
+                                                    className="px-2 py-1 bg-zinc-200 dark:bg-zinc-700 hover:bg-zinc-300 dark:hover:bg-zinc-600 rounded text-xs flex gap-1 items-center text-zinc-700 dark:text-zinc-200"
                                                     onClick={() => {
                                                         setEditingRowId(row.id);
                                                         setEditRowData(row);
@@ -339,7 +339,7 @@ const DatabaseManager = () => {
                             </tbody>
                         </table>
                     ) : (
-                        <div className="text-slate-500 dark:text-slate-400">
+                        <div className="text-zinc-500 dark:text-zinc-400">
                             Select a table
                         </div>
                     )}
@@ -349,17 +349,17 @@ const DatabaseManager = () => {
     };
 
     return (
-        <div className="h-full flex bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-white rounded-lg border border-slate-300 dark:border-slate-800 overflow-hidden">
+        <div className="h-full flex bg-zinc-50 dark:bg-zinc-950 text-zinc-800 dark:text-white rounded-lg border border-zinc-300 dark:border-zinc-800 overflow-hidden">
 
-            <aside className="w-60 border-r border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900">
-                <div className="p-3 border-b border-slate-300 dark:border-slate-800 flex items-center justify-between">
-                    <span className="font-semibold text-sm flex items-center gap-2 text-slate-700 dark:text-slate-200">
+            <aside className="w-60 border-r border-zinc-300 dark:border-zinc-800 bg-white dark:bg-black">
+                <div className="p-3 border-b border-zinc-300 dark:border-zinc-800 flex items-center justify-between">
+                    <span className="font-semibold text-sm flex items-center gap-2 text-zinc-700 dark:text-zinc-200">
                         <Database size={16} className="text-indigo-500" /> Databases
                     </span>
 
                     <button
                         onClick={() => setShowAddDB(true)}
-                        className="bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 p-1.5 rounded text-slate-700 dark:text-slate-200"
+                        className="bg-zinc-200 hover:bg-zinc-300 dark:bg-zinc-800 dark:hover:bg-zinc-700 p-1.5 rounded text-zinc-700 dark:text-zinc-200"
                     >
                         <Plus size={14} />
                     </button>
@@ -371,8 +371,8 @@ const DatabaseManager = () => {
                             <button
                                 className={`w-full px-3 py-2 rounded-lg text-left ${
                                     activeDB?.id === db.id
-                                        ? "bg-indigo-100 dark:bg-slate-700 border border-indigo-400 dark:border-indigo-500 text-slate-900 dark:text-white"
-                                        : "hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300"
+                                        ? "bg-indigo-100 dark:bg-zinc-700 border border-indigo-400 dark:border-indigo-500 text-zinc-900 dark:text-white"
+                                        : "hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
                                 }`}
                                 onClick={() => {
                                     setActiveDB(db);
@@ -380,7 +380,7 @@ const DatabaseManager = () => {
                                 }}
                             >
                                 <div className="font-medium">{db.type}</div>
-                                <div className="text-slate-500 dark:text-slate-400 text-[11px]">
+                                <div className="text-zinc-500 dark:text-zinc-400 text-[11px]">
                                     v{db.version} • {db.fileSize}
                                 </div>
                             </button>
@@ -391,8 +391,8 @@ const DatabaseManager = () => {
 
             {showAddDB && (
                 <div className="absolute inset-0 bg-black/30 dark:bg-black/60 backdrop-blur-sm flex items-center justify-center">
-                    <div className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 p-6 rounded-lg w-80 text-center shadow-lg">
-                        <h3 className="font-semibold text-sm mb-4 text-slate-700 dark:text-slate-200">
+                    <div className="bg-white dark:bg-black border border-zinc-300 dark:border-zinc-800 p-6 rounded-lg w-80 text-center shadow-lg">
+                        <h3 className="font-semibold text-sm mb-4 text-zinc-700 dark:text-zinc-200">
                             Add Database
                         </h3>
 
@@ -405,7 +405,7 @@ const DatabaseManager = () => {
 
                         <button
                             onClick={() => setShowAddDB(false)}
-                            className="text-slate-500 dark:text-slate-400 text-xs mt-3"
+                            className="text-zinc-500 dark:text-zinc-400 text-xs mt-3"
                         >
                             Cancel
                         </button>

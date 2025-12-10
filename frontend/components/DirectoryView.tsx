@@ -32,38 +32,38 @@ const DirectoryView = ({ deviceId }: { deviceId: string }) => {
   //──────────────────────────────────────────────
   // COLLAPSIBLE PANEL (Finder-like)
   //──────────────────────────────────────────────
- const Section = ({ title, children }: any) => {
-  const [open, setOpen] = useState(true);
+  const Section = ({ title, children }: any) => {
+    const [open, setOpen] = useState(true);
 
-  return (
-    <div className="border border-slate-700 rounded">
-      <button
-        onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-3 py-2 
-                   bg-slate-800 text-white text-sm"
-      >
-        <span>{title}</span>
-        <ChevronDown
-          size={18}
-          className={`transition-transform ${open ? "rotate-180" : ""}`}
-        />
-      </button>
+    return (
+      <div className="border border-zinc-200 dark:border-zinc-700 rounded">
+        <button
+          onClick={() => setOpen(!open)}
+          className="w-full flex items-center justify-between px-3 py-2 
+                   bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-white text-sm"
+        >
+          <span>{title}</span>
+          <ChevronDown
+            size={18}
+            className={`transition-transform ${open ? "rotate-180" : ""}`}
+          />
+        </button>
 
-      {open && (
-        <div
-          className="
+        {open && (
+          <div
+            className="
               p-3 
-              bg-slate-900 text-slate-300 text-xs font-mono 
+              bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 text-xs font-mono 
               overflow-auto            // <-- ADD THIS
               max-h-60                 // <-- OPTIONAL: sets scroll box height
            "
-        >
-          {children}
-        </div>
-      )}
-    </div>
-  );
-};
+          >
+            {children}
+          </div>
+        )}
+      </div>
+    );
+  };
 
 
   //──────────────────────────────────────────────
@@ -71,8 +71,8 @@ const DirectoryView = ({ deviceId }: { deviceId: string }) => {
   //──────────────────────────────────────────────
   const renderBreadcrumbs = () => (
     <div className="flex items-center gap-2 text-sm px-2 py-2 
-                    bg-slate-800/30 rounded-lg mb-4 backdrop-blur-md shadow-sm
-                    border border-slate-700/40">
+                    bg-zinc-100 dark:bg-zinc-800/30 rounded-lg mb-4 backdrop-blur-md shadow-sm
+                    border border-zinc-200 dark:border-zinc-700/40">
       {breadcrumb.map((item, idx) => {
         const isLast = idx === breadcrumb.length - 1;
         return (
@@ -84,17 +84,16 @@ const DirectoryView = ({ deviceId }: { deviceId: string }) => {
                   setSelected(item.children ? item : null);
                 }
               }}
-              className={`transition ${
-                isLast
-                  ? "text-white font-semibold cursor-default"
-                  : "text-slate-400 hover:text-white"
-              }`}
+              className={`transition ${isLast
+                  ? "text-zinc-900 dark:text-white font-semibold cursor-default"
+                  : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+                }`}
             >
               {item.name === "/" ? "root" : item.name}
             </button>
 
             {!isLast && (
-              <ChevronRight size={14} className="text-slate-500" />
+              <ChevronRight size={14} className="text-zinc-500 dark:text-zinc-500" />
             )}
           </div>
         );
@@ -107,7 +106,7 @@ const DirectoryView = ({ deviceId }: { deviceId: string }) => {
   //──────────────────────────────────────────────
   const renderDetails = (item: DirectoryItem) => (
     <div className="p-6 h-full flex flex-col bg-gradient-to-b
-                    from-slate-900 via-slate-950 to-black text-white">
+                    from-zinc-50 via-white to-zinc-100 dark:from-zinc-900 dark:via-zinc-950 dark:to-black text-zinc-900 dark:text-white">
 
       {/* Back */}
       <div className="flex items-center mb-5">
@@ -117,7 +116,7 @@ const DirectoryView = ({ deviceId }: { deviceId: string }) => {
             setBreadcrumb(newCrumbs);
             setSelected(newCrumbs[newCrumbs.length - 1] || null);
           }}
-          className="flex items-center gap-2 text-slate-400 hover:text-white transition"
+          className="flex items-center gap-2 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition"
         >
           <ArrowLeft size={18} /> Back
         </button>
@@ -144,7 +143,7 @@ const DirectoryView = ({ deviceId }: { deviceId: string }) => {
         {item.type === "folder" && (
           <Section title="Children">
             {!item.children?.length ? (
-              <div className="text-slate-500">Empty folder</div>
+              <div className="text-zinc-500 dark:text-zinc-500">Empty folder</div>
             ) : (
               <div className="grid grid-cols-1 gap-2">
                 {item.children.map((child) => (
@@ -155,18 +154,18 @@ const DirectoryView = ({ deviceId }: { deviceId: string }) => {
                       setBreadcrumb([...breadcrumb, child]);
                     }}
                     className="flex items-center gap-3 p-3 rounded-lg border 
-                               border-slate-700 bg-slate-900/80 hover:bg-slate-800 
+                               border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900/80 hover:bg-zinc-100 dark:hover:bg-zinc-800 
                                cursor-pointer transition"
                   >
                     {child.type === "folder" ? (
                       <Folder size={18} className="text-blue-400" />
                     ) : (
-                      <File size={18} className="text-slate-400" />
+                      <File size={18} className="text-zinc-400 dark:text-zinc-400" />
                     )}
 
                     <div>
                       <div className="text-sm tracking-tight">{child.name}</div>
-                      <div className="text-xs text-slate-500">
+                      <div className="text-xs text-zinc-500 dark:text-zinc-500">
                         {child.type} • {child.size} • {child.modified}
                       </div>
                     </div>
@@ -186,9 +185,9 @@ const DirectoryView = ({ deviceId }: { deviceId: string }) => {
   if (selected) return renderDetails(selected);
 
   return (
-    <div className="p-6 h-full bg-gradient-to-b from-slate-900 to-black">
+    <div className="p-6 h-full bg-gradient-to-b from-zinc-50 to-white dark:from-zinc-900 dark:to-black">
 
-      <h2 className="text-2xl font-bold text-white mb-4 flex items-center gap-3">
+      <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-3">
         <Folder className="text-blue-400" /> File System
       </h2>
 
@@ -204,23 +203,23 @@ const DirectoryView = ({ deviceId }: { deviceId: string }) => {
                 setBreadcrumb([breadcrumb[0], item]);
               }}
               className="
-                p-4 rounded-xl border border-slate-800
-                bg-slate-900/60 backdrop-blur-md 
+                p-4 rounded-xl border border-zinc-200 dark:border-zinc-800
+                bg-white dark:bg-zinc-900/60 backdrop-blur-md 
                 shadow-lg hover:shadow-xl 
-                hover:bg-slate-800/70 cursor-pointer 
+                hover:bg-zinc-100 dark:hover:bg-zinc-800/70 cursor-pointer 
                 transition-all duration-200 flex items-center gap-4"
             >
-              <div className="p-3 rounded-lg bg-slate-800">
+              <div className="p-3 rounded-lg bg-zinc-100 dark:bg-zinc-800">
                 {item.type === "folder" ? (
                   <Folder size={20} className="text-blue-400" />
                 ) : (
-                  <File size={20} className="text-slate-400" />
+                  <File size={20} className="text-zinc-400 dark:text-zinc-400" />
                 )}
               </div>
 
               <div>
-                <div className="text-white font-medium">{item.name}</div>
-                <div className="text-xs text-slate-400 mt-1">
+                <div className="text-zinc-900 dark:text-white font-medium">{item.name}</div>
+                <div className="text-xs text-zinc-400 dark:text-zinc-400 mt-1">
                   {item.type} • {item.size} • {item.modified}
                 </div>
               </div>

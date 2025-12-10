@@ -22,14 +22,14 @@ export default function Dashboard({ sessions, logs }: any) {
         
         {/* Traffic Chart */}
         <Panel title="Traffic Over Time">
-          <div className="h-60 bg-slate-800/40 rounded-lg flex items-center justify-center text-slate-500">
+          <div className="h-60 bg-zinc-800 dark:bg-zinc-800/40 rounded-lg flex items-center justify-center text-zinc-500 dark:text-zinc-500">
             Chart: Traffic (plug Chart.js / Recharts)
           </div>
         </Panel>
 
         {/* Error Rate Chart */}
         <Panel title="Error Rate">
-          <div className="h-60 bg-slate-800/40 rounded-lg flex items-center justify-center text-slate-500">
+          <div className="h-60 bg-zinc-800 dark:bg-zinc-800/40 rounded-lg flex items-center justify-center text-zinc-500 dark:text-zinc-500">
             Chart: Error Rate
           </div>
         </Panel>
@@ -55,13 +55,13 @@ export default function Dashboard({ sessions, logs }: any) {
             {sessions.slice(0, 6).map((s: any) => (
               <div
                 key={s.id}
-                className="bg-slate-800/40 p-3 rounded-lg border border-slate-700"
+                className="bg-zinc-800 dark:bg-zinc-800/40 p-3 rounded-lg border border-zinc-700 dark:border-zinc-700"
               >
                 <div className="text-white font-medium text-sm">{s.title}</div>
-                <div className="text-slate-400 text-xs mt-1 line-clamp-1">
+                <div className="text-zinc-400 dark:text-zinc-400 text-xs mt-1 line-clamp-1">
                   {s.preview}
                 </div>
-                <div className="text-slate-500 text-[10px] mt-1">
+                <div className="text-zinc-500 dark:text-zinc-500 text-[10px] mt-1">
                   {new Date(s.timestamp).toLocaleString()}
                 </div>
               </div>
@@ -75,7 +75,7 @@ export default function Dashboard({ sessions, logs }: any) {
             {logs.slice(-6).map((l: any) => (
               <div
                 key={l.id}
-                className="bg-slate-800/40 p-3 rounded-lg border border-slate-700"
+                className="bg-zinc-800 dark:bg-zinc-800/40 p-3 rounded-lg border border-zinc-700 dark:border-zinc-700"
               >
                 <div className="flex items-center gap-2">
                   <span
@@ -85,17 +85,17 @@ export default function Dashboard({ sessions, logs }: any) {
                         ? "bg-red-600 text-white"
                         : l.level === "WARN"
                         ? "bg-yellow-500 text-black"
-                        : "bg-slate-700 text-slate-200"}
+                        : "bg-zinc-700 dark:bg-zinc-700 text-zinc-200 dark:text-zinc-200"}
                     `}
                   >
                     {l.level}
                   </span>
-                  <span className="text-slate-300 text-xs">{l.tag}</span>
+                  <span className="text-zinc-300 dark:text-zinc-300 text-xs">{l.tag}</span>
                 </div>
-                <div className="text-sm text-slate-200 mt-1 line-clamp-1">
+                <div className="text-sm text-zinc-200 dark:text-zinc-200 mt-1 line-clamp-1">
                   {l.message}
                 </div>
-                <div className="text-slate-500 text-[10px] mt-1">
+                <div className="text-zinc-500 dark:text-zinc-500 text-[10px] mt-1">
                   {new Date(l.timestamp).toLocaleString()}
                 </div>
               </div>
@@ -105,7 +105,7 @@ export default function Dashboard({ sessions, logs }: any) {
 
         {/* Usage Heatmap */}
         <Panel title="Usage Heatmap">
-          <div className="h-72 bg-slate-800/40 rounded-lg flex items-center justify-center text-slate-500">
+          <div className="h-72 bg-zinc-800 dark:bg-zinc-800/40 rounded-lg flex items-center justify-center text-zinc-500 dark:text-zinc-500">
             Heatmap Placeholder
           </div>
         </Panel>
@@ -120,8 +120,8 @@ export default function Dashboard({ sessions, logs }: any) {
 ------------------------------ */
 
 const MetricCard = ({ title, value, change }: any) => (
-  <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 relative overflow-hidden">
-    <div className="text-xs text-slate-400">{title}</div>
+  <div className="bg-zinc-900 dark:bg-zinc-900 border border-zinc-800 dark:border-zinc-800 rounded-xl p-4 relative overflow-hidden">
+    <div className="text-xs text-zinc-400 dark:text-zinc-400">{title}</div>
     <div className="text-2xl font-semibold text-white mt-1">{value}</div>
     <div className="text-xs mt-1 text-indigo-400">{change}</div>
     <div className="absolute inset-0 bg-indigo-500/5 blur-xl rounded-xl" />
@@ -129,7 +129,7 @@ const MetricCard = ({ title, value, change }: any) => (
 );
 
 const Panel = ({ title, children }: any) => (
-  <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
+  <div className="bg-zinc-900 dark:bg-zinc-900 border border-zinc-800 dark:border-zinc-800 rounded-xl p-4">
     <div className="text-sm font-semibold text-white mb-3">{title}</div>
     {children}
   </div>
@@ -145,7 +145,7 @@ const HealthRow = ({ label, status }: any) => {
 
   return (
     <div className="flex items-center justify-between text-sm">
-      <span className="text-slate-300">{label}</span>
+      <span className="text-zinc-300 dark:text-zinc-300">{label}</span>
       <span className={`${map[status]} font-medium capitalize`}>{status}</span>
     </div>
   );

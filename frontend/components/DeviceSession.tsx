@@ -43,14 +43,14 @@ const DBNode: React.FC<DBNodeProps> = ({ node, level = 0, editingNode, setEditin
 
     return (
         <div style={{ marginLeft: `${level * 12}px` }} className="text-sm font-mono my-1 group">
-            <div className="flex items-center hover:bg-slate-100 dark:hover:bg-slate-800 rounded px-2 py-1 transition-colors">
+            <div className="flex items-center hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded px-2 py-1 transition-colors">
                 <div className="cursor-pointer flex items-center flex-1" onClick={() => setExpanded(!expanded)}>
-                    <span className="text-slate-400 dark:text-slate-500 mr-2 w-4 flex justify-center">
+                    <span className="text-zinc-400 dark:text-zinc-500 mr-2 w-4 flex justify-center">
                         {hasChildren && (expanded ? <ChevronDown size={12} /> : <ChevronRight size={12} />)}
                     </span>
                     <span className="text-purple-600 dark:text-purple-400 mr-2">{node.key}:</span>
                     {hasChildren ? (
-                        <span className="text-slate-500 text-xs">{node.type} [{node.children.length}]</span>
+                        <span className="text-zinc-500 text-xs">{node.type} [{node.children.length}]</span>
                     ) : (
                         isEditing ? (
                             <div className="flex items-center gap-2" onClick={e => e.stopPropagation()}>
@@ -58,7 +58,7 @@ const DBNode: React.FC<DBNodeProps> = ({ node, level = 0, editingNode, setEditin
                                     type="text"
                                     value={tempVal}
                                     onChange={e => setTempVal(e.target.value)}
-                                    className="bg-white dark:bg-slate-900 border border-[#607AD6] text-slate-900 dark:text-white px-1 rounded h-6 w-32 focus:outline-none"
+                                    className="bg-white dark:bg-black border border-[#607AD6] text-zinc-900 dark:text-white px-1 rounded h-6 w-32 focus:outline-none"
                                 />
                                 <button onClick={() => handleUpdateNode(node.key, tempVal)} className="text-green-500 hover:text-green-600"><Check size={14} /></button>
                                 <button onClick={() => setEditingNode(null)} className="text-red-500 hover:text-red-600"><X size={14} /></button>
@@ -160,9 +160,9 @@ const DeviceSession: React.FC<DeviceSessionProps> = ({ device, onToggleTheme, is
     const healthScore = device.health?.score ?? 85;
 
     return (
-        <div className="flex flex-col h-full bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-200">
+        <div className="flex flex-col h-full bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-200">
             {/* Header */}
-            <div className="h-16 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 
+            <div className="h-16 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-black 
                 px-4 lg:px-6 flex items-center justify-between shadow-sm z-10">
 
                 {/* LEFT — COMPACT DEVICE INFO */}
@@ -170,16 +170,16 @@ const DeviceSession: React.FC<DeviceSessionProps> = ({ device, onToggleTheme, is
                     <div
                         className={`w-2.5 h-2.5 rounded-full mt-0.5 ${device.status === "online"
                             ? "bg-green-500 shadow-[0_0_6px_rgba(34,197,94,0  .6)]"
-                            : "bg-slate-400"
+                            : "bg-zinc-400"
                             }`}
                     ></div>
 
                     <div className="leading-tight">
-                        <h2 className="text-slate-900 dark:text-white font-semibold text-sm truncate max-w-[100px] sm:max-w-[150px]">
+                        <h2 className="text-zinc-900 dark:text-white font-semibold text-sm truncate max-w-[100px] sm:max-w-[150px]">
                             {device.userName}
                         </h2>
 
-                        <span className="text-[10px] text-slate-500 dark:text-slate-400 truncate block max-w-[140px]">
+                        <span className="text-[10px] text-zinc-500 dark:text-zinc-400 truncate block max-w-[140px]">
                             {device.model} • {device.osVersion}
                         </span>
                     </div>
@@ -187,9 +187,9 @@ const DeviceSession: React.FC<DeviceSessionProps> = ({ device, onToggleTheme, is
 
                 {/* CENTER — AUTO-SCROLLING TAB BAR */}
                 <div className="flex-1 flex justify-center px-1">
-                    <div className="flex bg-slate-100 dark:bg-slate-800/60 backdrop-blur-sm 
+                    <div className="flex bg-white dark:bg-black/60 backdrop-blur-sm 
                     px-1 py-1 rounded-xl overflow-x-auto no-scrollbar 
-                    border border-slate-200 dark:border-slate-700 
+                    border border-zinc-200 dark:border-zinc-700 
                     max-w-full shadow-inner gap-1 flex-nowrap">
 
                         {[
@@ -211,7 +211,7 @@ const DeviceSession: React.FC<DeviceSessionProps> = ({ device, onToggleTheme, is
                       transition-all whitespace-nowrap 
                       ${activeTab === tab.id
                                         ? "bg-white dark:bg-[#607AD6] text-[#607AD6] dark:text-white shadow"
-                                        : "text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700"
+                                        : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700"
                                     }`}
                             >
                                 <tab.icon size={14} />
@@ -227,10 +227,10 @@ const DeviceSession: React.FC<DeviceSessionProps> = ({ device, onToggleTheme, is
                         <button
                             onClick={onToggleTheme}
                             className="p-2.5 rounded-xl 
-                 text-slate-500 dark:text-slate-400
-                 hover:bg-slate-100 dark:hover:bg-slate-800 
-                 border border-transparent hover:border-slate-300 
-                 dark:hover:border-slate-600 transition"
+                 text-zinc-500 dark:text-zinc-400
+                 hover:bg-zinc-100 dark:hover:bg-zinc-800 
+                 border border-transparent hover:border-zinc-300 
+                 dark:hover:border-zinc-600 transition"
                             title="Toggle Theme"
                         >
                             {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
@@ -243,10 +243,10 @@ const DeviceSession: React.FC<DeviceSessionProps> = ({ device, onToggleTheme, is
             {/* Header End */}
 
             {/* Main Content */}
-            <div className="flex-1 overflow-hidden relative bg-slate-50 dark:bg-slate-950">
+            <div className="flex-1 overflow-hidden relative bg-zinc-50 dark:bg-zinc-950">
                 {activeTab === 'overview' && <OverviewScreen />}
                 {activeTab === 'screen' && (
-                    <div className="bg-white h-full flex flex-col items-center justify-center p-8 bg-slate-200 dark:bg-slate-900/50">
+                    <div className="bg-white h-full flex flex-col items-center justify-center p-8 bg-zinc-200 dark:bg-black/50">
                         {isRequestingScreen && (
                             <div className="absolute inset-0 bg-black/60 z-50 flex flex-col items-center justify-center backdrop-blur-sm">
                                 <div className="w-12 h-12 border-4 border-[#607AD6] border-t-transparent rounded-full animate-spin mb-4"></div>
@@ -282,8 +282,8 @@ const DeviceSession: React.FC<DeviceSessionProps> = ({ device, onToggleTheme, is
 
                 {activeTab === 'crashes' && (
                     // <div className="p-6 overflow-auto">
-                    //     <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">Crash Reports</h2>
-                    //     <div className="text-slate-500 dark:text-slate-400">No crashes recorded</div>
+                    //     <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-4">Crash Reports</h2>
+                    //     <div className="text-zinc-500 dark:text-zinc-400">No crashes recorded</div>
                     // </div>
                     <CrashView />
                 )}
@@ -298,8 +298,8 @@ const DeviceSession: React.FC<DeviceSessionProps> = ({ device, onToggleTheme, is
 
                 {activeTab === 'journey' && (
                     <div className="p-6 overflow-auto">
-                        <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">User Journey</h2>
-                        <div className="text-slate-500 dark:text-slate-400">User interaction timeline</div>
+                        <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-4">User Journey</h2>
+                        <div className="text-zinc-500 dark:text-zinc-400">User interaction timeline</div>
                     </div>
                 )}
 

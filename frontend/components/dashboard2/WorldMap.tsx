@@ -38,7 +38,7 @@ export default function FirebaseMapCard() {
           Active users <span className="text-zinc-400 dark:text-zinc-500">by Country</span>
         </h2>
 
-        <button className="flex items-center gap-2 px-2.5 py-1 rounded-lg text-xs bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 transition-colors">
+        <button className="flex items-center gap-2 px-2.5 py-1 rounded-lg text-xs bg-white dark:bg-black border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 transition-colors">
           <span className="w-1.5 h-1.5 bg-zinc-500 dark:bg-zinc-400 rounded-full animate-pulse"></span>
           <ChevronDown size={14} />
         </button>
