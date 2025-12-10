@@ -102,39 +102,44 @@ const CrashView: React.FC = () => {
   const ListItem: React.FC<{ crash: Crash }> = ({ crash }) => (
     <li
       onClick={() => openCrash(crash.id)}
-      className="w-full cursor-pointer bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-3 hover:shadow transition-shadow flex items-start gap-3"
+      className="w-full cursor-pointer bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl p-4 hover:shadow-lg hover:border-blue-300 dark:hover:border-blue-700 transition-all duration-200 flex items-start gap-4 group transform hover:scale-[1.01]"
     >
-      <div className={`rounded-md p-2 ${badgeBg(crash.level)} flex-shrink-0`}>
-        <Bug size={18} className={`${badgeIconColor(crash.level)}`} />
+      <div className={`rounded-xl p-3 ${badgeBg(crash.level)} flex-shrink-0 group-hover:scale-110 transition-transform`}>
+        <Bug size={20} className={`${badgeIconColor(crash.level)}`} />
       </div>
 
       <div className="flex-1 min-w-0">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">
+            <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100 truncate group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
               {crash.id}
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+            <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1 truncate">
               {crash.description}
             </p>
           </div>
 
           <div className="flex items-start gap-2">
             <span
-              className={`px-2 py-0.5 rounded-full text-xs font-medium ${getLevelBadge(
+              className={`px-2.5 py-1 rounded-lg text-xs font-semibold ${getLevelBadge(
                 crash.level
               )}`}
             >
               {crash.level}
             </span>
-            <ChevronRight size={16} className="text-slate-400 mt-1" />
+            <ChevronRight size={16} className="text-zinc-400 group-hover:text-blue-500 dark:group-hover:text-blue-400 mt-1 group-hover:translate-x-1 transition-all" />
           </div>
         </div>
 
-        <div className="mt-2 text-xs text-slate-500 dark:text-slate-400 flex flex-wrap gap-2">
-          <span>{crash.date}</span>
-          <span>•</span>
-          <span>{crash.location}</span>
+        <div className="mt-3 text-xs text-zinc-500 dark:text-zinc-400 flex flex-wrap gap-3">
+          <span className="flex items-center gap-1">
+            <div className="w-1 h-1 bg-zinc-400 rounded-full" />
+            {crash.date}
+          </span>
+          <span className="flex items-center gap-1">
+            <div className="w-1 h-1 bg-zinc-400 rounded-full" />
+            {crash.location}
+          </span>
         </div>
       </div>
     </li>
@@ -146,20 +151,20 @@ const CrashView: React.FC = () => {
 
       {/* LEFT SIDE LIST */}
       <div className="flex-1 flex flex-col h-full">
-        <div className="px-4 py-3 flex items-center justify-between">
+        <div className="px-6 py-5 flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 bg-gradient-to-r from-white to-zinc-50 dark:from-zinc-950 dark:to-zinc-900">
           <div>
-            <h2 className="text-lg font-semibold">Crash Reports</h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <h2 className="text-xl font-bold bg-gradient-to-r from-red-600 to-orange-600 dark:from-red-400 dark:to-orange-400 bg-clip-text text-transparent">Crash Reports</h2>
+            <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1">
               Inspect recent crash events. Click an item to open details.
             </p>
           </div>
-          <div className="text-xs text-slate-500 dark:text-slate-400">
+          <div className="px-3 py-1.5 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-lg text-xs font-bold">
             {crashList.length} items
           </div>
         </div>
 
-        <div className="px-4 pb-4 overflow-auto flex-1">
-          <ul className="w-full space-y-2">
+        <div className="mt-4 px-6 pb-6 overflow-auto flex-1">
+          <ul className="w-full space-y-3">
             {crashList.map((c) => (
               <ListItem key={c.id} crash={c} />
             ))}
@@ -168,12 +173,12 @@ const CrashView: React.FC = () => {
       </div>
 
       {/* RIGHT SIDE — RESIZABLE PANEL */}
-      
+
 
       {
         activeCrash && (
           // <StackTraceCard report={sampleCrash} />
-          <CrashlyticsUI report= {sampleCrashReport}/>
+          <CrashlyticsUI report={sampleCrashReport} />
         )
       }
 
@@ -191,7 +196,7 @@ const badgeBg = (level: string) => {
     case "Warning":
       return "bg-yellow-100 dark:bg-yellow-900/20";
     default:
-      return "bg-slate-100 dark:bg-slate-800";
+      return "bg-white dark:bg-black";
   }
 };
 
@@ -204,7 +209,7 @@ const badgeIconColor = (level: string) => {
     case "Warning":
       return "text-yellow-500";
     default:
-      return "text-slate-600 dark:text-slate-200";
+      return "text-zinc-600 dark:text-zinc-200";
   }
 };
 
@@ -217,7 +222,7 @@ const getLevelBadge = (level: string) => {
     case "Warning":
       return "bg-yellow-400/10 text-yellow-700 dark:text-yellow-300 border border-yellow-300/30";
     default:
-      return "bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-200 border border-slate-200/60";
+      return "bg-zinc-100 text-zinc-800 dark:bg-zinc-700 dark:text-zinc-200 border border-zinc-200/60";
   }
 };
 

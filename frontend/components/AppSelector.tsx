@@ -32,20 +32,20 @@ const AppSelector: React.FC<AppSelectorProps> = ({ apps, onSelect, onCreate, onA
     };
 
     return (
-        <div className="relative flex flex-col h-full px-6 py-10 bg-slate-50 dark:bg-slate-950 overflow-y-auto">
+        <div className="relative flex flex-col h-full px-6 py-10 bg-zinc-50 dark:bg-zinc-950 overflow-y-auto">
 
             {/* ✨ Light Gradient Overlay */}
-            <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent via-transparent to-slate-50/40 dark:to-black/30"></div>
+            <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent via-transparent to-zinc-50/40 dark:to-black/30"></div>
 
             <div className="max-w-6xl mx-auto w-full relative">
 
                 {/* Header */}
                 <div className="flex justify-between items-end mb-10 animate-fade-in-up">
                     <div>
-                        <h1 className="text-4xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-slate-700 to-slate-500 dark:from-white dark:via-slate-200 dark:to-slate-400">
+                        <h1 className="text-4xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-zinc-900 via-zinc-700 to-zinc-500 dark:from-white dark:via-zinc-200 dark:to-zinc-400">
                             Select Application
                         </h1>
-                        <p className="text-slate-500 dark:text-slate-400 mt-1">
+                        <p className="text-zinc-500 dark:text-zinc-400 mt-1">
                             Choose a project to monitor, or create a new one.
                         </p>
                     </div>
@@ -64,16 +64,16 @@ const AppSelector: React.FC<AppSelectorProps> = ({ apps, onSelect, onCreate, onA
                     {/* Add App Card */}
                     <div 
                         onClick={onCreate}
-                        className="group min-h-[200px] rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 
+                        className="group min-h-[200px] rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700 
                                    hover:border-indigo-500 dark:hover:border-indigo-400 
                                    flex flex-col items-center justify-center cursor-pointer
-                                   hover:bg-slate-100/60 dark:hover:bg-slate-800/30
+                                   hover:bg-zinc-100/60 dark:hover:bg-zinc-800/30
                                    transition-all duration-300 hover:shadow-lg animate-fade-in-up"
                     >
-                        <div className="w-14 h-14 bg-slate-200 dark:bg-slate-800 rounded-xl flex items-center justify-center text-slate-500 group-hover:text-indigo-500 group-hover:bg-slate-300/60 dark:group-hover:bg-slate-700 transition-all mb-4">
+                        <div className="w-14 h-14 bg-zinc-200 dark:bg-zinc-800 rounded-xl flex items-center justify-center text-zinc-500 group-hover:text-indigo-500 group-hover:bg-zinc-300/60 dark:group-hover:bg-zinc-700 transition-all mb-4">
                             <Plus size={28} />
                         </div>
-                        <h3 className="text-lg font-semibold text-slate-600 dark:text-slate-300 group-hover:text-indigo-500">Add New Application</h3>
+                        <h3 className="text-lg font-semibold text-zinc-600 dark:text-zinc-300 group-hover:text-indigo-500">Add New Application</h3>
                     </div>
 
                     {/* App Cards */}
@@ -82,8 +82,8 @@ const AppSelector: React.FC<AppSelectorProps> = ({ apps, onSelect, onCreate, onA
                             key={app.id}
                             onClick={() => handleSelectApp(app.id)}
                             style={{ animationDelay: `${index * 60}ms` }}
-                            className="group bg-white/80 dark:bg-slate-900/70 backdrop-blur-xl 
-                                       rounded-2xl p-6 border border-slate-200/60 dark:border-slate-700/50 
+                            className="group bg-white/80 dark:bg-black/70 backdrop-blur-xl 
+                                       rounded-2xl p-6 border border-zinc-200/60 dark:border-zinc-700/50 
                                        shadow-sm hover:shadow-2xl hover:border-indigo-500/40 dark:hover:border-indigo-400/40
                                        transition-all cursor-pointer relative overflow-hidden animate-fade-in-up"
                         >
@@ -100,32 +100,32 @@ const AppSelector: React.FC<AppSelectorProps> = ({ apps, onSelect, onCreate, onA
                                     <Trash2 size={16} />
                                 </button>
 
-                                <ChevronRight className="text-indigo-500 group-hover:translate-x-1 transition-transform" />
+                                <ChevronRight className="text-indigo-500 group-hover:tranzinc-x-1 transition-transform" />
                             </div>
 
                             {/* Icon + Platform */}
                             <div className="flex items-start justify-between mb-6">
 
                                 {/* Icon */}
-                                <div className="h-14 w-14 rounded-2xl bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 dark:from-slate-700 dark:via-slate-800 dark:to-slate-900 flex items-center justify-center text-3xl shadow-inner">
+                                <div className="h-14 w-14 rounded-2xl bg-gradient-to-br from-zinc-100 via-zinc-200 to-zinc-300 dark:from-zinc-700 dark:via-zinc-800 dark:to-zinc-900 flex items-center justify-center text-3xl shadow-inner">
                                     {app.icon || '📱'}
                                 </div>
 
                                 {/* Platform badge */}
-                                <span className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-600 dark:text-slate-300 tracking-wide shadow-sm">
+                                <span className="px-2.5 py-1 rounded-md bg-white dark:bg-black text-xs font-bold text-zinc-600 dark:text-zinc-300 tracking-wide shadow-sm">
                                     {app.platform.toUpperCase()}
                                 </span>
                             </div>
 
-                            <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1.5">
+                            <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-1.5">
                                 {app.name}
                             </h3>
 
-                            <p className="text-sm text-slate-600 dark:text-slate-400 line-clamp-2 mb-4">
+                            <p className="text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2 mb-4">
                                 {app.description}
                             </p>
 
-                            <div className="flex items-center gap-4 text-xs font-mono text-slate-500 dark:text-slate-500 border-t border-slate-200 dark:border-slate-700 pt-3">
+                            <div className="flex items-center gap-4 text-xs font-mono text-zinc-500 dark:text-zinc-500 border-t border-zinc-200 dark:border-zinc-700 pt-3">
                                 <span>ID: {app.id.slice(0, 8)}...</span>
                                 {app.createdAt && (
                                     <span>• {new Date(app.createdAt).toLocaleDateString()}</span>

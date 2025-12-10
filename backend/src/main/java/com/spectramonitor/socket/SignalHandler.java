@@ -34,6 +34,8 @@ public class SignalHandler extends TextWebSocketHandler {
 
     @Override
     public void afterConnectionEstablished(WebSocketSession session) throws Exception {
+        sessionsByRoom.putIfAbsent(session.getId(), new HashSet<>());
+        sessionsByRoom.get(session.getId()).add(session);
         System.out.println("WebSocket client connected: " + session.getId());
     }
 
@@ -77,28 +79,27 @@ public class SignalHandler extends TextWebSocketHandler {
 
     private void handleDeviceConnect(WebSocketSession session, Map<String, Object> deviceData) {
         String deviceId = (String) deviceData.get("id");
-        
+
         deviceRepository.findByDeviceIdEquals(deviceId).ifPresentOrElse(
-            device -> {
-                device.setStatus("online");
-                device.setLastSeen(new Date());
-                deviceRepository.save(device);
-            },
-            () -> {
-                Device device = new Device();
-                device.setDeviceId(deviceId);
-                device.setAppId((String) deviceData.get("appId"));
-                device.setModel((String) deviceData.get("model"));
-                device.setOsVersion((String) deviceData.get("osVersion"));
-                device.setUserName((String) deviceData.get("userName"));
-                device.setStatus("online");
-                device.setLastSeen(new Date());
-                deviceRepository.save(device);
-            }
-        );
-        
-        broadcastToAll("device:update", 
-            Map.of("id", deviceId, "status", "online"));
+                device -> {
+                    device.setStatus("online");
+                    device.setLastSeen(new Date());
+                    deviceRepository.save(device);
+                },
+                () -> {
+                    Device device = new Device();
+                    device.setDeviceId(deviceId);
+                    device.setAppId((String) deviceData.get("appId"));
+                    device.setModel((String) deviceData.get("model"));
+                    device.setOsVersion((String) deviceData.get("osVersion"));
+                    device.setUserName((String) deviceData.get("userName"));
+                    device.setStatus("online");
+                    device.setLastSeen(new Date());
+                    deviceRepository.save(device);
+                });
+
+        broadcastToAll("device:update",
+                Map.of("id", deviceId, "status", "online"));
     }
 
     private void handleDeviceLog(WebSocketSession session, Map<String, Object> logData) {
@@ -108,21 +109,21 @@ public class SignalHandler extends TextWebSocketHandler {
         log.setMessage((String) logData.get("message"));
         log.setTag((String) logData.get("tag"));
         log.setTimestamp((String) logData.get("timestamp"));
-        
+
         String level = log.getLevel();
         String message = log.getMessage();
         log.setIsAnomaly("error".equals(level) || (message != null && message.contains("Exception")));
         log.setCreatedAt(new Date());
-        
+
         LogEntry savedLog = logRepository.save(log);
-        
+
         broadcastToRoom("session:" + log.getDeviceId(), "log:new", savedLog);
     }
 
     private void handleScreenFrame(WebSocketSession session, Map<String, Object> data) {
         String deviceId = (String) data.get("deviceId");
         String imageBase64 = (String) data.get("imageBase64");
-        
+
         broadcastToRoom("session:" + deviceId, "screen:frame", imageBase64);
     }
 

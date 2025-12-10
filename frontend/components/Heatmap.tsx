@@ -10,16 +10,16 @@ const Heatmap: React.FC = () => {
     }));
 
     return (
-        <div className="relative w-full h-[600px] bg-slate-900 rounded-2xl overflow-hidden border border-slate-700 shadow-lg">
+        <div className="relative w-full h-[600px] bg-zinc-900 dark:bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-700 dark:border-zinc-700 shadow-lg">
             {/* Wireframe Background */}
             <div className="absolute inset-0 flex flex-col items-center pt-10 opacity-30 pointer-events-none">
-                <div className="w-3/4 h-8 bg-slate-600 rounded mb-4"></div>
-                <div className="w-full h-40 bg-slate-700 mb-4"></div>
+                <div className="w-3/4 h-8 bg-zinc-600 dark:bg-zinc-600 rounded mb-4"></div>
+                <div className="w-full h-40 bg-zinc-700 dark:bg-zinc-700 mb-4"></div>
                 <div className="grid grid-cols-2 gap-4 w-full px-4">
-                    <div className="h-24 bg-slate-700 rounded"></div>
-                    <div className="h-24 bg-slate-700 rounded"></div>
-                    <div className="h-24 bg-slate-700 rounded"></div>
-                    <div className="h-24 bg-slate-700 rounded"></div>
+                    <div className="h-24 bg-zinc-700 dark:bg-zinc-700 rounded"></div>
+                    <div className="h-24 bg-zinc-700 dark:bg-zinc-700 rounded"></div>
+                    <div className="h-24 bg-zinc-700 dark:bg-zinc-700 rounded"></div>
+                    <div className="h-24 bg-zinc-700 dark:bg-zinc-700 rounded"></div>
                 </div>
                 <div className="absolute bottom-10 right-10 w-12 h-12 bg-blue-500 rounded-full"></div>
             </div>

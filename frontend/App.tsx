@@ -205,9 +205,9 @@ const App: React.FC = () => {
 
   if (isOnboarding) {
     return (
-      <div className="h-screen w-screen bg-slate-50 dark:bg-slate-950">
+      <div className="h-screen w-screen bg-zinc-50 dark:bg-zinc-950">
         <div className="absolute top-4 right-4 z-50">
-          <button onClick={toggleTheme} className="p-2 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg">
+          <button onClick={toggleTheme} className="p-2 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800 rounded-lg">
             {config.theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
           </button>
         </div>
@@ -225,9 +225,9 @@ const App: React.FC = () => {
 
   if (showAppSelector) {
     return (
-      <div className="h-screen w-screen bg-slate-50 dark:bg-slate-950">
+      <div className="h-screen w-screen bg-zinc-50 dark:bg-zinc-950">
         <div className="absolute top-4 right-4 z-50">
-          <button onClick={toggleTheme} className="p-2 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-lg">
+          <button onClick={toggleTheme} className="p-2 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800 rounded-lg">
             {config.theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
           </button>
         </div>
@@ -253,20 +253,20 @@ const App: React.FC = () => {
   const selectedApp = apps.find(a => a.id === selectedAppId);
 
   return (
-    <div className="flex h-screen w-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-200 font-sans transition-colors duration-200">
+    <div className="flex h-screen w-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-200 font-sans transition-colors duration-200">
 
       {/* Session Timeout Warning Modal */}
       {showTimeoutWarning && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white dark:bg-slate-900 p-8 rounded-2xl shadow-2xl max-w-sm text-center border border-slate-200 dark:border-slate-800 animate-fade-in-up">
-            <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full flex items-center justify-center mx-auto mb-4">
-              <UserCircle size={32} />
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-md animate-fade-in">
+          <div className="bg-white dark:bg-zinc-900 p-8 rounded-3xl shadow-2xl max-w-sm text-center border border-zinc-200 dark:border-zinc-700 animate-scale-in">
+            <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-indigo-600 text-white rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+              <UserCircle size={40} />
             </div>
-            <h2 className="text-xl font-bold mb-2 text-slate-900 dark:text-white">Are you still there?</h2>
-            <p className="text-slate-500 dark:text-slate-400 mb-8 text-sm">You've been inactive for over 15 minutes. We'll keep your session alive if you're still working.</p>
+            <h2 className="text-2xl font-bold mb-3 text-zinc-900 dark:text-white">Still here?</h2>
+            <p className="text-zinc-600 dark:text-zinc-400 mb-8 text-sm leading-relaxed">You've been inactive for 15 minutes. Click below to keep your session active.</p>
             <button
               onClick={resetTimeout}
-              className="bg-[#607AD6] text-white px-6 py-3 rounded-xl font-bold hover:bg-blue-600 transition w-full shadow-lg"
+              className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-8 py-3.5 rounded-xl font-semibold hover:from-blue-700 hover:to-indigo-700 transition-all w-full shadow-lg hover:shadow-xl transform hover:scale-[1.02] active:scale-[0.98]"
             >
               I'm Active
             </button>
@@ -275,23 +275,23 @@ const App: React.FC = () => {
       )}
 
       {/* Mobile Header */}
-      <div className="md:hidden fixed top-0 left-0 right-0 h-14 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex items-center px-4 z-40 justify-between">
-        <div className="flex items-center gap-2">
-          <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="p-2 text-slate-600 dark:text-slate-300">
+      <div className="md:hidden fixed top-0 left-0 right-0 h-16 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-lg border-b border-zinc-200 dark:border-zinc-800 flex items-center px-4 z-40 justify-between shadow-sm">
+        <div className="flex items-center gap-3">
+          <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="p-2 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors">
             <Menu />
           </button>
-          <span className="font-bold text-slate-800 dark:text-white">SpectraMonitor</span>
+          <span className="font-bold text-lg bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">SpectraMonitor</span>
         </div>
-        <div className="flex gap-2">
-          <button onClick={toggleTheme} className="p-2 text-slate-500 dark:text-slate-400">
+        <div className="flex gap-1">
+          <button onClick={toggleTheme} className="p-2.5 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors">
             {config.theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
           </button>
-          <button onClick={() => setShowSettings(true)} className="p-2 text-slate-500"><Settings size={20} /></button>
+          <button onClick={() => setShowSettings(true)} className="p-2.5 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors"><Settings size={20} /></button>
         </div>
       </div>
 
       {/* Sidebar Container */}
-      <div className={`fixed inset-0 z-50 transform ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'} md:relative md:translate-x-0 md:flex md:flex-row transition-transform duration-300 ease-in-out`}>
+      <div className={`fixed inset-0 z-50 transform ${isMobileMenuOpen ? 'tranzinc-x-0' : '-tranzinc-x-full'} md:relative md:tranzinc-x-0 md:flex md:flex-row transition-transform duration-300 ease-in-out`}>
 
         <Sidebar
           apps={apps}
@@ -313,8 +313,8 @@ const App: React.FC = () => {
             onNavigateBack={() => setShowAppSelector(true)}
           />
         ) : (
-          <div className="w-80 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-400">
-            {isLoadingApps ? <div className="w-8 h-8 border-4 border-slate-300 border-t-[#607AD6] rounded-full animate-spin"></div> : "Select an App"}
+          <div className="w-80 bg-white dark:bg-black border-r border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-400">
+            {isLoadingApps ? <div className="w-8 h-8 border-4 border-zinc-300 border-t-[#607AD6] rounded-full animate-spin"></div> : "Select an App"}
           </div>
         )}
 
@@ -326,40 +326,41 @@ const App: React.FC = () => {
       </div>
 
       {/* Floating Action Buttons */}
-      <div className="hidden md:flex fixed bottom-4 left-3 z-50 flex-col gap-4">
-        <button onClick={() => setShowGuide(true)} className="w-10 h-10 rounded-xl flex items-center justify-center text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors" title="User Guide">
-          <HelpCircle size={20} />
+      <div className="hidden md:flex fixed bottom-6 left-6 z-50 flex-col gap-3">
+        <button onClick={() => setShowGuide(true)} className="group w-12 h-12 rounded-2xl flex items-center justify-center bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 hover:border-blue-500 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 hover:shadow-lg transition-all transform hover:scale-110 active:scale-95" title="User Guide">
+          <HelpCircle size={20} className="group-hover:animate-pulse" />
         </button>
-        <button onClick={openProfile} className="w-10 h-10 rounded-xl flex items-center justify-center text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors" title="Profile">
+        <button onClick={openProfile} className="group w-12 h-12 rounded-2xl flex items-center justify-center bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 hover:border-indigo-500 dark:hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 hover:shadow-lg transition-all transform hover:scale-110 active:scale-95" title="Profile">
           <UserCircle size={20} />
         </button>
-        <button onClick={() => setShowSettings(true)} className="w-10 h-10 rounded-xl flex items-center justify-center text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors" title="Settings">
-          <Settings size={20} />
+        <button onClick={() => setShowSettings(true)} className="group w-12 h-12 rounded-2xl flex items-center justify-center bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 hover:border-purple-500 dark:hover:border-purple-500 hover:text-purple-600 dark:hover:text-purple-400 hover:shadow-lg transition-all transform hover:scale-110 active:scale-95" title="Settings">
+          <Settings size={20} className="group-hover:rotate-90 transition-transform duration-300" />
         </button>
       </div>
 
       {/* Main Workspace */}
-      <div className="flex-1 flex flex-col min-w-0 bg-slate-50 dark:bg-slate-950 pt-14 md:pt-0 transition-colors">
+      <div className="flex-1 flex flex-col min-w-0 bg-zinc-50 dark:bg-zinc-950 pt-14 md:pt-0 transition-colors">
 
         {/* Tabs Bar */}
-        <div className="h-11 bg-white/80 dark:bg-slate-950/80 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800 flex items-end px-2 space-x-1 overflow-x-auto no-scrollbar pt-1">
+        <div className="h-12 bg-gradient-to-b from-zinc-50 to-white dark:from-zinc-950 dark:to-zinc-900 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800 flex items-end px-3 space-x-1 overflow-x-auto no-scrollbar pt-1.5 shadow-sm">
 
           {/* Apps Button */}
           <button
             onClick={() => setShowAppSelector(true)}
             className="
-            mr-2 px-3 py-1.5 text-xs font-semibold text-[#607AD6]
-            bg-slate-50 dark:bg-slate-900/40 
-            hover:bg-blue-100 dark:hover:bg-blue-900/30 
-            active:scale-[0.97]
-            rounded-md flex items-center gap-1 transition-all shadow-sm dark:shadow-none
+            mr-3 px-4 py-2 text-xs font-bold text-blue-600 dark:text-blue-400
+            bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950/30 dark:to-indigo-950/30
+            hover:from-blue-100 hover:to-indigo-100 dark:hover:from-blue-900/40 dark:hover:to-indigo-900/40
+            border border-blue-200 dark:border-blue-800
+            active:scale-95
+            rounded-lg flex items-center gap-2 transition-all shadow-sm hover:shadow-md
         "
           >
-            <Layers size={14} /> Apps
+            <Layers size={15} className="animate-pulse" /> Apps
           </button>
 
           {/* Divider */}
-          <div className="w-[1px] h-6 bg-slate-300/70 dark:bg-slate-700/70 mx-1 self-center"></div>
+          <div className="w-[1px] h-6 bg-zinc-300/70 dark:bg-zinc-700/70 mx-1 self-center"></div>
 
           {/* Tabs */}
           {tabs.map((tab) => (
@@ -371,17 +372,17 @@ const App: React.FC = () => {
                 border-t border-x transition-all select-none relative
                 ${activeTabId === tab.id
                   ? `
-                        bg-white dark:bg-slate-900 
+                        bg-white dark:bg-black 
                         text-[#4F6BD8] 
-                        border-slate-200 dark:border-slate-700 
-                        border-b-white dark:border-b-slate-900 
+                        border-zinc-200 dark:border-zinc-700 
+                        border-b-white dark:border-b-zinc-900 
                         mb-[-1px] z-10 font-bold
                         shadow-[0_-1px_6px_rgba(0,0,0,0.08)] dark:shadow-[0_-1px_4px_rgba(0,0,0,0.4)]
                       `
                   : `
-                        bg-transparent border-transparent text-slate-500
-                        hover:bg-slate-100/80 dark:hover:bg-slate-800/40 
-                        hover:text-slate-800 dark:hover:text-slate-200
+                        bg-transparent border-transparent text-zinc-500
+                        hover:bg-zinc-100/80 dark:hover:bg-zinc-800/40 
+                        hover:text-zinc-800 dark:hover:text-zinc-200
                         shadow-none
                       `
                 }
@@ -417,7 +418,7 @@ const App: React.FC = () => {
 
 
         {/* Content Area */}
-        <div className="flex-1 relative overflow-hidden bg-white dark:bg-slate-900 shadow-inner">
+        <div className="flex-1 relative overflow-hidden bg-white dark:bg-black shadow-inner">
           {activeTab?.type === 'device' && activeTab.data && (
             <DeviceSession
               key={activeTab.id}
@@ -520,9 +521,9 @@ const App: React.FC = () => {
             <Dashboard />
           )}
           {!activeTab && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-300 dark:text-slate-800 pointer-events-none select-none">
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-zinc-300 dark:text-zinc-800 pointer-events-none select-none">
               <Layers size={96} />
-              <h1 className="text-4xl font-bold mt-4 tracking-tighter text-slate-400 dark:text-slate-700">SpectraMonitor</h1>
+              <h1 className="text-4xl font-bold mt-4 tracking-tighter text-zinc-400 dark:text-zinc-700">SpectraMonitor</h1>
             </div>
           )}
         </div>

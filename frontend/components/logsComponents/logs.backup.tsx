@@ -147,8 +147,8 @@
 //       info:
 //         "border-sky-400/60 bg-sky-100 dark:bg-sky-400/10 text-sky-800 dark:text-sky-200",
 //       debug:
-//         "border-slate-500/60 bg-slate-200 dark:bg-slate-500/10 text-slate-800 dark:text-slate-200",
-//     }[level] ?? "border-slate-300 bg-slate-200 dark:bg-slate-600/20";
+//         "border-zinc-500/60 bg-zinc-200 dark:bg-zinc-500/10 text-zinc-800 dark:text-zinc-200",
+//     }[level] ?? "border-zinc-300 bg-zinc-200 dark:bg-zinc-600/20";
 //   };
 
 //   const getLevelColor = (level: string) => {
@@ -156,7 +156,7 @@
 //       error: "text-red-700 dark:text-red-400",
 //       warn: "text-yellow-700 dark:text-yellow-400",
 //       info: "text-sky-700 dark:text-sky-400",
-//       debug: "text-slate-700 dark:text-slate-400",
+//       debug: "text-zinc-700 dark:text-zinc-400",
 //     }[level];
 //   };
 
@@ -166,18 +166,18 @@
 
 //   if (isLoading) {
 //     return (
-//       <div className="flex flex-col h-full bg-slate-100 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-lg shadow-sm overflow-hidden p-4 space-y-2">
+//       <div className="flex flex-col h-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-lg shadow-sm overflow-hidden p-4 space-y-2">
 //         <div className="flex items-center justify-between mb-4">
 //           <div className="flex gap-2">
-//             <div className="w-24 h-8 bg-slate-300 dark:bg-slate-800 rounded animate-pulse" />
-//             <div className="w-24 h-8 bg-slate-300 dark:bg-slate-800 rounded animate-pulse" />
+//             <div className="w-24 h-8 bg-zinc-300 dark:bg-zinc-800 rounded animate-pulse" />
+//             <div className="w-24 h-8 bg-zinc-300 dark:bg-zinc-800 rounded animate-pulse" />
 //           </div>
-//           <div className="w-24 h-8 bg-slate-300 dark:bg-slate-800 rounded animate-pulse" />
+//           <div className="w-24 h-8 bg-zinc-300 dark:bg-zinc-800 rounded animate-pulse" />
 //         </div>
 //         {Array.from({ length: 10 }).map((_, i) => (
 //           <div
 //             key={i}
-//             className="h-6 bg-slate-300 dark:bg-slate-800 rounded animate-pulse w-full opacity-60"
+//             className="h-6 bg-zinc-300 dark:bg-zinc-800 rounded animate-pulse w-full opacity-60"
 //           />
 //         ))}
 //       </div>
@@ -206,28 +206,28 @@
 //         }}/>
 //       </div>
 //       <div className="relative flex flex-col w-[calc(100%-280px)] h-full 
-//       bg-white dark:bg-slate-950 
-//       text-slate-800 dark:text-slate-200 
-//       border border-slate-300 dark:border-slate-800 
+//       bg-white dark:bg-zinc-950 
+//       text-zinc-800 dark:text-zinc-200 
+//       border border-zinc-300 dark:border-zinc-800 
 //       rounded-lg shadow-sm overflow-hidden">
 
 //         {/* Clear confirmation */}
 //         {showClearConfirm && (
 //           <div className="absolute inset-0 z-40 bg-black/50 flex items-center justify-center backdrop-blur-sm">
-//             <div className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-300 dark:border-slate-700 w-[320px] shadow-xl">
+//             <div className="bg-white dark:bg-black p-6 rounded-xl border border-zinc-300 dark:border-zinc-700 w-[320px] shadow-xl">
 //               <div className="w-12 h-12 bg-red-100 dark:bg-red-500/20 text-red-600 dark:text-red-300 rounded-full mx-auto flex items-center justify-center mb-4">
 //                 <Trash2 size={24} />
 //               </div>
 
 //               <h3 className="text-lg font-semibold text-center">Clear All Logs?</h3>
-//               <p className="text-xs text-slate-600 dark:text-slate-400 text-center mt-2">
+//               <p className="text-xs text-zinc-600 dark:text-zinc-400 text-center mt-2">
 //                 This action cannot be undone.
 //               </p>
 
 //               <div className="flex justify-center gap-4 mt-5">
 //                 <button
 //                   onClick={() => setShowClearConfirm(false)}
-//                   className="px-4 py-2 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+//                   className="px-4 py-2 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
 //                 >
 //                   Cancel
 //                 </button>
@@ -244,22 +244,22 @@
 
 //         {/* Toolbar */}
 //         <div className="flex items-center justify-between px-2 py-2 
-//         bg-slate-100 dark:bg-slate-950 
-//         border-b border-slate-300 dark:border-slate-800">
+//         bg-zinc-100 dark:bg-zinc-950 
+//         border-b border-zinc-300 dark:border-zinc-800">
 
 //           {/* Left controls */}
 //           <div className="flex items-center gap-2">
 
 //             {/* Search */}
 //             <div className="relative">
-//               <Search className="absolute left-2 top-1.5 w-4 h-4 text-slate-500" />
+//               <Search className="absolute left-2 top-1.5 w-4 h-4 text-zinc-500" />
 //               <input
 //                 type="text"
 //                 placeholder="Filter logs…"
-//                 className="bg-white dark:bg-slate-900 
-//                 text-slate-700 dark:text-slate-200
-//                 border border-slate-300 dark:border-slate-700 
-//                 placeholder:text-slate-400 dark:placeholder:text-slate-500 
+//                 className="bg-white dark:bg-black 
+//                 text-zinc-700 dark:text-zinc-200
+//                 border border-zinc-300 dark:border-zinc-700 
+//                 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 
 //                 text-xs pl-7 pr-2 py-1.5 rounded-md
 //                 w-52 md:w-64"
 //                 value={filter}
@@ -275,8 +275,8 @@
 //                   onClick={() => setLevelFilter(lf as any)}
 //                   className={`px-2 py-0.5 rounded-full text-[11px] border transition-colors
 //                   ${levelFilter === lf
-//                       ? "bg-white dark:bg-slate-700 text-slate-900 dark:text-white border-slate-400 dark:border-slate-600"
-//                       : "bg-slate-200 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-600 hover:bg-slate-300 dark:hover:bg-slate-800"
+//                       ? "bg-white dark:bg-zinc-700 text-zinc-900 dark:text-white border-zinc-400 dark:border-zinc-600"
+//                       : "bg-zinc-200 dark:bg-black text-zinc-700 dark:text-zinc-300 border-zinc-300 dark:border-zinc-600 hover:bg-zinc-300 dark:hover:bg-zinc-800"
 //                     }
 //                 `}
 //                 >
@@ -314,13 +314,13 @@
 
 //           {/* Right controls */}
 //           <div className="flex items-center gap-2">
-//             <span className="text-[11px] text-slate-600 dark:text-slate-500">
+//             <span className="text-[11px] text-zinc-600 dark:text-zinc-500">
 //               {logs.length} events
 //             </span>
 
 //             <button
 //               onClick={handleSummarize}
-//               className="flex items-center gap-1 px-3 py-1 bg-slate-700 hover:bg-slate-600 text-white text-xs rounded"
+//               className="flex items-center gap-1 px-3 py-1 bg-zinc-700 hover:bg-zinc-600 text-white text-xs rounded"
 //             >
 //               <FileText size={14} /> Summary
 //             </button>
@@ -336,19 +336,19 @@
 
 //         {/* Summary Panel */}
 //         {summary && (
-//           <div className="p-3 bg-slate-100 dark:bg-slate-900/50 border-b border-slate-300 dark:border-slate-800 text-xs max-h-40 overflow-y-auto">
+//           <div className="p-3 bg-zinc-100 dark:bg-black/50 border-b border-zinc-300 dark:border-zinc-800 text-xs max-h-40 overflow-y-auto">
 //             <div className="flex justify-between mb-1">
-//               <h4 className="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1">
+//               <h4 className="font-semibold text-zinc-800 dark:text-zinc-200 flex items-center gap-1">
 //                 <FileText size={14} /> Summary
 //               </h4>
 //               <button
 //                 onClick={() => setSummary(null)}
-//                 className="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white"
+//                 className="text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-white"
 //               >
 //                 ×
 //               </button>
 //             </div>
-//             <pre className="whitespace-pre-wrap font-mono text-[11px] text-slate-700 dark:text-slate-300">
+//             <pre className="whitespace-pre-wrap font-mono text-[11px] text-zinc-700 dark:text-zinc-300">
 //               {summary}
 //             </pre>
 //           </div>
@@ -382,10 +382,10 @@
 //               key={log.id}
 //               onClick={() => setSelectedLog(log)}
 //               className="flex items-start gap-2 px-2 py-1 rounded cursor-pointer
-//               hover:bg-slate-200 dark:hover:bg-slate-800/60 transition-colors"
+//               hover:bg-zinc-200 dark:hover:bg-zinc-800/60 transition-colors"
 //             >
 //               {/* Timestamp */}
-//               <span className="text-slate-600 dark:text-slate-500 min-w-[72px]">
+//               <span className="text-zinc-600 dark:text-zinc-500 min-w-[72px]">
 //                 {new Date(log.timestamp).toLocaleTimeString()}
 //               </span>
 
@@ -400,20 +400,20 @@
 
 //               {/* Tag */}
 //               {log.tag && (
-//                 <span className="text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 rounded px-1 text-[10px]">
+//                 <span className="text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-black rounded px-1 text-[10px]">
 //                   {log.tag}
 //                 </span>
 //               )}
 
 //               {/* Message */}
-//               <span className="text-slate-800 dark:text-slate-100 break-all flex-1">
+//               <span className="text-zinc-800 dark:text-zinc-100 break-all flex-1">
 //                 {log.message}
 //               </span>
 //             </div>
 //           ))}
 
 //           {filteredLogs.length === 0 && (
-//             <div className="text-center text-slate-600 dark:text-slate-500 mt-10 text-xs">
+//             <div className="text-center text-zinc-600 dark:text-zinc-500 mt-10 text-xs">
 //               No logs match the filters
 //             </div>
 //           )}
@@ -423,16 +423,16 @@
 
 //         {/* Slide-in detail panel */}
 //         {selectedLog && (
-//           <div className="absolute inset-y-0 right-0 w-full sm:w-[400px] bg-white dark:bg-slate-950 border-l border-slate-300 dark:border-slate-800 shadow-xl flex flex-col">
+//           <div className="absolute inset-y-0 right-0 w-full sm:w-[400px] bg-white dark:bg-zinc-950 border-l border-zinc-300 dark:border-zinc-800 shadow-xl flex flex-col">
 
-//             <div className="flex items-center justify-between px-3 py-2 border-b border-slate-300 dark:border-slate-800 bg-slate-200 dark:bg-slate-900">
+//             <div className="flex items-center justify-between px-3 py-2 border-b border-zinc-300 dark:border-zinc-800 bg-zinc-200 dark:bg-black">
 //               <div className="flex items-center gap-2">
 //                 <Info className="w-4 h-4 text-sky-600 dark:text-sky-400" />
 //                 <span className="text-sm font-semibold">Log Details</span>
 //               </div>
 //               <button
 //                 onClick={() => setSelectedLog(null)}
-//                 className="text-slate-700 dark:text-slate-400 hover:text-black dark:hover:text-white"
+//                 className="text-zinc-700 dark:text-zinc-400 hover:text-black dark:hover:text-white"
 //               >
 //                 <X size={16} />
 //               </button>
@@ -454,33 +454,33 @@
 
 //               {/* Message */}
 //               <div>
-//                 <span className="text-slate-600 dark:text-slate-400 block mb-1">
+//                 <span className="text-zinc-600 dark:text-zinc-400 block mb-1">
 //                   Message
 //                 </span>
-//                 <pre className="bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded p-2 text-[11px] text-slate-800 dark:text-slate-100 whitespace-pre-wrap">
+//                 <pre className="bg-zinc-100 dark:bg-black border border-zinc-300 dark:border-zinc-700 rounded p-2 text-[11px] text-zinc-800 dark:text-zinc-100 whitespace-pre-wrap">
 //                   {selectedLog.message}
 //                 </pre>
 //               </div>
 
 //               {/* Raw JSON */}
 //               <div>
-//                 <span className="text-slate-600 dark:text-slate-400 block mb-1">
+//                 <span className="text-zinc-600 dark:text-zinc-400 block mb-1">
 //                   Raw JSON
 //                 </span>
-//                 <pre className="bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded p-2 text-[11px] text-slate-800 dark:text-slate-100 whitespace-pre-wrap max-h-40 overflow-auto">
+//                 <pre className="bg-zinc-100 dark:bg-black border border-zinc-300 dark:border-zinc-700 rounded p-2 text-[11px] text-zinc-800 dark:text-zinc-100 whitespace-pre-wrap max-h-40 overflow-auto">
 //                   {JSON.stringify(selectedLog, null, 2)}
 //                 </pre>
 //               </div>
 //             </div>
 
-//             <div className="px-3 py-2 border-t border-slate-300 dark:border-slate-800 bg-slate-200 dark:bg-slate-900 flex justify-between items-center">
+//             <div className="px-3 py-2 border-t border-zinc-300 dark:border-zinc-800 bg-zinc-200 dark:bg-black flex justify-between items-center">
 //               <button
 //                 onClick={() => copyLogToClipboard(selectedLog)}
-//                 className="flex items-center gap-1 text-xs px-2 py-1 rounded bg-slate-300 dark:bg-slate-800 hover:bg-slate-400 dark:hover:bg-slate-700"
+//                 className="flex items-center gap-1 text-xs px-2 py-1 rounded bg-zinc-300 dark:bg-zinc-800 hover:bg-zinc-400 dark:hover:bg-zinc-700"
 //               >
 //                 <Copy size={12} /> Copy
 //               </button>
-//               <span className="text-[10px] text-slate-600 dark:text-slate-500">
+//               <span className="text-[10px] text-zinc-600 dark:text-zinc-500">
 //                 Click close to return
 //               </span>
 //             </div>
@@ -502,8 +502,8 @@
 //   valueClass?: string;
 // }) => (
 //   <div className="flex justify-between">
-//     <span className="text-slate-600 dark:text-slate-400">{label}</span>
-//     <span className={`text-slate-800 dark:text-slate-100 ${valueClass}`}>
+//     <span className="text-zinc-600 dark:text-zinc-400">{label}</span>
+//     <span className={`text-zinc-800 dark:text-zinc-100 ${valueClass}`}>
 //       {value}
 //     </span>
 //   </div>
@@ -532,8 +532,8 @@
 
 //   return (
 //     <div className="
-//         w-72 h-full bg-white dark:bg-slate-900 
-//         border-r border-slate-200 dark:border-slate-800 
+//         w-72 h-full bg-white dark:bg-black 
+//         border-r border-zinc-200 dark:border-zinc-800 
 //         flex flex-col
 //     ">
 
@@ -541,8 +541,8 @@
 //       <div className="
 //         flex items-center justify-between 
 //         px-4 py-3 
-//         border-b border-slate-200 dark:border-slate-800
-//         bg-slate-50 dark:bg-slate-900/80
+//         border-b border-zinc-200 dark:border-zinc-800
+//         bg-white dark:bg-black/80
 //       ">
 //         <div className="flex items-center gap-2">
 //           <MessageSquare className="w-5 h-5 text-indigo-500" />
@@ -553,8 +553,8 @@
 //           onClick={onNewSession}
 //           className="
 //             p-1.5 rounded-md 
-//             bg-slate-200/60 dark:bg-slate-800 
-//             hover:bg-slate-300 dark:hover:bg-slate-700 
+//             bg-zinc-200/60 dark:bg-zinc-800 
+//             hover:bg-zinc-300 dark:hover:bg-zinc-700 
 //             transition-colors
 //           "
 //         >
@@ -566,7 +566,7 @@
 //       <div className="flex-1 overflow-y-auto px-2 py-3 space-y-1 no-scrollbar">
 
 //         {sessions.length === 0 && (
-//           <div className="text-xs text-slate-500 text-center mt-10 opacity-70">
+//           <div className="text-xs text-zinc-500 text-center mt-10 opacity-70">
 //             No sessions yet. Create one!
 //           </div>
 //         )}
@@ -585,7 +585,7 @@
 //               group border shadow-sm
 //               ${isActive
 //                     ? "bg-gradient-to-r from-indigo-600 to-indigo-500 border-indigo-500 text-white shadow-lg shadow-indigo-700/20 ring-2 ring-indigo-400"
-//                     : "bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700"
+//                     : "bg-zinc-50 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-700"
 //                   }
 //               ${sessions[0].id === s.id ? "" : "mt-3"}
 //               `}
@@ -602,7 +602,7 @@
 
 //                 <div className="flex justify-between items-start">
 //                   {/* Title */}
-//                   <p className={`font-semibold text-[15px] truncate ${isActive ? "text-white" : "text-slate-800 dark:text-slate-200"}`}>
+//                   <p className={`font-semibold text-[15px] truncate ${isActive ? "text-white" : "text-zinc-800 dark:text-zinc-200"}`}>
 //                     {s.title}
 //                   </p>
 
@@ -610,7 +610,7 @@
 //                   <span
 //                     className={`
 //               text-[11px] ml-2 flex items-center gap-1 whitespace-nowrap
-//               ${isActive ? "text-indigo-100" : "text-slate-500 dark:text-slate-400"}
+//               ${isActive ? "text-indigo-100" : "text-zinc-500 dark:text-zinc-400"}
 //               `}
 //                   >
 //                     <Clock className="w-3.5 h-3.5" />
@@ -622,7 +622,7 @@
 //                 <p
 //                   className={`
 //               text-xs mt-1 line-clamp-2 leading-snug 
-//               ${isActive ? "text-indigo-100" : "text-slate-500 dark:text-slate-400"}
+//               ${isActive ? "text-indigo-100" : "text-zinc-500 dark:text-zinc-400"}
 //               `}
 //                 >
 //                   {s.preview}

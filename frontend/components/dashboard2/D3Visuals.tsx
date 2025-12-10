@@ -65,7 +65,7 @@ export const ApiHeatmap: React.FC<ApiHeatmapProps> = ({ data }) => {
 
     // Ensure text is gray to be visible on both white and dark bg, though dark bg prefers lighter gray.
     // D3 doesn't auto-update on react state change unless we pass theme prop. 
-    // We'll stick to a neutral slate-500 (#64748b) for axis text.
+    // We'll stick to a neutral zinc-500 (#64748b) for axis text.
     svg.selectAll("text").style("fill", "#64748b").style("font-size", "10px").style("font-family", "Inter, sans-serif");
 
   }, [data]);

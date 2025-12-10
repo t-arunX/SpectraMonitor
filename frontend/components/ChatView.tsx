@@ -112,18 +112,18 @@ const ChatScreen: React.FC = () => {
   };
 
   return (
-    <div className="h-full flex bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-50 rounded-lg border border-slate-300 dark:border-slate-800 overflow-hidden">
+    <div className="h-full flex bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50 rounded-lg border border-zinc-300 dark:border-zinc-800 overflow-hidden">
 
       {/* Left: Sessions list */}
-      <aside className="w-72 border-r border-slate-300 dark:border-slate-800 flex flex-col bg-slate-100 dark:bg-slate-900/80">
-        <div className="flex items-center justify-between px-4 py-3 border-b border-slate-300 dark:border-slate-800">
+      <aside className="w-72 border-r border-zinc-300 dark:border-zinc-800 flex flex-col bg-zinc-100 dark:bg-black/80">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-300 dark:border-zinc-800">
           <div className="flex items-center gap-2">
             <MessageCircle className="w-5 h-5 text-indigo-500 dark:text-indigo-400" />
             <span className="font-semibold text-sm">Sessions</span>
           </div>
           <button
             onClick={handleNewSession}
-            className="p-1.5 rounded-full bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors"
+            className="p-1.5 rounded-full bg-zinc-200 hover:bg-zinc-300 dark:bg-zinc-800 dark:hover:bg-zinc-700 transition-colors"
           >
             <Plus className="w-4 h-4" />
           </button>
@@ -131,7 +131,7 @@ const ChatScreen: React.FC = () => {
 
         <div className="flex-1 overflow-y-auto">
           {sessions.length === 0 ? (
-            <div className="p-4 text-xs text-slate-500">No sessions yet. Start a new chat.</div>
+            <div className="p-4 text-xs text-zinc-500">No sessions yet. Start a new chat.</div>
           ) : (
             <ul className="space-y-1 p-2">
               {sessions.map((session) => {
@@ -143,25 +143,25 @@ const ChatScreen: React.FC = () => {
                       onClick={() => setActiveSessionId(session.id)}
                       className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors ${
                         isActive
-                          ? "bg-slate-200 dark:bg-slate-800 border border-indigo-500/60"
-                          : "hover:bg-slate-200/70 dark:hover:bg-slate-800/70 border border-transparent"
+                          ? "bg-zinc-200 dark:bg-zinc-800 border border-indigo-500/60"
+                          : "hover:bg-zinc-200/70 dark:hover:bg-zinc-800/70 border border-transparent"
                       }`}
                     >
                       <div className="flex justify-between items-center">
                         <span className="font-medium truncate">{session.title}</span>
                         {lastMessage && (
-                          <span className="text-[10px] text-slate-500 ml-2 shrink-0">
+                          <span className="text-[10px] text-zinc-500 ml-2 shrink-0">
                             {lastMessage.timestamp}
                           </span>
                         )}
                       </div>
 
                       {lastMessage ? (
-                        <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                        <p className="mt-1 text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
                           {lastMessage.text}
                         </p>
                       ) : (
-                        <p className="mt-1 text-[11px] text-slate-500 italic">No messages yet</p>
+                        <p className="mt-1 text-[11px] text-zinc-500 italic">No messages yet</p>
                       )}
                     </button>
                   </li>
@@ -176,13 +176,13 @@ const ChatScreen: React.FC = () => {
       <main className="flex-1 flex flex-col">
         
         {/* Header */}
-        <div className="px-4 py-3 border-b border-slate-300 dark:border-slate-800 flex items-center justify-between bg-slate-100 dark:bg-slate-900/80">
+        <div className="px-4 py-3 border-b border-zinc-300 dark:border-zinc-800 flex items-center justify-between bg-zinc-100 dark:bg-black/80">
           <div>
             <h2 className="text-sm font-semibold">
               {activeSession?.title || "No session selected"}
             </h2>
             {activeSession && (
-              <p className="text-[11px] text-slate-500 mt-0.5">
+              <p className="text-[11px] text-zinc-500 mt-0.5">
                 {activeSession.messages.length} message
                 {activeSession.messages.length !== 1 ? "s" : ""}
               </p>
@@ -191,13 +191,13 @@ const ChatScreen: React.FC = () => {
         </div>
 
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3 bg-white dark:bg-slate-950">
+        <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3 bg-white dark:bg-zinc-950">
           {!activeSession ? (
-            <div className="h-full flex items-center justify-center text-slate-600 text-sm">
+            <div className="h-full flex items-center justify-center text-zinc-600 text-sm">
               Select a session or create a new one.
             </div>
           ) : activeSession.messages.length === 0 ? (
-            <div className="h-full flex items-center justify-center text-slate-600 text-sm">
+            <div className="h-full flex items-center justify-center text-zinc-600 text-sm">
               No messages yet. Say hi 👋
             </div>
           ) : (
@@ -210,7 +210,7 @@ const ChatScreen: React.FC = () => {
                   className={`max-w-[70%] rounded-2xl px-3 py-2 text-xs shadow-sm ${
                     msg.role === "user"
                       ? "bg-indigo-600 text-white rounded-br-none"
-                      : "bg-slate-200 text-slate-900 dark:bg-slate-800 dark:text-slate-100 rounded-bl-none"
+                      : "bg-zinc-200 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100 rounded-bl-none"
                   }`}
                 >
                   <p className="whitespace-pre-wrap break-words">{msg.text}</p>
@@ -224,7 +224,7 @@ const ChatScreen: React.FC = () => {
         </div>
 
         {/* Input */}
-        <div className="border-t border-slate-300 dark:border-slate-800 px-4 py-3 bg-slate-100 dark:bg-slate-900/80">
+        <div className="border-t border-zinc-300 dark:border-zinc-800 px-4 py-3 bg-zinc-100 dark:bg-black/80">
           <div className="flex items-center gap-2">
             <textarea
               value={input}
@@ -240,8 +240,8 @@ const ChatScreen: React.FC = () => {
                   ? "Type a message and press Enter…"
                   : "Create or select a session to start chatting…"
               }
-              className="flex-1 resize-none text-xs rounded-lg border border-slate-300 dark:border-slate-700 
-                         bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-3 py-2 
+              className="flex-1 resize-none text-xs rounded-lg border border-zinc-300 dark:border-zinc-700 
+                         bg-white dark:bg-black text-zinc-900 dark:text-zinc-100 px-3 py-2 
                          focus:outline-none focus:border-indigo-500 max-h-32 min-h-[40px]"
               disabled={!activeSession}
             />

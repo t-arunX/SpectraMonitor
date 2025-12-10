@@ -33,11 +33,10 @@ export const LogTerminal: React.FC<LogTerminalProps> = ({ logs }) => {
         {logs.map((log) => (
           <div key={log.id} className="flex gap-3 hover:bg-zinc-900/30 p-0.5 rounded transition-colors">
             <span className="text-zinc-600 min-w-[90px]">{log.timestamp}</span>
-            <span className={`min-w-[50px] font-bold ${
-              log.level === 'ERROR' ? 'text-zinc-100' : 
-              log.level === 'WARN' ? 'text-zinc-300' : 
-              log.level === 'DEBUG' ? 'text-zinc-600' : 'text-zinc-400'
-            }`}>
+            <span className={`min-w-[50px] font-bold ${log.level === 'ERROR' ? 'text-zinc-100' :
+                log.level === 'WARN' ? 'text-zinc-300' :
+                  log.level === 'DEBUG' ? 'text-zinc-600' : 'text-zinc-400'
+              }`}>
               {log.level}
             </span>
             <span className="text-zinc-500 min-w-[100px]">{log.service}</span>
@@ -72,7 +71,7 @@ export const SystemNodeCard: React.FC<SystemNodeProps> = ({ node }) => {
           <AlertCircle size={14} className="text-zinc-900 dark:text-zinc-100" />
         )}
       </div>
-      
+
       <div className="space-y-2">
         <MetricBar label="CPU" icon={<Cpu size={10} />} value={node.cpu} />
         <MetricBar label="MEM" icon={<Activity size={10} />} value={node.memory} />
@@ -91,9 +90,9 @@ const MetricBar = ({ label, icon, value }: { label: string, icon: any, value: nu
   <div className="flex items-center gap-2 text-[10px]">
     <span className="text-zinc-400 w-12 flex items-center gap-1">{icon} {label}</span>
     <div className="flex-1 h-1.5 bg-zinc-200 dark:bg-zinc-800 rounded-full overflow-hidden">
-      <div 
-        className={`h-full rounded-full ${value > 85 ? 'bg-zinc-800 dark:bg-zinc-200' : 'bg-zinc-500 dark:bg-zinc-500'}`} 
-        style={{ width: `${value}%` }} 
+      <div
+        className={`h-full rounded-full ${value > 85 ? 'bg-zinc-800 dark:bg-zinc-200' : 'bg-zinc-500 dark:bg-zinc-500'}`}
+        style={{ width: `${value}%` }}
       />
     </div>
     <span className="w-6 text-right text-zinc-600 dark:text-zinc-400">{value}%</span>

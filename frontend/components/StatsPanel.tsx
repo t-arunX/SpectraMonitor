@@ -31,8 +31,8 @@ const StatsPanel: React.FC = () => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 h-full">
       {/* CPU & Memory */}
-      <div className="bg-slate-900 border border-slate-800 p-4 rounded-lg flex flex-col">
-        <h3 className="text-slate-400 text-sm font-semibold mb-4">System Performance</h3>
+      <div className="bg-zinc-900 dark:bg-zinc-900 border border-zinc-800 dark:border-zinc-800 p-4 rounded-lg flex flex-col">
+        <h3 className="text-zinc-400 dark:text-zinc-400 text-sm font-semibold mb-4">System Performance</h3>
         <div className="flex-1 w-full min-h-[150px]">
             <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={data}>
@@ -61,8 +61,8 @@ const StatsPanel: React.FC = () => {
       </div>
 
       {/* Network */}
-      <div className="bg-slate-900 border border-slate-800 p-4 rounded-lg flex flex-col">
-        <h3 className="text-slate-400 text-sm font-semibold mb-4">Network Activity (KB/s)</h3>
+      <div className="bg-zinc-900 dark:bg-zinc-900 border border-zinc-800 dark:border-zinc-800 p-4 rounded-lg flex flex-col">
+        <h3 className="text-zinc-400 dark:text-zinc-400 text-sm font-semibold mb-4">Network Activity (KB/s)</h3>
         <div className="flex-1 w-full min-h-[150px]">
             <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={data}>
