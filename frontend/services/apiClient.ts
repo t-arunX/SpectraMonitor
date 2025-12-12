@@ -16,6 +16,17 @@ class ApiClient {
 
   // --- REST Methods ---
 
+  async getServerStatus(): Promise<boolean> {
+    try {
+      const res = await fetch(`${API_URL}/status`);
+      if (!res.ok) throw new Error('Failed to fetch apps');
+      return res.headers.get('X-Server-Status') === 'UP';
+    } catch (e) {
+      console.warn("Backend unavailable or network error", e);
+      return false;
+    }
+  }
+
   async getApps(): Promise<AppDefinition[]> {
     try {
       const res = await fetch(`${API_URL}/apps`);

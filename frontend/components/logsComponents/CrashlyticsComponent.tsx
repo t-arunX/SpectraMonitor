@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import {
-  Download,
   Smartphone,
   Cpu,
   HardDrive,
@@ -9,14 +8,15 @@ import {
   ChevronDown,
   ChevronRight,
   Rocket,
-  Bug
+  Bug,
+  X
 } from "lucide-react";
 
 /* ===========================================================
    MAIN DASHBOARD
    =========================================================== */
 
-export default function CrashlyticsUI({ report }) {
+export default function CrashlyticsUI({ report, onClose }) {
   const tabs = [
     "Stack trace",
     "Text",
@@ -48,9 +48,8 @@ export default function CrashlyticsUI({ report }) {
         </div>
 
         {report.downloadable !== false && (
-          <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-medium border-0 transition-all shadow-md hover:shadow-lg transform hover:scale-105 active:scale-95">
-            <Download size={14} />
-            Download
+          <button className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r border border-zinc-200 dark:border-zinc-700 from-zinc-50 to-zinc-50 dark:from-zinc-800 dark:to-zinc-900 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-medium border-0 transition-all shadow-md hover:shadow-lg transform hover:scale-105 active:scale-95">
+            <X size={14} onClick={onClose} />
           </button>
         )}
       </div>

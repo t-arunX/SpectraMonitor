@@ -20,20 +20,16 @@ import { LogEntry, LogsPage, Props, SessionCard } from "@/types";
 
 
 interface LogViewerProps {
-  logs: LogEntry[];
-  isPaused: boolean;
   deviceId: string;
-  onSetLogs: (logs: LogEntry[]) => void;
+  isPaused: boolean;
   setPaused: (paused: boolean) => void;
-  onClear: () => void;
-  isLoading?: boolean;
 }
 
 const LogViewer: React.FC<LogViewerProps> = ({
   deviceId,
   isPaused,
   setPaused,
-  onClear,
+
 }) => {
   const bottomRef = useRef<HTMLDivElement>(null);
   const [filter, setFilter] = useState("");
@@ -151,7 +147,7 @@ const LogViewer: React.FC<LogViewerProps> = ({
   };
 
   const confirmClear = () => {
-    onClear();
+    ;
     setShowClearConfirm(false);
     setSelectedLog(null);
   };
@@ -187,9 +183,9 @@ const LogViewer: React.FC<LogViewerProps> = ({
     alert(message);
   };
 
-  const fetchLogs = async (sessionId) => {
+  const fetchLogs = async (logsSessionId) => {
     try {
-      setactiveSessionId(sessionId);
+      setactiveSessionId(logsSessionId);
       function fixBrokenLogJson(line: string) {
         // Remove control chars (safe)
         line = line.replace(/[\x00-\x1F\x7F]/g, "");
@@ -212,7 +208,7 @@ const LogViewer: React.FC<LogViewerProps> = ({
 
       setLogs([]);
       setisLoading(true);
-      const logsBySession = await apiClient.getLogsBySessionId(sessionId);
+      const logsBySession = await apiClient.getLogsBySessionId(logsSessionId);
       console.log("Fetched session:", logsBySession);
       if (typeof logsBySession === "string") {
         setlogsError(logsBySession as string);
@@ -250,7 +246,7 @@ const LogViewer: React.FC<LogViewerProps> = ({
     <div className="flex h-full">
       <div className="relative flex flex-col h-full">
         <SessionSidebar deviceId={deviceId} onSelect={fetchLogs} onNewSession={() => {
-
+          fetchLogs(deviceId);
         }} />
       </div>
       <div className="relative flex flex-col w-[calc(100%-280px)] h-full 
@@ -472,90 +468,90 @@ const LogViewer: React.FC<LogViewerProps> = ({
           </div>
 
         </div>}
-        
+
 
         {/* Logs List */}
-            <div className="flex-1 overflow-y-auto p-2 font-mono text-[11px]">
+        <div className="flex-1 overflow-y-auto p-2 font-mono text-[11px]">
 
-              {filteredLogs.map((log) => (
-                <div
-                  key={log.id}
-                  onClick={() => setSelectedLog(log)}
-                  className="flex items-start gap-2 px-2 py-1 rounded cursor-pointer
+          {filteredLogs.map((log) => (
+            <div
+              key={log.id}
+              onClick={() => setSelectedLog(log)}
+              className="flex items-start gap-2 px-2 py-1 rounded cursor-pointer
               hover:bg-zinc-200 dark:hover:bg-zinc-800/60 transition-colors"
-                >
-                  {/* Timestamp */}
-                  <span className="text-zinc-600 dark:text-zinc-500 min-w-[50px]">
-                    {/* with date and time */}
-                    {new Date(log.timestamp).toLocaleTimeString()}
-                  </span>
+            >
+              {/* Timestamp */}
+              <span className="text-zinc-600 dark:text-zinc-500 min-w-[50px]">
+                {/* with date and time */}
+                {new Date(log.timestamp).toLocaleTimeString()}
+              </span>
 
-                  {/* Level */}
-                  <span
-                    className={`min-w-[30px] text-center uppercase font-semibold text-[10px] border rounded-full px-1 ${getLevelBadge(
-                      log.level || "debug"
-                    )}`}
-                  >
-                    {log.level || "debug"}
-                  </span>
+              {/* Level */}
+              <span
+                className={`min-w-[30px] text-center uppercase font-semibold text-[10px] border rounded-full px-1 ${getLevelBadge(
+                  log.level || "debug"
+                )}`}
+              >
+                {log.level || "debug"}
+              </span>
 
 
-                  {/* Tag */}
-                  {log.tag && (
-                    <span className="text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-black rounded px-1 text-[10px]">
-                      {log.tag}
-                    </span>
-                  )}
-
-                  {/* Message */}
-                  <span className="text-zinc-800 dark:text-zinc-100 break-all flex-1">
-                    {log.data}
-                  </span>
-                </div>
-              ))}
-
-              {logsError.length === 0 && filteredLogs.length === 0 && (
-                <div className="text-center text-zinc-600 dark:text-zinc-500 mt-10 text-xs">
-                  No logs match the filters
-                </div>
+              {/* Tag */}
+              {log.tag && (
+                <span className="text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-black rounded px-1 text-[10px]">
+                  {log.tag}
+                </span>
               )}
 
-              {logsError.length > 0 && (
-                <div className="flex flex-col h-full items-center justify-center mt-10 text-center px-4 animate-fade-in">
+              {/* Message */}
+              <span className="text-zinc-800 dark:text-zinc-100 break-all flex-1">
+                {log.data}
+              </span>
+            </div>
+          ))}
 
-                  {/* Illustration */}
-                  <img
-                    src="https://cdn-icons-png.flaticon.com/512/748/748122.png"
-                    alt="Error"
-                    className="w-12 h-12 opacity-70 dark:invert mb-3"
-                  />
+          {logsError.length === 0 && filteredLogs.length === 0 && (
+            <div className="text-center text-zinc-600 dark:text-zinc-500 mt-10 text-xs">
+              No logs match the filters
+            </div>
+          )}
 
-                  {/* Title */}
-                  <h3 className="text-sm font-semibold text-red-600 dark:text-red-400">
-                    Something went wrong
-                  </h3>
+          {logsError.length > 0 && (
+            <div className="flex flex-col h-full items-center justify-center mt-10 text-center px-4 animate-fade-in">
 
-                  {/* Error Message */}
-                  <pre className="text-[14px] text-zinc-300 dark:text-zinc-400 mt-2 max-w-s">
-                    {logsError}
-                  </pre>
+              {/* Illustration */}
+              <img
+                src="https://cdn-icons-png.flaticon.com/512/748/748122.png"
+                alt="Error"
+                className="w-12 h-12 opacity-70 dark:invert mb-3"
+              />
 
-                  {/* Retry button (optional) */}
-                  <button
-                    onClick={() => {
-                      fetchLogs(activeSessionId);
-                    }}
-                    className="mt-4 px-4 py-1.5 text-xs bg-zinc-200 dark:bg-zinc-800 
+              {/* Title */}
+              <h3 className="text-sm font-semibold text-red-600 dark:text-red-400">
+                Something went wrong
+              </h3>
+
+              {/* Error Message */}
+              <pre className="text-[14px] text-zinc-300 dark:text-zinc-400 mt-2 max-w-s">
+                {logsError}
+              </pre>
+
+              {/* Retry button (optional) */}
+              <button
+                onClick={() => {
+                  fetchLogs(activeSessionId);
+                }}
+                className="mt-4 px-4 py-1.5 text-xs bg-zinc-200 dark:bg-zinc-800 
                  hover:bg-zinc-300 dark:hover:bg-zinc-700 
                  rounded-md text-zinc-700 dark:text-zinc-300"
-                  >
-                    Retry
-                  </button>
+              >
+                Retry
+              </button>
 
-                </div>
-              )}
-              <div ref={bottomRef} />
             </div>
+          )}
+          <div ref={bottomRef} />
+        </div>
 
 
         {/* Slide-in detail panel */}
@@ -658,16 +654,20 @@ const SessionSidebar: React.FC<Props> = ({
   const [sessions, setSessions] = useState<SessionCard[]>([]);
 
   useEffect(() => {
-    const fetchSessions = async () => {
+    async function fetchSessions(): Promise<SessionCard[] | null> {
       try {
         const sessions = await apiClient.getSessions(deviceId);
         setSessions(sessions);
+        return sessions;
       } catch (e) {
         console.error("Failed to load sessions", e);
       }
-      // Auto-scroll to active session
     }
-    fetchSessions();
+    fetchSessions().then((sessions) => {
+      console.log(sessions[0].id);
+      onSelect(sessions[0].id);
+      setCurrentSessionId(sessions[0].id);
+    });
   }, []);
 
   return (

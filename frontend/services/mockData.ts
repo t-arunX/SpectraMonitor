@@ -52,7 +52,7 @@ export default function App() {
         path: "/src/index.css",
         content: `body { 
   margin: 0; 
-  background: #0f172a;
+  background: #18181b;
 }`
       },
       {

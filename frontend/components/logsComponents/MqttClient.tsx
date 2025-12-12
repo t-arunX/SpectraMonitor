@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import mqtt from "mqtt";
-import { LogEntry } from "@/frontend/types";
+import { LogEntry } from "@/types";
 
 const MqttContext = createContext(null);
 
@@ -8,6 +8,7 @@ export const MqttProvider = ({ children }) => {
   const clientRef = useRef<mqtt.MqttClient | null>(null);
   const [connected, setConnected] = useState(false);
   const [messages, setMessages] = useState<LogEntry[]>([]);
+  const [error, setError] = useState<string>("");
 
   useEffect(() => {
     console.log("MQTT: Connecting…");
@@ -16,8 +17,13 @@ export const MqttProvider = ({ children }) => {
       clientId: "react_global_" + Math.random().toString(16).slice(2),
       username: "myuser",
       password: "1234",
-      reconnectPeriod: 2000,
+      reconnectPeriod: 15000,
       keepalive: 20,
+    });
+
+    client.on("error", (err) => {
+      console.error("✘ MQTT error:", err);
+      setError(err.message);
     });
 
     clientRef.current = client;
@@ -26,6 +32,21 @@ export const MqttProvider = ({ children }) => {
       console.log("✔ MQTT connected");
       setConnected(true);
       client.subscribe("test/topic");
+    });
+
+    client.on("reconnect", () => {
+      console.log("MQTT: Reconnecting…");
+      setError("Reconnecting");
+    });
+
+    client.on("offline", () => {
+      console.log("MQTT: Offline");
+      setError("Offline");
+    });
+
+    client.on("end", () => {
+      console.log("MQTT: Disconnected");
+      setError("Disconnected");
     });
 
     client.on("message", (topic, msg) => {
@@ -47,7 +68,8 @@ export const MqttProvider = ({ children }) => {
         id: data.id ?? crypto.randomUUID(),
         timestamp: data.timestamp ?? new Date().toISOString(),
         level: data.level ?? "info",
-        message: data.message ?? "",
+        data: data.message ?? "",
+        raw: data.message ?? "",
         tag: data.tag ?? topic,
         isAnomaly: data.isAnomaly ?? false,
       };
@@ -58,6 +80,7 @@ export const MqttProvider = ({ children }) => {
     client.on("close", () => {
       console.log("✘ MQTT disconnected");
       setConnected(false);
+      setError("Disconnected");
     });
 
     // ✅ PROPER cleanup
@@ -68,7 +91,7 @@ export const MqttProvider = ({ children }) => {
   }, []);
 
   return (
-    <MqttContext.Provider value={{ connected, messages, setMessages }}>
+    <MqttContext.Provider value={{ error, connected, messages, setMessages }}>
       {children}
     </MqttContext.Provider>
   );

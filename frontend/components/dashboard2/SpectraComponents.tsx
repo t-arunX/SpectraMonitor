@@ -45,7 +45,7 @@ export const LogTerminal: React.FC<LogTerminalProps> = ({ logs }) => {
             </span>
           </div>
         ))}
-        <div ref={bottomRef} />
+        {/* <div ref={bottomRef} /> */}
       </div>
     </Card>
   );

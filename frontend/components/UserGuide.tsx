@@ -12,8 +12,8 @@ const UserGuide: React.FC<UserGuideProps> = ({ isOpen, onClose }) => {
 
     return (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in">
-            <div className="bg-white dark:bg-[#1e293b] w-full max-w-4xl h-[80vh] rounded-2xl shadow-2xl border border-zinc-200 dark:border-zinc-700 overflow-hidden flex flex-col animate-fade-in-up">
-                
+            <div className="bg-white dark:bg-[#27272a] w-full max-w-4xl h-[80vh] rounded-2xl shadow-2xl border border-zinc-200 dark:border-zinc-700 overflow-hidden flex flex-col animate-fade-in-up">
+
                 {/* Header */}
                 <div className="flex justify-between items-center p-6 border-b border-zinc-200 dark:border-zinc-700 bg-white dark:bg-black/50">
                     <div className="flex items-center gap-3">
@@ -31,12 +31,12 @@ const UserGuide: React.FC<UserGuideProps> = ({ isOpen, onClose }) => {
                 </div>
 
                 {/* Content */}
-                <div className="flex-1 overflow-y-auto p-8 bg-white dark:bg-[#0f172a]">
+                <div className="flex-1 overflow-y-auto p-8 bg-white dark:bg-[#18181b]">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        
-                        <Section 
-                            icon={Monitor} 
-                            title="Device Monitoring" 
+
+                        <Section
+                            icon={Monitor}
+                            title="Device Monitoring"
                             description="Monitor active user sessions in real-time. View screen mirrors, check battery/network status, and track session duration."
                         >
                             <ul className="list-disc ml-4 space-y-1 text-zinc-600 dark:text-zinc-400 text-sm mt-2">
@@ -46,65 +46,65 @@ const UserGuide: React.FC<UserGuideProps> = ({ isOpen, onClose }) => {
                             </ul>
                         </Section>
 
-                        <Section 
-                            icon={Terminal} 
-                            title="Logs & Debugging" 
+                        <Section
+                            icon={Terminal}
+                            title="Logs & Debugging"
                             description="Access real-time application logs. Use AI to analyze errors and detect anomalies automatically."
                         >
-                             <ul className="list-disc ml-4 space-y-1 text-zinc-600 dark:text-zinc-400 text-sm mt-2">
+                            <ul className="list-disc ml-4 space-y-1 text-zinc-600 dark:text-zinc-400 text-sm mt-2">
                                 <li>Filter logs by tag or level.</li>
                                 <li>Click <b>Ask AI</b> for automated root cause analysis.</li>
                                 <li>View crash stack traces with source mapping.</li>
                             </ul>
                         </Section>
 
-                        <Section 
-                            icon={Database} 
-                            title="Database & Files" 
+                        <Section
+                            icon={Database}
+                            title="Database & Files"
                             description="Inspect and modify the app's local database (Realm/SQLite) and Sandbox file system."
                         >
-                             <ul className="list-disc ml-4 space-y-1 text-zinc-600 dark:text-zinc-400 text-sm mt-2">
+                            <ul className="list-disc ml-4 space-y-1 text-zinc-600 dark:text-zinc-400 text-sm mt-2">
                                 <li>CRUD operations on database nodes.</li>
                                 <li>Download sandbox files directly.</li>
                                 <li>Execute custom queries.</li>
                             </ul>
                         </Section>
 
-                         <Section 
-                            icon={Shield} 
-                            title="Remote Configuration" 
+                        <Section
+                            icon={Shield}
+                            title="Remote Configuration"
                             description="Manage feature flags and rollout percentages instantly without app store updates."
                         >
-                             <ul className="list-disc ml-4 space-y-1 text-zinc-600 dark:text-zinc-400 text-sm mt-2">
+                            <ul className="list-disc ml-4 space-y-1 text-zinc-600 dark:text-zinc-400 text-sm mt-2">
                                 <li>Toggle features on/off globally.</li>
                                 <li>Set percentage-based rollouts.</li>
                                 <li>A/B test configuration overrides.</li>
                             </ul>
                         </Section>
 
-                         <Section 
-                            icon={BarChart3} 
-                            title="Analytics & Funnels" 
+                        <Section
+                            icon={BarChart3}
+                            title="Analytics & Funnels"
                             description="Track user journeys, retention rates, and conversion funnels."
                         >
-                             <ul className="list-disc ml-4 space-y-1 text-zinc-600 dark:text-zinc-400 text-sm mt-2">
+                            <ul className="list-disc ml-4 space-y-1 text-zinc-600 dark:text-zinc-400 text-sm mt-2">
                                 <li>Visualize drop-off points in Funnels.</li>
                                 <li>View Interaction Heatmaps.</li>
                                 <li>Monitor App Health Scores (0-100).</li>
                             </ul>
                         </Section>
 
-                        <Section 
-                            icon={Settings} 
-                            title="SDK Integration" 
+                        <Section
+                            icon={Settings}
+                            title="SDK Integration"
                             description="How to integrate SpectraMonitor into your mobile application."
                         >
-                             <div className="bg-zinc-100 dark:bg-black p-3 rounded-lg mt-2 border border-zinc-200 dark:border-zinc-700 font-mono text-xs text-zinc-600 dark:text-zinc-300">
-                                 Spectra.init({'{'}<br/>
-                                 &nbsp;&nbsp;apiKey: "sk_live...",<br/>
-                                 &nbsp;&nbsp;enableCrashReporting: true<br/>
-                                 {'}'});
-                             </div>
+                            <div className="bg-zinc-100 dark:bg-black p-3 rounded-lg mt-2 border border-zinc-200 dark:border-zinc-700 font-mono text-xs text-zinc-600 dark:text-zinc-300">
+                                Spectra.init({'{'}<br />
+                                &nbsp;&nbsp;apiKey: "sk_live...",<br />
+                                &nbsp;&nbsp;enableCrashReporting: true<br />
+                                {'}'});
+                            </div>
                         </Section>
 
                     </div>
@@ -118,7 +118,7 @@ const UserGuide: React.FC<UserGuideProps> = ({ isOpen, onClose }) => {
     );
 };
 
-const Section: React.FC<{icon: any, title: string, description: string, children: React.ReactNode}> = ({ icon: Icon, title, description, children }) => (
+const Section: React.FC<{ icon: any, title: string, description: string, children: React.ReactNode }> = ({ icon: Icon, title, description, children }) => (
     <div className="flex gap-4">
         <div className="flex-shrink-0">
             <div className="w-10 h-10 bg-white dark:bg-black rounded-xl flex items-center justify-center text-zinc-600 dark:text-zinc-300">

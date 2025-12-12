@@ -20,6 +20,12 @@
       "languageVersion": "3.4"
     },
     {
+      "name": "charcode",
+      "rootUri": "file:///Users/developer/.pub-cache/hosted/pub.dev/charcode-1.4.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.0"
+    },
+    {
       "name": "clock",
       "rootUri": "file:///Users/developer/.pub-cache/hosted/pub.dev/clock-1.1.2",
       "packageUri": "lib/",
@@ -262,6 +268,12 @@
     {
       "name": "sqlite3",
       "rootUri": "file:///Users/developer/.pub-cache/hosted/pub.dev/sqlite3-2.9.4",
+      "packageUri": "lib/",
+      "languageVersion": "3.5"
+    },
+    {
+      "name": "sqlparser",
+      "rootUri": "file:///Users/developer/.pub-cache/hosted/pub.dev/sqlparser-0.42.1",
       "packageUri": "lib/",
       "languageVersion": "3.5"
     },

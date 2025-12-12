@@ -15,12 +15,12 @@ const userStats: Record<string, number> = {
 
 /* ---------- FIREBASE COLOR PALETTE (EXACT MATCH) ---------- */
 
-const FIREBASE_BG = "#0f172a";          // zinc-900 (replaces #1A1C1E)
-const FIREBASE_CARD = "#1e293b";        // zinc-800 (replaces #212326)
-const FIREBASE_BORDER = "#334155";      // zinc-700 (replaces #2C2F33)
+const FIREBASE_BG = "#18181b";          // zinc-900 (replaces #1A1C1E)
+const FIREBASE_CARD = "#27272a";        // zinc-800 (replaces #212326)
+const FIREBASE_BORDER = "#3f3f46";      // zinc-700 (replaces #2C2F33)
 
-const FIREBASE_TEXT = "#e2e8f0";        // zinc-100 (replaces #E5E7EB)
-const FIREBASE_TEXT_MUTED = "#94a3b8";  // zinc-400 (replaces #9CA3AF)
+const FIREBASE_TEXT = "#e4e4e7";        // zinc-100 (replaces #E5E7EB)
+const FIREBASE_TEXT_MUTED = "#a1a1aa";  // zinc-400 (replaces #9CA3AF)
 
 const FIREBASE_BLUE = "#60a5fa";        // blue-400 (same purpose)
 const FIREBASE_BLUE_DARK = "#2563eb";   // blue-600 (same purpose)
@@ -115,8 +115,8 @@ export default function FirebaseMapCard() {
                     isHovered
                       ? FIREBASE_BLUE
                       : hasData
-                      ? getIntensityColor(count)
-                      : MAP_BASE
+                        ? getIntensityColor(count)
+                        : MAP_BASE
                   }
                   stroke="#00000033"
                   strokeWidth={0.35}

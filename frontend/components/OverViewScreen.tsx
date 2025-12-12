@@ -116,7 +116,7 @@ const OverviewScreen: React.FC = () => {
             </header>
 
             {/* METRIC CARDS */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-3">
                 {metrics.map((m) => {
                     const open = expandedMetric === m.id;
 
@@ -126,11 +126,11 @@ const OverviewScreen: React.FC = () => {
                             className="
                                 border border-zinc-200 dark:border-zinc-800 
                                 rounded-2xl 
-                                bg-white dark:bg-zinc-900/60 backdrop-blur-xl
+                                bg-white dark:bg-black backdrop-blur-xl
                                 shadow-[0px_0px_20px_-5px_rgba(0,0,0,0.1)]
                                 dark:shadow-[0px_0px_20px_-5px_rgba(0,0,0,0.6)]
                                 hover:shadow-[0_0_25px_-5px_rgba(239,68,68,0.3)]
-                                dark:hover:shadow-[0_0_25px_-5px_rgba(59,130,246,0.4)]
+                                dark:hover:shadow-[0_0_25px_-5px_rgba(239,68,68,0.3)]
                                 transition-all duration-300
                                 overflow-hidden"
                         >

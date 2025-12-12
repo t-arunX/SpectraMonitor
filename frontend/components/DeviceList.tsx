@@ -1,7 +1,7 @@
 import React from 'react';
-import { Device } from '../frontend/types';
-import { Smartphone, Signal, WifiOff, Search, Plus, X, ArrowLeft } from 'lucide-react';
+import { Smartphone, TabletIcon, LaptopIcon, Signal, WifiOff, Search, Plus, X, ArrowLeft } from 'lucide-react';
 import { apiClient } from '../services/apiClient';
+import { Device } from '@/types';
 
 interface DeviceListProps {
   devices: Device[];
@@ -43,30 +43,30 @@ const DeviceList: React.FC<DeviceListProps> = ({ devices, onSelectDevice, appNam
     }
   };
 
-  const filtered = devices.filter(d => 
-    d.userName.toLowerCase().includes(search.toLowerCase()) || 
+  const filtered = devices.filter(d =>
+    d.userName.toLowerCase().includes(search.toLowerCase()) ||
     d.model.toLowerCase().includes(search.toLowerCase())
   );
 
   if (isLoading) {
-      return (
-          <div className={`w-80 bg-white dark:bg-black border-r border-zinc-200 dark:border-zinc-800 flex flex-col h-full transition-colors ${className}`}>
-             <div className="p-4 border-b border-zinc-200 dark:border-zinc-800">
-                <div className="h-6 w-32 bg-zinc-200 dark:bg-zinc-800 rounded animate-pulse mb-2"></div>
-                <div className="h-4 w-20 bg-zinc-200 dark:bg-zinc-800 rounded animate-pulse mb-3"></div>
-                <div className="h-9 w-full bg-zinc-200 dark:bg-zinc-800 rounded animate-pulse"></div>
-             </div>
-             <div className="p-2 space-y-2">
-                {[1,2,3,4,5,6].map(i => (
-                    <div key={i} className="h-16 w-full bg-zinc-200 dark:bg-zinc-800 rounded-lg animate-pulse border border-zinc-200 dark:border-zinc-800"></div>
-                ))}
-             </div>
-          </div>
-      )
+    return (
+      <div className={`w-[15rem] border-r border-zinc-200 dark:border-zinc-800 flex flex-col h-full transition-colors`}>
+        <div className="p-4 border-b border-zinc-200 dark:border-zinc-800">
+          <div className="h-6 w-32 bg-zinc-200 dark:bg-zinc-800 rounded animate-pulse mb-2"></div>
+          <div className="h-4 w-20 bg-zinc-200 dark:bg-zinc-800 rounded animate-pulse mb-3"></div>
+          <div className="h-9 w-full bg-zinc-200 dark:bg-zinc-800 rounded animate-pulse"></div>
+        </div>
+        <div className="p-2 space-y-2">
+          {[1, 2, 3, 4, 5, 6].map(i => (
+            <div key={i} className="h-16 w-full bg-zinc-200 dark:bg-zinc-800 rounded-lg animate-pulse border border-zinc-200 dark:border-zinc-800"></div>
+          ))}
+        </div>
+      </div>
+    )
   }
 
   return (
-    <div className={`w-80 bg-white dark:bg-black border-r border-zinc-200 dark:border-zinc-800 flex flex-col h-full transition-colors ${className}`}>
+    <div className={`w-[15rem] border-r border-zinc-200 dark:border-zinc-800 flex flex-col h-full`}>
       <div className="p-4 border-b border-zinc-200 dark:border-zinc-800">
         <div className="flex justify-between items-center mb-1">
           <div className="flex items-center gap-2">
@@ -88,46 +88,45 @@ const DeviceList: React.FC<DeviceListProps> = ({ devices, onSelectDevice, appNam
           </button>
         </div>
         <p className="text-xs text-zinc-500 mb-3">{devices.length} Active Sessions</p>
-        
+
         <div className="relative">
-            <Search className="absolute left-2.5 top-2 w-4 h-4 text-zinc-400" />
-            <input 
-                type="text"
-                placeholder="Find user or device..."
-                className="w-full bg-white dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-md py-1.5 pl-9 pr-3 text-sm text-zinc-700 dark:text-zinc-300 focus:outline-none focus:border-blue-500 transition-colors"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-            />
+          <Search className="absolute left-2.5 top-2 w-4 h-4 text-zinc-400" />
+          <input
+            type="text"
+            placeholder="Find user or device..."
+            className="w-full bg-white dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-md py-1.5 pl-9 pr-3 text-sm text-zinc-700 dark:text-zinc-300 focus:outline-none focus:border-blue-500 transition-colors"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
         </div>
       </div>
 
       <div className="flex-1 overflow-y-auto p-2 space-y-1">
         {filtered.map(device => (
-          <div 
-            key={device.deviceId} 
+          <div
+            key={device.deviceId}
             onClick={() => onSelectDevice(device)}
             className="group flex items-center p-3 rounded-lg cursor-pointer hover:bg-white dark:hover:bg-zinc-800 transition-colors border border-transparent hover:border-zinc-200 dark:hover:border-zinc-700 hover:shadow-sm"
           >
-            <div className={`relative flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center ${device.status === 'online' ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500'}`}>
-                <Smartphone size={20} />
-                <div className={`absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-white dark:border-zinc-900 ${
-                    device.status === 'online' ? 'bg-green-500' : 
-                    device.status === 'background' ? 'bg-yellow-500' : 'bg-zinc-500'
+            <div className={`relative flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center ${device.status === 'online' ? 'bg-zinc-100 dark:bg-zinc-900/30 text-zinc-600 dark:text-zinc-400' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-500'}`}>
+              <TabletIcon size={20} />
+              <div className={`absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border-2 border-white dark:border-zinc-900 ${device.status === 'online' ? 'bg-green-500' :
+                device.status === 'background' ? 'bg-yellow-500' : 'bg-zinc-500'
                 }`} />
             </div>
-            
+
             <div className="ml-3 flex-1 min-w-0">
-                <div className="flex justify-between items-center mb-0.5">
-                    <p className="text-sm font-medium text-zinc-900 dark:text-zinc-200 truncate">{device.userName}</p>
-                    <span className="text-[10px] text-zinc-500">{device.sessionDuration}</span>
-                </div>
-                <div className="flex justify-between items-center text-xs text-zinc-500">
-                    <span className="truncate">{device.model}</span>
-                    <span className="flex items-center space-x-1">
-                       {device.status === 'offline' ? <WifiOff size={10} /> : <Signal size={10} />}
-                       <span>{device.batteryLevel}%</span>
-                    </span>
-                </div>
+              <div className="flex justify-between items-center mb-0.5">
+                <p className="text-sm font-medium text-zinc-900 dark:text-zinc-200 truncate">{device.userName}</p>
+                <span className="text-[10px] text-zinc-500">{device.sessionDuration}</span>
+              </div>
+              <div className="flex justify-between items-center text-xs text-zinc-500">
+                <span className="truncate">{device.model}</span>
+                <span className="flex items-center space-x-1">
+                  {device.status === 'offline' ? <WifiOff size={10} /> : <Signal size={10} />}
+                  <span>{device.batteryLevel ?? '--'}</span>
+                </span>
+              </div>
             </div>
           </div>
         ))}
@@ -145,42 +144,42 @@ const DeviceList: React.FC<DeviceListProps> = ({ devices, onSelectDevice, appNam
                 <X size={20} className="text-zinc-500" />
               </button>
             </div>
-            
+
             <div className="space-y-3 mb-4">
               <div>
                 <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">User Name *</label>
                 <input
                   type="text"
                   value={formData.userName}
-                  onChange={(e) => setFormData({...formData, userName: e.target.value})}
+                  onChange={(e) => setFormData({ ...formData, userName: e.target.value })}
                   placeholder="e.g., John Doe"
                   className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-700 rounded-md bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100"
                 />
               </div>
-              
+
               <div>
                 <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">Device Model</label>
                 <input
                   type="text"
                   value={formData.model}
-                  onChange={(e) => setFormData({...formData, model: e.target.value})}
+                  onChange={(e) => setFormData({ ...formData, model: e.target.value })}
                   placeholder="e.g., iPhone 14"
                   className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-700 rounded-md bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100"
                 />
               </div>
-              
+
               <div>
                 <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300 mb-1">OS Version</label>
                 <input
                   type="text"
                   value={formData.osVersion}
-                  onChange={(e) => setFormData({...formData, osVersion: e.target.value})}
+                  onChange={(e) => setFormData({ ...formData, osVersion: e.target.value })}
                   placeholder="e.g., 17.0"
                   className="w-full px-3 py-2 border border-zinc-300 dark:border-zinc-700 rounded-md bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100"
                 />
               </div>
             </div>
-            
+
             <div className="flex gap-2">
               <button
                 onClick={() => setShowAddModal(false)}

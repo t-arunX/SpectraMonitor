@@ -10,6 +10,10 @@ characters
 3.4
 file:///Users/developer/.pub-cache/hosted/pub.dev/characters-1.4.0/
 file:///Users/developer/.pub-cache/hosted/pub.dev/characters-1.4.0/lib/
+charcode
+3.0
+file:///Users/developer/.pub-cache/hosted/pub.dev/charcode-1.4.0/
+file:///Users/developer/.pub-cache/hosted/pub.dev/charcode-1.4.0/lib/
 clock
 3.4
 file:///Users/developer/.pub-cache/hosted/pub.dev/clock-1.1.2/
@@ -158,6 +162,10 @@ sqlite3
 3.5
 file:///Users/developer/.pub-cache/hosted/pub.dev/sqlite3-2.9.4/
 file:///Users/developer/.pub-cache/hosted/pub.dev/sqlite3-2.9.4/lib/
+sqlparser
+3.5
+file:///Users/developer/.pub-cache/hosted/pub.dev/sqlparser-0.42.1/
+file:///Users/developer/.pub-cache/hosted/pub.dev/sqlparser-0.42.1/lib/
 stack_trace
 3.4
 file:///Users/developer/.pub-cache/hosted/pub.dev/stack_trace-1.12.1/

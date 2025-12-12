@@ -18,27 +18,20 @@ import { useMqttStore } from "./MqttClient";
 import { Props, SessionCard } from "@/types";
 
 
-interface LogViewerProps {
-    logs: LogEntry[];
-    isPaused: boolean;
+interface LiveLogsViewerProps {
     deviceId: string;
-    onSetLogs: (logs: LogEntry[]) => void;
+    isPaused: boolean;
     setPaused: (paused: boolean) => void;
-    onClear: () => void;
-    isLoading?: boolean;
 }
 
-const LiveLogViewer: React.FC<LogViewerProps> = ({
+const LiveLogViewer: React.FC<LiveLogsViewerProps> = ({
     deviceId,
     isPaused,
     setPaused,
-    onClear,
 }) => {
     const bottomRef = useRef<HTMLDivElement>(null);
     const [filter, setFilter] = useState("");
     const [levelFilter, setLevelFilter] = useState<"all" | "error" | "warn" | "info" | "debug">("all");
-
-    const [isLoading, setisLoading] = useState(false);
 
     const [aiAnalysis, setAiAnalysis] = useState<string | null>(null);
 
@@ -53,7 +46,7 @@ const LiveLogViewer: React.FC<LogViewerProps> = ({
     //
 
     // connect mqtt
-    const { connected, messages, setMessages } = useMqttStore();
+    const { error, connected, messages, setMessages } = useMqttStore();
 
 
     // Auto-scroll
@@ -120,27 +113,27 @@ const LiveLogViewer: React.FC<LogViewerProps> = ({
         navigator.clipboard.writeText(JSON.stringify(log, null, 2)).catch(() => { });
     };
 
-    if (isLoading) {
+
+    if (true || error.length > 0) {
         return (
-            <div className="flex flex-col h-full bg-zinc-100 dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-800 rounded-lg shadow-sm overflow-hidden p-4 space-y-2">
-                <div className="flex items-center justify-between mb-4">
-                    <div className="flex gap-2">
-                        <div className="w-24 h-8 bg-zinc-300 dark:bg-zinc-800 rounded animate-pulse" />
-                        <div className="w-24 h-8 bg-zinc-300 dark:bg-zinc-800 rounded animate-pulse" />
-                    </div>
-                    <div className="w-24 h-8 bg-zinc-300 dark:bg-zinc-800 rounded animate-pulse" />
-                </div>
-                {Array.from({ length: 10 }).map((_, i) => (
+            <div className="relative flex flex-col h-full overflow-hidden">
+                <div className="absolute inset-0 flex items-center justify-center">
                     <div
-                        key={i}
-                        className="h-6 bg-zinc-300 dark:bg-zinc-800 rounded animate-pulse w-full opacity-60"
-                    />
-                ))}
+                        className="px-6 py-5 rounded-xl shadow-lg
+        bg-white dark:bg-black 
+        flex flex-col items-center gap-3"
+                    >
+
+                        <p className="text-sm text-zinc-700 dark:text-zinc-300">
+                            {error}
+                        </p>
+                    </div>
+                </div>
             </div>
         );
     }
 
-    if (isMqttLoading) {
+    if (!connected) {
         return (
             <div className="relative flex flex-col h-full overflow-hidden">
                 <div className="absolute inset-0 flex items-center justify-center">

@@ -5,7 +5,7 @@ import { apiClient } from '../services/apiClient';
 import { getPerformanceTips } from '../services/geminiService';
 import OverviewScreen from './OverViewScreen';
 import {
-    Activity, MessageSquare, Terminal, Monitor, Database,
+    Lock, Activity, MessageSquare, Terminal, Monitor, Database,
     AlertOctagon, Sparkles, ChevronRight, ChevronDown,
     Wifi, Footprints, Search, Folder, File, Trash2, Edit2, Check, X,
     SendHorizontal, Archive, PlusCircle, Wrench, Globe, Download, Moon, Sun
@@ -19,6 +19,7 @@ import DatabaseView from './DatabaseView';
 import DeveloperTools from './DeveloperTools';
 import { Device, ChatSession, LogEntry } from '@/types';
 import LiveLogViewer from './logsComponents/LiveLogs';
+import LockedComponent from './reusableComponents/LockedComponent';
 
 interface DeviceSessionProps {
     device: Device;
@@ -90,7 +91,7 @@ const DBNode: React.FC<DBNodeProps> = ({ node, level = 0, editingNode, setEditin
 const DeviceSession: React.FC<DeviceSessionProps> = ({ device, onToggleTheme, isDarkMode }) => {
     const [isLoadingLogs, setIsLoadingLogs] = useState(false);
     const [isPaused, setPaused] = useState(false);
-    const [activeTab, setActiveTab] = useState<'overview' | 'screen' | 'logs' | 'livelogs' | 'files' | 'database' | 'crashes' | 'chat' | 'journey' | 'network' | 'tools'>('overview');
+    const [activeTab, setActiveTab] = useState<'overview' | 'screen' | 'logs' | 'livelogs' | 'files' | 'database' | 'crashes' | 'chat' | 'journey' | 'network' | 'tools'>('logs');
 
     // Screen Share State
     const [isScreenShareActive, setIsScreenShareActive] = useState(false);
@@ -247,6 +248,11 @@ const DeviceSession: React.FC<DeviceSessionProps> = ({ device, onToggleTheme, is
                 {activeTab === 'overview' && <OverviewScreen />}
                 {activeTab === 'screen' && (
                     <div className="bg-white h-full flex flex-col items-center justify-center p-8 bg-zinc-200 dark:bg-black/50">
+
+                        {true && (
+                            <LockedComponent />
+                        )}
+
                         {isRequestingScreen && (
                             <div className="absolute inset-0 bg-black/60 z-50 flex flex-col items-center justify-center backdrop-blur-sm">
                                 <div className="w-12 h-12 border-4 border-[#607AD6] border-t-transparent rounded-full animate-spin mb-4"></div>
@@ -262,17 +268,9 @@ const DeviceSession: React.FC<DeviceSessionProps> = ({ device, onToggleTheme, is
                         />
                     </div>
                 )}
-                {activeTab === 'logs' && <LogViewer deviceId={device.deviceId} isPaused={isPaused} setPaused={setPaused} logs={[]} onClear={function (): void {
-                    throw new Error('Function not implemented.');
-                } } onSetLogs={function (logs: LogEntry[]): void {
-                    throw new Error('Function not implemented.');
-                } } />}
-                
-                {activeTab === 'livelogs' && <LiveLogViewer deviceId={device.deviceId} isPaused={isPaused} setPaused={setPaused} logs={[]} onSetLogs={function (logs): void {
-                    throw new Error('Function not implemented.');
-                }} onClear={function (): void {
-                    throw new Error('Function not implemented.');
-                }} />}
+                {activeTab === 'logs' && <LogViewer deviceId={device.deviceId} isPaused={isPaused} setPaused={setPaused} />}
+
+                {activeTab === 'livelogs' && <LiveLogViewer deviceId={device.deviceId} isPaused={isPaused} setPaused={setPaused} />}
 
                 {activeTab === 'network' && <NetworkLogs deviceId={device.deviceId} />}
 

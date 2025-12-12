@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:spectra_monitor/src/sql_manager/stream_sql_manager.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
-import 'package:spectra_monitor/src/stream_sql_manager.dart';
 
 /// Example test demonstrating StreamSqlManager usage
 void main() {
