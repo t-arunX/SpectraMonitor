@@ -32,4 +32,4 @@ data/
 *.sw?
 
 # java
-/target
+/backend/target
