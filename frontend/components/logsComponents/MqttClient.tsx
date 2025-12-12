@@ -13,7 +13,12 @@ export const MqttProvider = ({ children }) => {
   useEffect(() => {
     console.log("MQTT: Connecting…");
 
-    const client = mqtt.connect(`ws://${window.location.hostname}:9001`, {
+    // Determine if we should use WSS (secure WebSocket) for HTTPS pages
+    const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws';
+    const hostname = window.location.hostname;
+    const port = window.location.protocol === 'https:' ? 8883 : 9001;
+    
+    const client = mqtt.connect(`${protocol}://${hostname}:${port}`, {
       clientId: "react_global_" + Math.random().toString(16).slice(2),
       username: "myuser",
       password: "1234",

@@ -1,12 +1,9 @@
+@import "tailwindcss";
 /**
  * Global Theme Styles - Black & White with Red Gradient
  * 
  * Change theme colors by modifying CSS variables below
  */
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 
 @layer base {
     :root {

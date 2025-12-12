@@ -9,7 +9,7 @@ export default defineConfig({
     })
   ],
   server: {
-    port: 5001,
+    port: 5002,
     host: '0.0.0.0',
 
     fs: {
@@ -18,13 +18,13 @@ export default defineConfig({
 
     hmr: {
       host: 'localhost',
-      port: 5000,
+      port: 5002,
       protocol: 'ws',
     },
 
     proxy: {
       '/api': {
-        target: 'http://localhost:9090',
+        target: 'http://10.0.3.53:9090',
         changeOrigin: true,
       },
     },
