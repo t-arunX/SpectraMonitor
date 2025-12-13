@@ -113,6 +113,8 @@ class TapTracker implements IAnalyticsModule {
 
   @override
   void dispose() {
-    // TODO: implement dispose
+    if (instance == this) {
+      instance = null;
+    }
   }
 }
