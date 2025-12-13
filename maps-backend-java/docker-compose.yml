@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  maps-backend:
+    build: ./maps-backend-java
+    container_name: maps-backend
+    ports:
+      - "10080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+    depends_on:
+      - nominatim
+      - osrm
+
+  nominatim:
+    image: mediagis/nominatim:latest
+    container_name: nominatim
+    environment:
+      - PBF_URL=https://download.geofabrik.de/europe/germany-latest.osm.pbf
+    ports:
+      - "10081:8080"
+    volumes:
+      - nominatim-data:/var/lib/postgresql/12/main
+
+  osrm:
+    image: osrm/osrm-backend:latest
+    container_name: osrm
+    command: "osrm-routed --algorithm mld /data/germany-latest.osrm"
+    volumes:
+      - osrm-data:/data
+    ports:
+      - "15000:5000"
+
+volumes:
+  nominatim-data:
+  osrm-data:

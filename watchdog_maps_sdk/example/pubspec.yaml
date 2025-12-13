@@ -1,0 +1,23 @@
+name: watchdog_maps_example
+description: Example Flutter app demonstrating watchdog_maps_sdk
+publish_to: 'none'
+version: 0.1.0
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: '>=3.10.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  watchdog_maps_sdk:
+    path: ../
+  flutter_map: ^6.0.0
+  latlong2: ^0.9.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lint: ^2.0.0
+
+flutter:
+  uses-material-design: true
