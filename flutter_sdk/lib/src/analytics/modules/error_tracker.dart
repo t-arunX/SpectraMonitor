@@ -10,10 +10,15 @@ class ErrorTracker implements IAnalyticsModule {
   final AnalyticsConfig config;
   ErrorTracker(this.config);
 
+  FlutterExceptionHandler? _originalFlutterOnError;
+  ErrorCallback? _originalPlatformOnError;
+  bool _initialized = false;
+
   @override
   void init() {
     if (!config.enableErrors) return;
 
+    _originalFlutterOnError = FlutterError.onError;
     // Flutter Framework errors
     FlutterError.onError = (details) {
       AnalyticsCore.instance.enqueue("flutter_error", {
@@ -26,6 +31,7 @@ class ErrorTracker implements IAnalyticsModule {
       FlutterError.presentError(details);
     };
 
+    _originalPlatformOnError = PlatformDispatcher.instance.onError;
     // Dart uncaught top-level errors
     PlatformDispatcher.instance.onError = (error, stack) {
       AnalyticsCore.instance.enqueue("dart_uncaught_error", {
@@ -34,6 +40,8 @@ class ErrorTracker implements IAnalyticsModule {
       });
       return true; // prevent double logging
     };
+
+    _initialized = true;
 
     // Zone errors (best-effort)
     runZonedGuarded(() {}, (error, stack) {
@@ -46,6 +54,10 @@ class ErrorTracker implements IAnalyticsModule {
 
   @override
   void dispose() {
-    // TODO: implement dispose
+    if (!_initialized) return;
+
+    FlutterError.onError = _originalFlutterOnError;
+    PlatformDispatcher.instance.onError = _originalPlatformOnError;
+    _initialized = false;
   }
 }
