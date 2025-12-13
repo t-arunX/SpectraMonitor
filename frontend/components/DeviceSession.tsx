@@ -118,6 +118,9 @@ const DeviceSession: React.FC<DeviceSessionProps> = ({ device, onToggleTheme, is
     // AI & Data state
     const [perfTips, setPerfTips] = useState<string | null>(null);
 
+    // Timeline State
+    const [timelineEvents, setTimelineEvents] = useState<any[]>([]);
+
     // if(device.deviceId == null) throw new Error("Device ID is required");
 
     // Initialize Connection
@@ -142,6 +145,9 @@ const DeviceSession: React.FC<DeviceSessionProps> = ({ device, onToggleTheme, is
 
         // 5. AI Tips
         getPerformanceTips({ cpu: 45, memory: 60 }).then(setPerfTips);
+
+        // 6. Fetch Timeline
+        apiClient.getTimeline(device.deviceId).then(setTimelineEvents);
 
         return () => {
             // Cleanup subscriptions if needed in real implementation
@@ -203,6 +209,7 @@ const DeviceSession: React.FC<DeviceSessionProps> = ({ device, onToggleTheme, is
                             { id: "crashes", icon: AlertOctagon, label: "Crashes" },
                             { id: "files", icon: Folder, label: "Files" },
                             { id: "chat", icon: MessageSquare, label: "Chat" },
+                            { id: "timeline", icon: Clock, label: "Timeline" },
                             { id: "tools", icon: Wrench, label: "Tools" },
                         ].map((tab) => (
                             <button
@@ -294,10 +301,21 @@ const DeviceSession: React.FC<DeviceSessionProps> = ({ device, onToggleTheme, is
                     <ChatScreen />
                 )}
 
-                {activeTab === 'journey' && (
-                    <div className="p-6 overflow-auto">
-                        <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-4">User Journey</h2>
-                        <div className="text-zinc-500 dark:text-zinc-400">User interaction timeline</div>
+                {activeTab === 'timeline' && (
+                    <div className="p-6 overflow-auto bg-gray-50 h-full">
+                        <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">Session Timeline</h2>
+                        <div className="relative border-l-2 border-gray-200 ml-4 space-y-8">
+                            {timelineEvents.map((evt, idx) => (
+                                <div key={idx} className="relative pl-8">
+                                    <div className={`absolute -left-[9px] top-1 w-4 h-4 rounded-full border-2 border-white ${evt.type === 'error' ? 'bg-red-500' : 'bg-blue-500'}`}></div>
+                                    <div className="flex items-center gap-2 mb-1">
+                                        <span className="text-xs font-mono text-gray-500 bg-gray-100 px-1 rounded">{evt.time}</span>
+                                        <span className={`text-sm font-bold ${evt.type === 'error' ? 'text-red-600' : 'text-gray-800'}`}>{evt.type}</span>
+                                    </div>
+                                    <p className="text-sm text-gray-600">{evt.detail}</p>
+                                </div>
+                            ))}
+                        </div>
                     </div>
                 )}
 

@@ -7,6 +7,12 @@ import SplashScreen from './components/SplashScreen';
 import DashboardLayout from './components/DashboardLayout';
 import { AppConfig, AppDefinition } from './types';
 import ServerDown from './components/ServerDown';
+import { LoginPage } from './components/auth/LoginPage';
+import { RegisterPage } from './components/auth/RegisterPage';
+import { VerifyEmailPage } from './components/auth/VerifyEmailPage';
+import { MFAChallengePage } from './components/auth/MFAChallengePage';
+import { BillingPortal } from './components/billing/BillingPortal';
+import { AuditLogViewer } from './components/audit/AuditLogViewer';
 
 // Wrapper for Onboarding to handle navigation after create
 const OnboardingWrapper: React.FC = () => {
@@ -92,6 +98,16 @@ const App: React.FC = () => {
               <OnboardingWrapper />
             </div>
           } />
+
+          {/* Auth Routes */}
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/verify-email" element={<VerifyEmailPage />} />
+          <Route path="/mfa" element={<MFAChallengePage />} />
+
+          {/* Management Routes */}
+          <Route path="/billing" element={<BillingPortal />} />
+          <Route path="/audit" element={<AuditLogViewer />} />
 
           {/* 3. Main Dashboard */}
           <Route path="/dashboard/*" element={

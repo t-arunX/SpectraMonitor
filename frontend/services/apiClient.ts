@@ -130,6 +130,25 @@ class ApiClient {
     return res.json();
   }
 
+  async getTimeline(deviceId: string): Promise<any[]> {
+    try {
+      const res = await fetch(`${API_URL}/devices/${deviceId}/timeline`);
+      if (res.ok) {
+        return res.json();
+      }
+      throw new Error('Timeline not found');
+    } catch (e) {
+      console.warn("Timeline fetch failed, falling back to mock", e);
+      return [
+        { time: '10:00:01', type: 'app_start', detail: 'App launched from background' },
+        { time: '10:00:05', type: 'view_screen', detail: 'HomeScreen' },
+        { time: '10:00:12', type: 'network_request', detail: 'GET /api/v1/user (200 OK)' },
+        { time: '10:00:45', type: 'error', detail: 'NullPointerException in parsing' },
+        { time: '10:01:20', type: 'app_background', detail: 'User pressed home' },
+      ];
+    }
+  }
+
   // --- Real-time Methods (Native WebSocket) ---
 
   connectSocket() {
