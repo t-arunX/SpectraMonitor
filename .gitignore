@@ -33,3 +33,188 @@ data/
 
 # java
 /backend/target
+/test_app/build/flutter_assets/packages/realm_inspector/extension/devtools/build/version.json
+/test_app/build/flutter_assets/packages/realm_inspector/extension/devtools/build/.last_build_id
+/test_app/.dart_tool/chrome-device/Default/Service Worker/ScriptCache/2cc80dabc69f58b6_0
+/test_app/.dart_tool/chrome-device/Default/Service Worker/ScriptCache/4cb013792b196a35_0
+/test_app/.dart_tool/chrome-device/Default/Service Worker/ScriptCache/4cb013792b196a35_1
+/test_app/build/35f7230de2d6cfa06a9bd9725e41ea1b.cache.dill.track.dill
+/test_app/build/4d26fe46d5bb0d039d892759f31447fb/_composite.stamp
+/test_app/.dart_tool/chrome-device/Default/Account Web Data
+/test_app/.dart_tool/chrome-device/Default/Account Web Data-journal
+/test_app/.dart_tool/chrome-device/Default/Affiliation Database
+/test_app/.dart_tool/chrome-device/Default/Affiliation Database-journal
+/test_app/build/flutter_assets/AssetManifest.bin
+/test_app/build/flutter_assets/AssetManifest.bin.json
+/test_app/build/flutter_assets/AssetManifest.json
+/test_app/.dart_tool/chrome-device/Default/BookmarkMergedSurfaceOrdering
+/test_app/.dart_tool/chrome-device/Default/BrowsingTopicsSiteData
+/test_app/.dart_tool/chrome-device/Default/BrowsingTopicsSiteData-journal
+/test_app/.dart_tool/chrome-device/Default/BrowsingTopicsState
+/test_app/build/flutter_assets/packages/realm_inspector/extension/devtools/build/config.yaml
+/test_app/build/flutter_assets/packages/realm_inspector/extension/devtools/config.yaml
+/test_app/.dart_tool/chrome-device/Default/Cookies
+/test_app/.dart_tool/chrome-device/Default/Cookies-journal
+/test_app/build/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf
+/test_app/.dart_tool/chrome-device/Default/Extension Rules/CURRENT
+/test_app/.dart_tool/chrome-device/Default/Extension Scripts/CURRENT
+/test_app/.dart_tool/chrome-device/Default/Extension State/CURRENT
+/test_app/.dart_tool/chrome-device/Default/GCM Store/Encryption/CURRENT
+/test_app/.dart_tool/chrome-device/Default/GCM Store/CURRENT
+/test_app/.dart_tool/chrome-device/Default/Local Storage/leveldb/CURRENT
+/test_app/.dart_tool/chrome-device/Default/Service Worker/Database/CURRENT
+/test_app/.dart_tool/chrome-device/Default/Session Storage/CURRENT
+/test_app/.dart_tool/chrome-device/Default/shared_proto_db/metadata/CURRENT
+/test_app/.dart_tool/chrome-device/Default/shared_proto_db/CURRENT
+/test_app/.dart_tool/chrome-device/Default/Site Characteristics Database/CURRENT
+/test_app/.dart_tool/chrome-device/Default/Sync Data/LevelDB/CURRENT
+/test_app/.dart_tool/chrome-device/Default/Shared Dictionary/db
+/test_app/.dart_tool/chrome-device/Default/Shared Dictionary/db-journal
+/test_app/.dart_tool/extension_discovery/devtools.json
+/test_app/.dart_tool/chrome-device/Default/DIPS
+/test_app/.dart_tool/chrome-device/Default/Service Worker/ScriptCache/f1cdccba37924bda_0
+/test_app/.dart_tool/chrome-device/Default/Favicons
+/test_app/.dart_tool/chrome-device/Default/Favicons-journal
+/test_app/build/flutter_assets/packages/realm_inspector/extension/devtools/build/flutter_service_worker.js
+/test_app/build/flutter_assets/FontManifest.json
+/test_app/build/4d26fe46d5bb0d039d892759f31447fb/gen_dart_plugin_registrant.stamp
+/test_app/build/4d26fe46d5bb0d039d892759f31447fb/gen_localizations.stamp
+/test_app/.dart_tool/chrome-device/Default/heavy_ad_intervention_opt_out.db
+/test_app/.dart_tool/chrome-device/Default/heavy_ad_intervention_opt_out.db-journal
+/test_app/.dart_tool/chrome-device/Default/History
+/test_app/.dart_tool/chrome-device/Default/History-journal
+/test_app/.dart_tool/chrome-device/Default/Service Worker/ScriptCache/index
+/test_app/.dart_tool/chrome-device/Default/Shared Dictionary/cache/index
+/test_app/build/flutter_assets/packages/realm_inspector/extension/devtools/build/index.html
+/test_app/build/flutter_assets/shaders/ink_sparkle.frag
+/test_app/build/flutter_assets/packages/realm_inspector/extension/devtools/build/flutter_bootstrap.js
+/test_app/build/flutter_assets/packages/realm_inspector/extension/devtools/build/flutter.js
+/test_app/.dart_tool/chrome-device/Default/AutofillStrikeDatabase/LOCK
+/test_app/.dart_tool/chrome-device/Default/BudgetDatabase/LOCK
+/test_app/.dart_tool/chrome-device/Default/chrome_cart_db/LOCK
+/test_app/.dart_tool/chrome-device/Default/ClientCertificates/LOCK
+/test_app/.dart_tool/chrome-device/Default/commerce_subscription_db/LOCK
+/test_app/.dart_tool/chrome-device/Default/discount_infos_db/LOCK
+/test_app/.dart_tool/chrome-device/Default/discounts_db/LOCK
+/test_app/.dart_tool/chrome-device/Default/Download Service/EntryDB/LOCK
+/test_app/.dart_tool/chrome-device/Default/Extension Rules/LOCK
+/test_app/.dart_tool/chrome-device/Default/Extension Scripts/LOCK
+/test_app/.dart_tool/chrome-device/Default/Extension State/LOCK
+/test_app/.dart_tool/chrome-device/Default/Feature Engagement Tracker/AvailabilityDB/LOCK
+/test_app/.dart_tool/chrome-device/Default/Feature Engagement Tracker/EventDB/LOCK
+/test_app/.dart_tool/chrome-device/Default/GCM Store/Encryption/LOCK
+/test_app/.dart_tool/chrome-device/Default/GCM Store/LOCK
+/test_app/.dart_tool/chrome-device/Default/Local Storage/leveldb/LOCK
+/test_app/.dart_tool/chrome-device/Default/optimization_guide_hint_cache_store/LOCK
+/test_app/.dart_tool/chrome-device/Default/parcel_tracking_db/LOCK
+/test_app/.dart_tool/chrome-device/Default/PersistentOriginTrials/LOCK
+/test_app/.dart_tool/chrome-device/Default/Segmentation Platform/SegmentInfoDB/LOCK
+/test_app/.dart_tool/chrome-device/Default/Segmentation Platform/SignalDB/LOCK
+/test_app/.dart_tool/chrome-device/Default/Segmentation Platform/SignalStorageConfigDB/LOCK
+/test_app/.dart_tool/chrome-device/Default/Service Worker/Database/LOCK
+/test_app/.dart_tool/chrome-device/Default/Session Storage/LOCK
+/test_app/.dart_tool/chrome-device/Default/shared_proto_db/metadata/LOCK
+/test_app/.dart_tool/chrome-device/Default/shared_proto_db/LOCK
+/test_app/.dart_tool/chrome-device/Default/Site Characteristics Database/LOCK
+/test_app/.dart_tool/chrome-device/Default/Sync Data/LevelDB/LOCK
+/test_app/.dart_tool/chrome-device/Default/LOCK
+/test_app/.dart_tool/chrome-device/Default/AutofillStrikeDatabase/LOG
+/test_app/.dart_tool/chrome-device/Default/BudgetDatabase/LOG
+/test_app/.dart_tool/chrome-device/Default/chrome_cart_db/LOG
+/test_app/.dart_tool/chrome-device/Default/ClientCertificates/LOG
+/test_app/.dart_tool/chrome-device/Default/commerce_subscription_db/LOG
+/test_app/.dart_tool/chrome-device/Default/discount_infos_db/LOG
+/test_app/.dart_tool/chrome-device/Default/discounts_db/LOG
+/test_app/.dart_tool/chrome-device/Default/Download Service/EntryDB/LOG
+/test_app/.dart_tool/chrome-device/Default/Extension Rules/LOG
+/test_app/.dart_tool/chrome-device/Default/Extension Scripts/LOG
+/test_app/.dart_tool/chrome-device/Default/Extension State/LOG
+/test_app/.dart_tool/chrome-device/Default/Feature Engagement Tracker/AvailabilityDB/LOG
+/test_app/.dart_tool/chrome-device/Default/Feature Engagement Tracker/EventDB/LOG
+/test_app/.dart_tool/chrome-device/Default/GCM Store/Encryption/LOG
+/test_app/.dart_tool/chrome-device/Default/GCM Store/LOG
+/test_app/.dart_tool/chrome-device/Default/Local Storage/leveldb/LOG
+/test_app/.dart_tool/chrome-device/Default/optimization_guide_hint_cache_store/LOG
+/test_app/.dart_tool/chrome-device/Default/parcel_tracking_db/LOG
+/test_app/.dart_tool/chrome-device/Default/PersistentOriginTrials/LOG
+/test_app/.dart_tool/chrome-device/Default/Segmentation Platform/SegmentInfoDB/LOG
+/test_app/.dart_tool/chrome-device/Default/Segmentation Platform/SignalDB/LOG
+/test_app/.dart_tool/chrome-device/Default/Segmentation Platform/SignalStorageConfigDB/LOG
+/test_app/.dart_tool/chrome-device/Default/Service Worker/Database/LOG
+/test_app/.dart_tool/chrome-device/Default/Session Storage/LOG
+/test_app/.dart_tool/chrome-device/Default/shared_proto_db/metadata/LOG
+/test_app/.dart_tool/chrome-device/Default/shared_proto_db/LOG
+/test_app/.dart_tool/chrome-device/Default/Site Characteristics Database/LOG
+/test_app/.dart_tool/chrome-device/Default/Sync Data/LevelDB/LOG
+/test_app/.dart_tool/chrome-device/Default/LOG
+/test_app/.dart_tool/chrome-device/Default/Login Data
+/test_app/.dart_tool/chrome-device/Default/Login Data For Account
+/test_app/.dart_tool/chrome-device/Default/Login Data For Account-journal
+/test_app/.dart_tool/chrome-device/Default/Login Data-journal
+/test_app/build/flutter_assets/packages/realm_inspector/extension/devtools/build/main.dart.js
+/test_app/.dart_tool/chrome-device/Default/Extension Rules/MANIFEST-000001
+/test_app/.dart_tool/chrome-device/Default/Extension Scripts/MANIFEST-000001
+/test_app/.dart_tool/chrome-device/Default/Extension State/MANIFEST-000001
+/test_app/.dart_tool/chrome-device/Default/GCM Store/Encryption/MANIFEST-000001
+/test_app/.dart_tool/chrome-device/Default/GCM Store/MANIFEST-000001
+/test_app/.dart_tool/chrome-device/Default/Local Storage/leveldb/MANIFEST-000001
+/test_app/.dart_tool/chrome-device/Default/Service Worker/Database/MANIFEST-000001
+/test_app/.dart_tool/chrome-device/Default/Session Storage/MANIFEST-000001
+/test_app/.dart_tool/chrome-device/Default/shared_proto_db/metadata/MANIFEST-000001
+/test_app/.dart_tool/chrome-device/Default/shared_proto_db/MANIFEST-000001
+/test_app/.dart_tool/chrome-device/Default/Site Characteristics Database/MANIFEST-000001
+/test_app/.dart_tool/chrome-device/Default/Sync Data/LevelDB/MANIFEST-000001
+/test_app/build/flutter_assets/fonts/MaterialIcons-Regular.otf
+/test_app/.dart_tool/chrome-device/Default/Network Action Predictor
+/test_app/.dart_tool/chrome-device/Default/Network Action Predictor-journal
+/test_app/.dart_tool/chrome-device/Default/Network Persistent State
+/test_app/build/flutter_assets/NOTICES
+/file_manager/.dart_tool/package_config.json
+/test_app/.dart_tool/package_config.json
+/file_manager/.dart_tool/package_config_subset
+/test_app/.dart_tool/package_config_subset
+/file_manager/.dart_tool/package_graph.json
+/test_app/.dart_tool/package_graph.json
+/test_app/.dart_tool/chrome-device/Default/passkey_enclave_state
+/test_app/.dart_tool/chrome-device/Default/Preferences
+/test_app/.dart_tool/chrome-device/Default/PreferredApps
+/test_app/.dart_tool/chrome-device/Default/WebStorage/QuotaManager
+/test_app/.dart_tool/chrome-device/Default/WebStorage/QuotaManager-journal
+/test_app/.dart_tool/chrome-device/Default/README
+/test_app/.dart_tool/extension_discovery/README.md
+/test_app/.dart_tool/chrome-device/Default/Reporting and NEL
+/test_app/.dart_tool/chrome-device/Default/Reporting and NEL-journal
+/test_app/build/flutter_assets/packages/devtools_app_shared/fonts/Roboto/Roboto-Black.ttf
+/test_app/build/flutter_assets/packages/devtools_app_shared/fonts/Roboto/Roboto-Bold.ttf
+/test_app/build/flutter_assets/packages/devtools_app_shared/fonts/Roboto/Roboto-Light.ttf
+/test_app/build/flutter_assets/packages/devtools_app_shared/fonts/Roboto/Roboto-Medium.ttf
+/test_app/build/flutter_assets/packages/devtools_app_shared/fonts/Roboto/Roboto-Regular.ttf
+/test_app/build/flutter_assets/packages/devtools_app_shared/fonts/Roboto/Roboto-Thin.ttf
+/test_app/build/flutter_assets/packages/devtools_app_shared/fonts/Roboto_Mono/RobotoMono-Bold.ttf
+/test_app/build/flutter_assets/packages/devtools_app_shared/fonts/Roboto_Mono/RobotoMono-Light.ttf
+/test_app/build/flutter_assets/packages/devtools_app_shared/fonts/Roboto_Mono/RobotoMono-Medium.ttf
+/test_app/build/flutter_assets/packages/devtools_app_shared/fonts/Roboto_Mono/RobotoMono-Regular.ttf
+/test_app/build/flutter_assets/packages/devtools_app_shared/fonts/Roboto_Mono/RobotoMono-Thin.ttf
+/test_app/.dart_tool/chrome-device/Default/Safe Browsing Cookies
+/test_app/.dart_tool/chrome-device/Default/Safe Browsing Cookies-journal
+/test_app/.dart_tool/chrome-device/Default/Secure Preferences
+/test_app/.dart_tool/chrome-device/Default/ServerCertificate
+/test_app/.dart_tool/chrome-device/Default/ServerCertificate-journal
+/test_app/.dart_tool/chrome-device/Default/Sessions/Session_13410036688009934
+/test_app/.dart_tool/chrome-device/Default/SharedStorage
+/test_app/.dart_tool/chrome-device/Default/Shortcuts
+/test_app/.dart_tool/chrome-device/Default/Shortcuts-journal
+/test_app/.dart_tool/chrome-device/Default/Sessions/Tabs_13410040782656165
+/test_app/.dart_tool/chrome-device/Default/Service Worker/ScriptCache/index-dir/the-real-index
+/test_app/.dart_tool/chrome-device/Default/Shared Dictionary/cache/index-dir/the-real-index
+/test_app/.dart_tool/chrome-device/Default/Top Sites
+/test_app/.dart_tool/chrome-device/Default/Top Sites-journal
+/test_app/.dart_tool/chrome-device/Default/TransportSecurity
+/test_app/.dart_tool/chrome-device/Default/Trust Tokens
+/test_app/.dart_tool/chrome-device/Default/Trust Tokens-journal
+/test_app/.dart_tool/chrome-device/Default/trusted_vault.pb
+/test_app/.dart_tool/version
+/file_manager/.dart_tool/version
+/test_app/.dart_tool/chrome-device/Default/Web Data
+/test_app/.dart_tool/dartpad/web_plugin_registrant.dart
+/test_app/.dart_tool/chrome-device/Default/Web Data-journal
