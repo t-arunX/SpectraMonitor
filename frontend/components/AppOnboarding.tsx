@@ -141,6 +141,7 @@ const AppOnboarding: React.FC<AppOnboardingProps> = ({ onComplete, onCancel }) =
                                     onClick={() => copyToClipboard(createdApp.apiKey || '')}
                                     className="absolute top-4 right-4 text-zinc-500 hover:text-white transition-colors p-1"
                                     title="Copy Key"
+                                    aria-label="Copy API key"
                                 >
                                     <Copy size={18} />
                                 </button>

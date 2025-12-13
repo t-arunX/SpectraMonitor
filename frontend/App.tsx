@@ -80,7 +80,12 @@ const App: React.FC = () => {
           <Route path="/onboarding" element={
             <div className="h-screen w-screen bg-zinc-50 dark:bg-zinc-950 relative">
               <div className="absolute top-4 right-4 z-50">
-                <button onClick={toggleTheme} className="p-2 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800 rounded-lg">
+                <button
+                  onClick={toggleTheme}
+                  className="p-2 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800 rounded-lg"
+                  aria-label="Toggle theme"
+                  title="Toggle theme"
+                >
                   {config.theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
                 </button>
               </div>

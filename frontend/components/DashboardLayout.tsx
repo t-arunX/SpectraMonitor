@@ -180,7 +180,12 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ toggleTheme, config, 
         return (
             <div className="h-screen w-screen bg-zinc-50 dark:bg-zinc-950 relative">
                 <div className="absolute top-4 right-4 z-50">
-                    <button onClick={toggleTheme} className="p-2 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800 rounded-lg">
+                    <button
+                        onClick={toggleTheme}
+                        className="p-2 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800 rounded-lg"
+                        aria-label="Toggle theme"
+                        title="Toggle theme"
+                    >
                         {config.theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
                     </button>
                 </div>
@@ -193,7 +198,12 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ toggleTheme, config, 
         return (
             <div className="h-screen w-screen bg-zinc-50 dark:bg-zinc-950 relative">
                 <div className="absolute top-4 right-4 z-50">
-                    <button onClick={toggleTheme} className="p-2 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800 rounded-lg">
+                    <button
+                        onClick={toggleTheme}
+                        className="p-2 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800 rounded-lg"
+                        aria-label="Toggle theme"
+                        title="Toggle theme"
+                    >
                         {config.theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
                     </button>
                 </div>
@@ -241,16 +251,33 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ toggleTheme, config, 
             {/* Mobile Header */}
             <div className="md:hidden fixed top-0 left-0 right-0 h-16 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-lg border-b border-zinc-200 dark:border-zinc-800 flex items-center px-4 z-40 justify-between shadow-sm">
                 <div className="flex items-center gap-3">
-                    <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="p-2 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors">
+                    <button
+                        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                        className="p-2 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors"
+                        aria-label="Open menu"
+                        title="Open menu"
+                    >
                         <Menu />
                     </button>
                     <span className="font-bold text-lg bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">SpectraMonitor</span>
                 </div>
                 <div className="flex gap-1">
-                    <button onClick={toggleTheme} className="p-2.5 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors">
+                    <button
+                        onClick={toggleTheme}
+                        className="p-2.5 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors"
+                        aria-label="Toggle theme"
+                        title="Toggle theme"
+                    >
                         {config.theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
                     </button>
-                    <button onClick={() => setShowSettings(true)} className="p-2.5 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors"><Settings size={20} /></button>
+                    <button
+                        onClick={() => setShowSettings(true)}
+                        className="p-2.5 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors"
+                        aria-label="Open settings"
+                        title="Open settings"
+                    >
+                        <Settings size={20} />
+                    </button>
                 </div>
             </div>
 
@@ -290,13 +317,28 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ toggleTheme, config, 
 
             {/* Floating Action Buttons */}
             <div className="hidden md:flex fixed bottom-6 left-6 z-50 flex-col gap-3">
-                <button onClick={() => setShowGuide(true)} className="group w-12 h-12 rounded-2xl flex items-center justify-center bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 hover:border-blue-500 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 hover:shadow-lg transition-all transform hover:scale-110 active:scale-95" title="User Guide">
+                <button
+                    onClick={() => setShowGuide(true)}
+                    className="group w-12 h-12 rounded-2xl flex items-center justify-center bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 hover:border-blue-500 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 hover:shadow-lg transition-all transform hover:scale-110 active:scale-95"
+                    title="User Guide"
+                    aria-label="Open user guide"
+                >
                     <HelpCircle size={20} className="group-hover:animate-pulse" />
                 </button>
-                <button onClick={openProfile} className="group w-12 h-12 rounded-2xl flex items-center justify-center bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 hover:border-indigo-500 dark:hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 hover:shadow-lg transition-all transform hover:scale-110 active:scale-95" title="Profile">
+                <button
+                    onClick={openProfile}
+                    className="group w-12 h-12 rounded-2xl flex items-center justify-center bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 hover:border-indigo-500 dark:hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 hover:shadow-lg transition-all transform hover:scale-110 active:scale-95"
+                    title="Profile"
+                    aria-label="Open profile"
+                >
                     <UserCircle size={20} />
                 </button>
-                <button onClick={() => setShowSettings(true)} className="group w-12 h-12 rounded-2xl flex items-center justify-center bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 hover:border-purple-500 dark:hover:border-purple-500 hover:text-purple-600 dark:hover:text-purple-400 hover:shadow-lg transition-all transform hover:scale-110 active:scale-95" title="Settings">
+                <button
+                    onClick={() => setShowSettings(true)}
+                    className="group w-12 h-12 rounded-2xl flex items-center justify-center bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 hover:border-purple-500 dark:hover:border-purple-500 hover:text-purple-600 dark:hover:text-purple-400 hover:shadow-lg transition-all transform hover:scale-110 active:scale-95"
+                    title="Settings"
+                    aria-label="Open settings"
+                >
                     <Settings size={20} className="group-hover:rotate-90 transition-transform duration-300" />
                 </button>
             </div>
