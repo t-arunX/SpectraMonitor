@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import '../services/admin_api_service.dart';
+import '../config.dart';
 
 class UserManagementScreen extends StatelessWidget {
   const UserManagementScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final apiService = AdminApiService(baseUrl: 'http://localhost:8080', authToken: 'dummy');
+    final apiService = AdminApiService(baseUrl: AppConfig.apiBaseUrl, authToken: 'dummy');
 
     return Scaffold(
       appBar: AppBar(title: const Text('User Management')),
