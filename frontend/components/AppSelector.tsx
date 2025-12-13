@@ -26,9 +26,8 @@ const AppSelector: React.FC<AppSelectorProps> = ({ apps, onSelect, onCreate, onA
         }
     };
 
-    // FIX: Prevent AppSelector → Tab activation race
     const handleSelectApp = (appId: string) => {
-        setTimeout(() => onSelect(appId), 0);
+        onSelect(appId);
     };
 
     return (

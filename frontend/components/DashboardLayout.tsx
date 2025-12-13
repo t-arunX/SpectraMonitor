@@ -200,6 +200,13 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ toggleTheme, config, 
                 <AppSelector
                     apps={apps}
                     onSelect={(id) => {
+                        const app = apps.find(a => a.id === id);
+                        if (app) {
+                            const dashboardId = `dashboard_${id}`;
+                            const newTab: Tab = { id: dashboardId, type: 'app-overview', title: 'App Dashboard', data: app };
+                            setTabs([newTab]);
+                            setActiveTabId(dashboardId);
+                        }
                         setSelectedAppId(id);
                         setShowAppSelector(false);
                     }}
