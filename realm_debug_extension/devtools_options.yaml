@@ -1,0 +1,3 @@
+extensions:
+  - extension:
+    path: extension/devtools/config.yaml
