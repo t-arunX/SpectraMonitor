@@ -17,7 +17,7 @@ import NetworkLogs from './NetworkLogs';
 import ChatScreen from './ChatView';
 import DatabaseView from './DatabaseView';
 import DeveloperTools from './DeveloperTools';
-import { Device, ChatSession, LogEntry } from '@/types';
+import { Device, ChatSession, LogEntry } from '../types';
 import LiveLogViewer from './logsComponents/LiveLogs';
 import { LockedComponent } from './reusableComponents/LockedComponent';
 

@@ -8,8 +8,7 @@ import {
   Plus,
 } from "lucide-react";
 import { apiClient } from "../services/apiClient";
-import { NetworkRequest } from "@/types";
-import { sampleNetworkRequests } from "../services/mockData";
+import { NetworkRequest } from "../types";
 
 const NetworkLogs = ({ deviceId }: { deviceId: string }) => {
   const [networkRequests, setNetworkRequests] = useState<NetworkRequest[]>([]);
