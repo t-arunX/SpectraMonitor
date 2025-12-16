@@ -1,4 +1,5 @@
 
+/* --- Legacy Types --- */
 export interface AppDefinition {
   id: string;
   name: string;
@@ -31,7 +32,7 @@ export interface Device {
   health: AppHealth;
 }
 
-export interface LogEntry {
+export interface LegacyLogEntry {
   id: string;
   timestamp: string;
   level: 'info' | 'warn' | 'error' | 'debug' | 'fatal';
@@ -42,7 +43,7 @@ export interface LogEntry {
 }
 
 export interface LogsPage {
-  data: LogEntry[];
+  data: LegacyLogEntry[];
   total: number;
   page: number;
   size: number;
@@ -73,9 +74,10 @@ export interface ChatMessage {
 
 export interface Tab {
   id: string;
-  type: 'dashboard' | 'device' | 'settings' | 'profile' | 'app-overview';
+  type: 'dashboard' | 'device' | 'settings' | 'profile' | 'app-overview' | 'logs' | 'users' | 'crashes' | 'access';
   title: string;
   data?: any; 
+  params?: any;
 }
 
 export interface AppConfig {
@@ -206,6 +208,7 @@ export interface UserActivityMetric {
   time: string;
   online: number;
   offline: number;
+  offlineCount?: number;
 }
 
 export interface ApiHeatmapData {
@@ -257,7 +260,7 @@ export interface DeviceInfo {
   orientation: string;
 }
 
-export interface CrashReport {
+export interface CrashReportLegacy {
   title: string;
   summary: string;
   eventId: string;
@@ -284,3 +287,78 @@ export interface CrashReport {
 }
 
 
+/* --- New Watchdog Types --- */
+
+export type Role = 'Owner' | 'Admin' | 'Developer' | 'Viewer' | 'Auditor' | 'Administrator' | 'Standard' | 'Read-only' | 'Custom';
+
+export interface Organization {
+  id: string;
+  name: string;
+  slug: string;
+  plan: 'Free' | 'Pro' | 'Enterprise';
+}
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  role: Role;
+  orgId?: string;
+  avatar: string;
+  mfaEnabled?: boolean;
+  status: 'active' | 'inactive';
+  lastActive: string;
+}
+
+export interface LogEntry {
+  id: string;
+  timestamp: string;
+  level: 'INFO' | 'WARN' | 'ERROR' | 'DEBUG' | 'FATAL' | 'info' | 'warn' | 'error' | 'debug' | 'fatal';
+  service: string;
+  message: string;
+  // Support for legacy/Mqtt fields
+  tag?: string;
+  data?: string;
+  raw?: string;
+  isAnomaly?: boolean;
+}
+
+export interface ActivityLog {
+  id: string;
+  action: string;
+  user: string;
+  timestamp: string;
+  severity: 'low' | 'medium' | 'high';
+  details: string;
+}
+
+export interface CrashReport {
+  id: string;
+  exception: string;
+  message: string;
+  file: string;
+  line: number;
+  occurrences: number;
+  usersAffected: number;
+  status: 'Open' | 'Resolved' | 'Ignored';
+  lastSeen: string;
+}
+
+export interface AppSettings {
+  fontSize: number;
+  reduceMotion: boolean;
+  highContrast: boolean;
+  theme: 'dark';
+  accentColor: string;
+}
+
+export interface PermissionRule {
+  id: string;
+  resource: string;
+  action: string;
+  roles: {
+    [key in Role]?: boolean;
+  };
+}
+
+export type View = 'dashboard' | 'logs' | 'crashes' | 'users' | 'settings' | 'access' | 'activity';

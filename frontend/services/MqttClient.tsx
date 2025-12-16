@@ -1,19 +1,30 @@
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import mqtt from "mqtt";
-import { LogEntry } from "@/types";
+import { LogEntry } from "../types";
 
-const MqttContext = createContext(null);
+interface MqttContextType {
+  error: string;
+  connected: boolean;
+  messages: LogEntry[];
+  setMessages: React.Dispatch<React.SetStateAction<LogEntry[]>>;
+}
 
-export const MqttProvider = ({ children }) => {
+const MqttContext = createContext<MqttContextType | null>(null);
+
+export const MqttProvider = ({ children }: { children: React.ReactNode }) => {
   const clientRef = useRef<mqtt.MqttClient | null>(null);
   const [connected, setConnected] = useState(false);
   const [messages, setMessages] = useState<LogEntry[]>([]);
   const [error, setError] = useState<string>("");
 
   useEffect(() => {
-    console.log("MQTT: Connecting…");
+    // Determine hostname to allow local dev or production
+    const host = window.location.hostname === 'localhost' ? 'localhost' : window.location.hostname;
+    // Defaulting to standard ws/mqtt port if not specified
+    const url = `ws://${host}:9001`;
+    console.log("MQTT: Connecting to", url);
 
-    const client = mqtt.connect(`ws://${window.location.hostname}:9001`, {
+    const client = mqtt.connect(url, {
       clientId: "react_global_" + Math.random().toString(16).slice(2),
       username: "myuser",
       password: "1234",
@@ -31,7 +42,9 @@ export const MqttProvider = ({ children }) => {
     client.on("connect", () => {
       console.log("✔ MQTT connected");
       setConnected(true);
+      setError("");
       client.subscribe("test/topic");
+      client.subscribe("logs/#"); // Also subscribe to wildcard logs if available
     });
 
     client.on("reconnect", () => {
@@ -51,30 +64,32 @@ export const MqttProvider = ({ children }) => {
 
     client.on("message", (topic, msg) => {
       let data;
+      const payloadStr = msg.toString();
 
       try {
-        data = JSON.parse(msg.toString());
+        data = JSON.parse(payloadStr);
       } catch {
+        // Not JSON, treat as raw string
         data = {
-          id: crypto.randomUUID(),
-          timestamp: new Date().toISOString(),
-          level: "info",
-          message: msg.toString(),
-          tag: topic,
+          message: payloadStr,
         };
       }
 
+      // Map to new LogEntry structure
       const log: LogEntry = {
         id: data.id ?? crypto.randomUUID(),
         timestamp: data.timestamp ?? new Date().toISOString(),
-        level: data.level ?? "info",
-        data: data.message ?? "",
-        raw: data.message ?? "",
-        tag: data.tag ?? topic,
+        level: (data.level || "INFO").toUpperCase() as any,
+        service: data.service || data.tag || topic,
+        message: data.message || data.data || payloadStr,
+        // Legacy fields for backward compat
+        tag: data.tag || topic,
+        data: data.message || payloadStr,
+        raw: payloadStr,
         isAnomaly: data.isAnomaly ?? false,
       };
 
-      setMessages(prev => [...prev, log]);
+      setMessages(prev => [...prev.slice(-499), log]); // Limit buffer size
     });
 
     client.on("close", () => {
@@ -83,10 +98,9 @@ export const MqttProvider = ({ children }) => {
       setError("Disconnected");
     });
 
-    // ✅ PROPER cleanup
     return () => {
       console.log("MQTT: Cleanup disconnect…");
-      client.end(true); // Ensures no reconnection attempts
+      client.end(true);
     };
   }, []);
 
@@ -97,4 +111,8 @@ export const MqttProvider = ({ children }) => {
   );
 };
 
-export const useMqttStore = () => useContext(MqttContext);
+export const useMqttStore = () => {
+  const context = useContext(MqttContext);
+  // Allow null context to avoid crashing if used outside provider, but typings suggest it returns MqttContextType | null
+  return context;
+};
