@@ -1,7 +1,6 @@
-import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
-import { MqttProvider } from './services/MqttClient';
+import { MqttProvider } from './components/logsComponents/MqttClient';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
@@ -9,10 +8,9 @@ if (!rootElement) {
 }
 
 const root = ReactDOM.createRoot(rootElement);
+
 root.render(
-  <React.StrictMode>
-    <MqttProvider>
-      <App />
-    </MqttProvider>
-  </React.StrictMode>
+  <MqttProvider>
+    <App />
+  </MqttProvider>
 );
