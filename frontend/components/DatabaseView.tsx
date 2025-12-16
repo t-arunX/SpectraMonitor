@@ -44,6 +44,28 @@ const mockConfigs: DBConfig[] = [
         autoBackup: true,
         tables: [
             {
+                name: "devices2",
+                rows: [
+                    {
+                        id: "1",
+                        deviceId: "A12",
+                        status: "online",
+                        props: "v21",
+                        kernal: "K12.3"
+                    },
+                    { id: "2", deviceId: "B55", status: "offline", props: "v2" },
+                    { id: "3", deviceId: "C77", status: "online", props: "v22", kernal: "K12.4" },
+                    {
+                        id: "1",
+                        deviceId: "A12",
+                        status: "online",
+                        props: "v21",
+                        kernal: "K12.3"
+                    },
+                    { id: "2", deviceId: "B55", status: "offline", props: "v2" },
+                ]
+            },
+            {
                 name: "devices",
                 rows: [
                     {
@@ -53,7 +75,60 @@ const mockConfigs: DBConfig[] = [
                         props: "v21",
                         kernal: "K12.3"
                     },
-                    { id: "2", deviceId: "B55", status: "offline", props: "v2" }
+                    { id: "2", deviceId: "B55", status: "offline", props: "v2" },
+                    { id: "3", deviceId: "C77", status: "online", props: "v22", kernal: "K12.4" },
+                    {
+                        id: "1",
+                        deviceId: "A12",
+                        status: "online",
+                        props: "v21",
+                        kernal: "K12.3"
+                    },
+                    { id: "2", deviceId: "B55", status: "offline", props: "v2" },
+                ]
+            },
+            {
+                name: "Users",
+                rows: [
+                    {
+                        id: "1",
+                        deviceId: "A12",
+                        status: "online",
+                        props: "v21",
+                        kernal: "K12.3"
+                    },
+                    { id: "2", deviceId: "B55", status: "offline", props: "v2" },
+                    { id: "3", deviceId: "C77", status: "online", props: "v22", kernal: "K12.4" },
+                    {
+                        id: "1",
+                        deviceId: "A12",
+                        status: "online",
+                        props: "v21",
+                        kernal: "K12.3"
+                    },
+                    { id: "2", deviceId: "B55", status: "offline", props: "v2" },
+                ]
+            },
+            {
+                name: "ones",
+                rows: [
+                    {
+                        id: "1",
+                        deviceId: "A12",
+                        status: "online",
+                        props: "v21",
+                        kernal: "K12.3"
+                    },
+                    { id: "2", deviceId: "B55", status: "offline", props: "v2" },
+                    { id: "3", deviceId: "C77", status: "online", props: "v22", kernal: "K12.4" },
+                    {
+                        id: "1",
+                        deviceId: "A12",
+                        status: "online",
+                        props: "v21",
+                        kernal: "K12.3"
+                    },
+                    { id: "2", deviceId: "B55", status: "offline", props: "v2" },
                 ]
             }
         ]
@@ -118,11 +193,11 @@ const DatabaseManager = () => {
         const updatedTables = activeDB.tables.map((tbl) =>
             tbl.name === activeTable.name
                 ? {
-                      ...tbl,
-                      rows: tbl.rows.map((row) =>
-                          row.id === editingRowId ? editRowData : row
-                      )
-                  }
+                    ...tbl,
+                    rows: tbl.rows.map((row) =>
+                        row.id === editingRowId ? editRowData : row
+                    )
+                }
                 : tbl
         );
 
@@ -254,11 +329,10 @@ const DatabaseManager = () => {
                                         setActiveTable(table);
                                         setEditingRowId(null);
                                     }}
-                                    className={`w-full px-2 py-1 rounded text-left ${
-                                        activeTable?.name === table.name
-                                            ? "bg-indigo-100 dark:bg-zinc-700 text-zinc-900 dark:text-white border border-indigo-400 dark:border-indigo-500"
-                                            : "hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
-                                    }`}
+                                    className={`w-full px-2 py-1 rounded text-left ${activeTable?.name === table.name
+                                        ? "bg-black-100 dark:bg-black text-zinc-900 dark:text-white border border-black-400 dark:border-black-500"
+                                        : "hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
+                                        }`}
                                 >
                                     {table.name}
                                 </button>
@@ -369,11 +443,10 @@ const DatabaseManager = () => {
                     {dbConfigs.map((db) => (
                         <li key={db.id}>
                             <button
-                                className={`w-full px-3 py-2 rounded-lg text-left ${
-                                    activeDB?.id === db.id
-                                        ? "bg-indigo-100 dark:bg-zinc-700 border border-indigo-400 dark:border-indigo-500 text-zinc-900 dark:text-white"
-                                        : "hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
-                                }`}
+                                className={`w-full px-3 py-2 rounded-lg text-left ${activeDB?.id === db.id
+                                    ? "bg-indigo-100 dark:bg-zinc-700 border border-indigo-400 dark:border-indigo-500 text-zinc-900 dark:text-white"
+                                    : "hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300"
+                                    }`}
                                 onClick={() => {
                                     setActiveDB(db);
                                     setActiveTable(db.tables[0] || null);

@@ -19,7 +19,7 @@ import DatabaseView from './DatabaseView';
 import DeveloperTools from './DeveloperTools';
 import { Device, ChatSession, LogEntry } from '@/types';
 import LiveLogViewer from './logsComponents/LiveLogs';
-import LockedComponent from './reusableComponents/LockedComponent';
+import { LockedComponent } from './reusableComponents/LockedComponent';
 
 interface DeviceSessionProps {
     device: Device;
@@ -211,7 +211,8 @@ const DeviceSession: React.FC<DeviceSessionProps> = ({ device, onToggleTheme, is
                                 className={`px-3 py-1.5 rounded-lg text-sm flex items-center gap-2 
                       transition-all whitespace-nowrap 
                       ${activeTab === tab.id
-                                        ? "bg-white dark:bg-[#607AD6] text-[#607AD6] dark:text-white shadow"
+                                        /// zinc theme
+                                        ? "bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow"
                                         : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700"
                                     }`}
                             >

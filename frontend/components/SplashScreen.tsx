@@ -10,13 +10,14 @@ const SplashScreen: React.FC = () => {
     useEffect(() => {
         const initApp = async () => {
             // 1. Minimum timer for splash visibility (2 seconds)
-            const minTimer = new Promise(resolve => setTimeout(resolve, 2000));
+            const minTimer = new Promise(resolve => setTimeout(resolve, 1000));
 
             // 2. Load necessary data
             // We check server status here silently
             const serverCheck = apiClient.getServerStatus().catch(() => false);
             const appsCheck = apiClient.getApps().catch(() => []);
-            1
+            console.log("Server status:", await serverCheck);
+            console.log("Apps:", await appsCheck);
             await Promise.all([minTimer, serverCheck, appsCheck]);
 
             // Get the results (we know they are resolved now)

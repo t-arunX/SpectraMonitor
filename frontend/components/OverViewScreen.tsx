@@ -13,6 +13,7 @@ import {
     ChevronRight,
     ChevronDown,
 } from "lucide-react";
+import { NoDataComponent } from "./reusableComponents/LockedComponent";
 
 type MetricId =
     | "activeDevices"
@@ -100,30 +101,33 @@ const OverviewScreen: React.FC = () => {
         setExpandedMetric((prev) => (prev === id ? null : id));
 
     return (
-        <div className="p-6 h-full overflow-auto 
+        <>
+            {true && (<NoDataComponent />)}
+
+            <div className="p-6 h-full overflow-auto 
             bg-gradient-to-br from-zinc-100 via-zinc-50 to-white
             dark:from-zinc-900 dark:via-zinc-950 dark:to-black 
             text-zinc-900 dark:text-zinc-100">
 
-            {/* HEADER */}
-            <header className="mb-8">
-                <h1 className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-red-600 to-indigo-600 dark:from-red-400 dark:to-indigo-400 bg-clip-text text-transparent">
-                    Overview Dashboard
-                </h1>
-                <p className="text-sm text-zinc-400 dark:text-zinc-400 mt-1">
-                    Real-time insights from devices, backend and crashes.
-                </p>
-            </header>
+                {/* HEADER */}
+                <header className="mb-8">
+                    <h1 className="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-red-600 to-indigo-600 dark:from-red-400 dark:to-indigo-400 bg-clip-text text-transparent">
+                        Overview Dashboard
+                    </h1>
+                    <p className="text-sm text-zinc-400 dark:text-zinc-400 mt-1">
+                        Real-time insights from devices, backend and crashes.
+                    </p>
+                </header>
 
-            {/* METRIC CARDS */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-3">
-                {metrics.map((m) => {
-                    const open = expandedMetric === m.id;
+                {/* METRIC CARDS */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-3">
+                    {metrics.map((m) => {
+                        const open = expandedMetric === m.id;
 
-                    return (
-                        <div
-                            key={m.id}
-                            className="
+                        return (
+                            <div
+                                key={m.id}
+                                className="
                                 border border-zinc-200 dark:border-zinc-800 
                                 rounded-2xl 
                                 bg-white dark:bg-black backdrop-blur-xl
@@ -133,154 +137,155 @@ const OverviewScreen: React.FC = () => {
                                 dark:hover:shadow-[0_0_25px_-5px_rgba(239,68,68,0.3)]
                                 transition-all duration-300
                                 overflow-hidden"
-                        >
-                            <button
-                                onClick={() => toggleMetric(m.id)}
-                                className="w-full flex items-center justify-between px-4 py-4"
                             >
-                                <div className="flex items-center gap-4">
-                                    <div
-                                        className={`p-3 rounded-xl 
+                                <button
+                                    onClick={() => toggleMetric(m.id)}
+                                    className="w-full flex items-center justify-between px-4 py-4"
+                                >
+                                    <div className="flex items-center gap-4">
+                                        <div
+                                            className={`p-3 rounded-xl 
                                         shadow-inner ${m.colorClass}`}
-                                    >
-                                        {m.icon}
+                                        >
+                                            {m.icon}
+                                        </div>
+
+                                        <div>
+                                            <p className="text-xs text-zinc-400 dark:text-zinc-400">{m.title}</p>
+                                            <p className="text-2xl font-semibold leading-tight">
+                                                {m.value}
+                                            </p>
+                                            <p className="text-[11px] text-zinc-500 dark:text-zinc-500">{m.short}</p>
+                                        </div>
                                     </div>
 
-                                    <div>
-                                        <p className="text-xs text-zinc-400 dark:text-zinc-400">{m.title}</p>
-                                        <p className="text-2xl font-semibold leading-tight">
-                                            {m.value}
+                                    {open ? (
+                                        <ChevronDown className="text-zinc-500 dark:text-zinc-500" />
+                                    ) : (
+                                        <ChevronRight className="text-zinc-500 dark:text-zinc-500" />
+                                    )}
+                                </button>
+
+                                {/* expanded */}
+                                <div
+                                    className={`transition-all duration-300 ${open ? "max-h-64" : "max-h-0"
+                                        } overflow-hidden`}
+                                >
+                                    <div className="px-4 pb-4 pt-2 text-xs border-t border-zinc-800 dark:border-zinc-800 space-y-2">
+                                        <p>
+                                            <span className="font-semibold text-zinc-200 dark:text-zinc-200">
+                                                What it shows:
+                                            </span>{" "}
+                                            {m.description}
                                         </p>
-                                        <p className="text-[11px] text-zinc-500 dark:text-zinc-500">{m.short}</p>
+
+                                        <p>
+                                            <span className="font-semibold text-zinc-200 dark:text-zinc-200">
+                                                Why it matters:
+                                            </span>{" "}
+                                            {m.whyItMatters}
+                                        </p>
+
+                                        <p>
+                                            <span className="font-semibold text-zinc-200 dark:text-zinc-200">
+                                                Summary:
+                                            </span>{" "}
+                                            {m.summary}
+                                        </p>
                                     </div>
-                                </div>
-
-                                {open ? (
-                                    <ChevronDown className="text-zinc-500 dark:text-zinc-500" />
-                                ) : (
-                                    <ChevronRight className="text-zinc-500 dark:text-zinc-500" />
-                                )}
-                            </button>
-
-                            {/* expanded */}
-                            <div
-                                className={`transition-all duration-300 ${open ? "max-h-64" : "max-h-0"
-                                    } overflow-hidden`}
-                            >
-                                <div className="px-4 pb-4 pt-2 text-xs border-t border-zinc-800 dark:border-zinc-800 space-y-2">
-                                    <p>
-                                        <span className="font-semibold text-zinc-200 dark:text-zinc-200">
-                                            What it shows:
-                                        </span>{" "}
-                                        {m.description}
-                                    </p>
-
-                                    <p>
-                                        <span className="font-semibold text-zinc-200 dark:text-zinc-200">
-                                            Why it matters:
-                                        </span>{" "}
-                                        {m.whyItMatters}
-                                    </p>
-
-                                    <p>
-                                        <span className="font-semibold text-zinc-200 dark:text-zinc-200">
-                                            Summary:
-                                        </span>{" "}
-                                        {m.summary}
-                                    </p>
                                 </div>
                             </div>
+                        );
+                    })}
+                </div>
+
+                {/* TWO PANELS */}
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-8">
+
+                    {/* CRASH PANEL */}
+                    <div className="lg:col-span-2 bg-white dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 backdrop-blur-xl">
+                        <div className="flex items-center justify-between mb-3">
+                            <h2 className="flex items-center gap-2 text-sm font-semibold">
+                                <ServerCrash className="text-red-400" />
+                                Crash & ANR Overview
+                            </h2>
+
+                            <button className="text-[11px] text-zinc-400 dark:text-zinc-400 hover:text-white flex items-center gap-1">
+                                Open Analysis <ChevronRight size={14} />
+                            </button>
                         </div>
-                    );
-                })}
-            </div>
 
-            {/* TWO PANELS */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-8">
+                        <p className="text-xs text-zinc-400 dark:text-zinc-400 mb-4">
+                            Summary of application instability patterns.
+                        </p>
 
-                {/* CRASH PANEL */}
-                <div className="lg:col-span-2 bg-white dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 backdrop-blur-xl">
-                    <div className="flex items-center justify-between mb-3">
-                        <h2 className="flex items-center gap-2 text-sm font-semibold">
-                            <ServerCrash className="text-red-400" />
-                            Crash & ANR Overview
+                        <div className="text-xs bg-zinc-100 dark:bg-zinc-950/50 border border-zinc-200 dark:border-zinc-800 rounded-lg p-4 space-y-2">
+                            <p>• <b className="text-red-400">12 crashes</b> today.</p>
+                            <p>• Frequent cause: NullPointerException (MainActivity)</p>
+                            <p>• 3 devices crashing repeatedly on startup.</p>
+                        </div>
+                    </div>
+
+                    {/* BACKEND PANEL */}
+                    <div className="bg-white dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 backdrop-blur-xl">
+                        <h2 className="flex items-center gap-2 text-sm font-semibold mb-2">
+                            <Activity className="text-emerald-400" />
+                            Backend Health
                         </h2>
 
-                        <button className="text-[11px] text-zinc-400 dark:text-zinc-400 hover:text-white flex items-center gap-1">
-                            Open Analysis <ChevronRight size={14} />
-                        </button>
-                    </div>
+                        <p className="text-xs text-zinc-400 dark:text-zinc-400 mb-3">
+                            Current performance of your ingest pipeline.
+                        </p>
 
-                    <p className="text-xs text-zinc-400 dark:text-zinc-400 mb-4">
-                        Summary of application instability patterns.
-                    </p>
-
-                    <div className="text-xs bg-zinc-100 dark:bg-zinc-950/50 border border-zinc-200 dark:border-zinc-800 rounded-lg p-4 space-y-2">
-                        <p>• <b className="text-red-400">12 crashes</b> today.</p>
-                        <p>• Frequent cause: NullPointerException (MainActivity)</p>
-                        <p>• 3 devices crashing repeatedly on startup.</p>
+                        <div className="text-xs space-y-2">
+                            <p>• CPU Load: <b className="text-emerald-400">48%</b></p>
+                            <p>• Ingest Queue: Normal</p>
+                            <p>• Status: <span className="text-emerald-500">Healthy</span></p>
+                        </div>
                     </div>
                 </div>
 
-                {/* BACKEND PANEL */}
-                <div className="bg-white dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 backdrop-blur-xl">
-                    <h2 className="flex items-center gap-2 text-sm font-semibold mb-2">
-                        <Activity className="text-emerald-400" />
-                        Backend Health
-                    </h2>
+                {/* FINAL ROW */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-                    <p className="text-xs text-zinc-400 dark:text-zinc-400 mb-3">
-                        Current performance of your ingest pipeline.
-                    </p>
+                    {/* NETWORK */}
+                    <div className="bg-white dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 backdrop-blur-xl">
+                        <h3 className="flex items-center gap-2 text-sm font-semibold mb-2">
+                            <Wifi className="text-teal-400" />
+                            Network Insight
+                        </h3>
 
-                    <div className="text-xs space-y-2">
-                        <p>• CPU Load: <b className="text-emerald-400">48%</b></p>
-                        <p>• Ingest Queue: Normal</p>
-                        <p>• Status: <span className="text-emerald-500">Healthy</span></p>
+                        <p className="text-xs text-zinc-400 dark:text-zinc-400 mb-3">
+                            API performance across devices.
+                        </p>
+
+                        <ul className="text-xs space-y-2">
+                            <li>• Requests: <b>1892</b></li>
+                            <li>• Mostly <span className="text-emerald-400">200 OK</span></li>
+                            <li>• Some <span className="text-red-400">4xx / 5xx</span></li>
+                        </ul>
+                    </div>
+
+                    {/* DATABASE */}
+                    <div className="bg-white dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 backdrop-blur-xl">
+                        <h3 className="flex items-center gap-2 text-sm font-semibold mb-2">
+                            <Database className="text-purple-400" />
+                            Database Overview
+                        </h3>
+
+                        <p className="text-xs text-zinc-400 dark:text-zinc-400 mb-3">
+                            Local database usage per device.
+                        </p>
+
+                        <ul className="text-xs space-y-2">
+                            <li>• 5 configurations detected</li>
+                            <li>• Realm / SQLite / MMKV supported</li>
+                        </ul>
                     </div>
                 </div>
+
             </div>
-
-            {/* FINAL ROW */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-
-                {/* NETWORK */}
-                <div className="bg-white dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 backdrop-blur-xl">
-                    <h3 className="flex items-center gap-2 text-sm font-semibold mb-2">
-                        <Wifi className="text-teal-400" />
-                        Network Insight
-                    </h3>
-
-                    <p className="text-xs text-zinc-400 dark:text-zinc-400 mb-3">
-                        API performance across devices.
-                    </p>
-
-                    <ul className="text-xs space-y-2">
-                        <li>• Requests: <b>1892</b></li>
-                        <li>• Mostly <span className="text-emerald-400">200 OK</span></li>
-                        <li>• Some <span className="text-red-400">4xx / 5xx</span></li>
-                    </ul>
-                </div>
-
-                {/* DATABASE */}
-                <div className="bg-white dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 backdrop-blur-xl">
-                    <h3 className="flex items-center gap-2 text-sm font-semibold mb-2">
-                        <Database className="text-purple-400" />
-                        Database Overview
-                    </h3>
-
-                    <p className="text-xs text-zinc-400 dark:text-zinc-400 mb-3">
-                        Local database usage per device.
-                    </p>
-
-                    <ul className="text-xs space-y-2">
-                        <li>• 5 configurations detected</li>
-                        <li>• Realm / SQLite / MMKV supported</li>
-                    </ul>
-                </div>
-            </div>
-
-        </div>
+        </>
     );
 };
 

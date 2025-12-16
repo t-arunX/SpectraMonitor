@@ -135,11 +135,11 @@ const NetworkLogs = ({ deviceId }: { deviceId: string }) => {
   // List UI – NEW CLEAN DESIGN
   const Sidebar = (
     <div
-      className="h-full bg-white dark:bg-zinc-900 border-r border-zinc-200 dark:border-zinc-800 shadow-xl flex flex-col"
+      className="h-full bg-white dark:bg-black border-r border-zinc-200 dark:border-zinc-800 shadow-xl flex flex-col"
       style={{ width: sidebarSize }}
     >
       {/* Header */}
-      <div className="px-5 py-4 flex justify-between items-center border-b border-zinc-200 dark:border-zinc-800/80 bg-zinc-100 dark:bg-zinc-900/70 backdrop-blur">
+      <div className="px-5 py-4 flex justify-between items-center border-b border-zinc-200 dark:border-zinc-800/80 bg-zinc-100 dark:bg-black backdrop-blur">
         <h2 className="text-lg font-semibold text-zinc-900 dark:text-white tracking-wide">
           Network Logs
         </h2>
@@ -169,7 +169,7 @@ const NetworkLogs = ({ deviceId }: { deviceId: string }) => {
               <div
                 key={req.id}
                 onClick={() => setSelected(req)}
-                className="p-4 bg-zinc-100 dark:bg-zinc-800/40 border border-zinc-200 dark:border-zinc-700/40 rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-800/70 cursor-pointer transition shadow-sm"
+                className="p-4 bg-zinc-100 dark:bg-black border border-zinc-200 dark:border-zinc-700/40 rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-800/70 cursor-pointer transition shadow-sm"
                 style={{ fontSize }}
               >
                 <p className="font-mono text-zinc-900 dark:text-white truncate">{req.url}</p>
@@ -213,7 +213,7 @@ const NetworkLogs = ({ deviceId }: { deviceId: string }) => {
   );
 
   return (
-    <div className="flex h-full w-full bg-white dark:bg-zinc-950 relative">
+    <div className="flex h-full w-full bg-white dark:bg-black relative">
       {Sidebar}
 
       {/* divider */}

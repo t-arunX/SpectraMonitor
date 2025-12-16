@@ -19,7 +19,7 @@ export default function Dashboard({ sessions, logs }: any) {
 
       {/* --- ANALYTICS ROW 1 --- */}
       <div className="grid grid-cols-3 gap-4">
-        
+
         {/* Traffic Chart */}
         <Panel title="Traffic Over Time">
           <div className="h-60 bg-zinc-800 dark:bg-zinc-800/40 rounded-lg flex items-center justify-center text-zinc-500 dark:text-zinc-500">
@@ -84,8 +84,8 @@ export default function Dashboard({ sessions, logs }: any) {
                       ${l.level === "ERROR"
                         ? "bg-red-600 text-white"
                         : l.level === "WARN"
-                        ? "bg-yellow-500 text-black"
-                        : "bg-zinc-700 dark:bg-zinc-700 text-zinc-200 dark:text-zinc-200"}
+                          ? "bg-yellow-500 text-black"
+                          : "bg-zinc-700 dark:bg-zinc-700 text-zinc-200 dark:text-zinc-200"}
                     `}
                   >
                     {l.level}

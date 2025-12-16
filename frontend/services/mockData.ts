@@ -90,42 +90,6 @@ export default function App() {
     ]
   },
   {
-    id: "dir_010",
-    name: "public",
-    type: "folder",
-    size: "3.7KB",
-    modified: "2025-12-01T09:58:22Z",
-    path: "/public",
-    children: [
-      {
-        id: "file_010",
-        name: "index.html",
-        type: "file",
-        size: "1.2KB",
-        modified: "2025-12-01T09:58:00Z",
-        path: "/public/index.html",
-        content: `<!DOCTYPE html>
-<html>
-  <head>
-    <title>App</title>
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
-</html>`
-      },
-      {
-        id: "file_011",
-        name: "favicon.ico",
-        type: "file",
-        size: "512B",
-        modified: "2025-12-01T09:57:50Z",
-        path: "/public/favicon.ico",
-        content: "BINARY_DATA"
-      }
-    ]
-  },
-  {
     id: "file_100",
     name: "package.json",
     type: "file",

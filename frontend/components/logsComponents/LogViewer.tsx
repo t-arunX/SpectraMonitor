@@ -371,7 +371,7 @@ const LogViewer: React.FC<LogViewerProps> = ({
 
             <button
               onClick={handleAnalyze}
-              className="flex items-center gap-1 px-3 py-1 bg-indigo-600 hover:bg-indigo-500 text-white text-xs rounded"
+              className="flex items-center gap-1 px-3 py-1 bg-zinc-600 hover:bg-zinc-500 text-white text-xs rounded"
             >
               <BrainCircuit size={14} /> AI
             </button>
@@ -795,25 +795,30 @@ const SessionSidebar: React.FC<Props> = ({
               w-full text-left px-4 py-3 rounded-xl transition-all duration-200 relative overflow-hidden
               group border shadow-sm
               ${isActive
-                    ? "bg-gradient-to-r from-indigo-600 to-indigo-500 border-indigo-500 text-white shadow-lg shadow-indigo-700/20 ring-2 ring-indigo-400"
+                    ? "bg-zinc-900 dark:bg-zinc-100 border-zinc-900 dark:border-zinc-100 text-white dark:text-black shadow-lg shadow-zinc-900/10 dark:shadow-zinc-100/10 ring-1 ring-zinc-900 dark:ring-zinc-100"
                     : "bg-zinc-50 dark:bg-zinc-800 border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-700"
                   }
               ${sessions[0].id === s.id ? "" : "mt-3"}
               `}
                 style={{
                   boxShadow: isActive
-                    ? "0 4px 24px 0 rgba(99,102,241,0.15)"
+                    ? "0 4px 24px 0 rgba(0,0,0,0.1)"
                     : undefined,
                 }}
               >
                 {/* Glow effect for active */}
                 {isActive && (
-                  <span className="absolute inset-0 bg-indigo-400/10 blur-lg rounded-xl pointer-events-none" />
+                  <span className="absolute inset-0 bg-white/5 dark:bg-black/5 blur-lg rounded-xl pointer-events-none" />
                 )}
 
                 <div className="flex justify-between items-start">
                   {/* Title */}
-                  <p className={`font-semibold text-[15px] truncate ${isActive ? "text-white" : "text-zinc-800 dark:text-zinc-200"}`}>
+                  <p
+                    className={`font-semibold text-[15px] truncate ${isActive
+                      ? "text-white dark:text-black"
+                      : "text-zinc-800 dark:text-zinc-200"
+                      }`}
+                  >
                     {s.title}
                   </p>
 
@@ -821,11 +826,19 @@ const SessionSidebar: React.FC<Props> = ({
                   <span
                     className={`
               text-[11px] ml-2 flex items-center gap-1 whitespace-nowrap
-              ${isActive ? "text-indigo-100" : "text-zinc-500 dark:text-zinc-400"}
+              ${isActive
+                        ? "text-zinc-400 dark:text-zinc-600"
+                        : "text-zinc-500 dark:text-zinc-400"
+                      }
               `}
                   >
                     <Clock className="w-3.5 h-3.5" />
-                    {new Date(s.timestamp).toLocaleDateString([], { day: "2-digit", month: '2-digit', hour: "2-digit", minute: "2-digit", })}
+                    {new Date(s.timestamp).toLocaleDateString([], {
+                      day: "2-digit",
+                      month: "2-digit",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}
                   </span>
                 </div>
 
@@ -833,7 +846,10 @@ const SessionSidebar: React.FC<Props> = ({
                 <p
                   className={`
               text-xs mt-1 line-clamp-2 leading-snug 
-              ${isActive ? "text-indigo-100" : "text-zinc-500 dark:text-zinc-400"}
+              ${isActive
+                      ? "text-zinc-400 dark:text-zinc-600"
+                      : "text-zinc-500 dark:text-zinc-400"
+                    }
               `}
                 >
                   {s.preview}

@@ -1,3 +1,5 @@
+/Users/developer/Tarun/java/SpectraMonitor/backend/src/main/java/com/spectramonitor/controller/MetaController.java
+/Users/developer/Tarun/java/SpectraMonitor/backend/src/main/java/com/spectramonitor/model/responseEntities/LogSessionResponse.java
 /Users/developer/Tarun/java/SpectraMonitor/backend/src/main/java/com/spectramonitor/repository/FeatureFlagRepository.java
 /Users/developer/Tarun/java/SpectraMonitor/backend/src/main/java/com/spectramonitor/repository/CrashReportRepository.java
 /Users/developer/Tarun/java/SpectraMonitor/backend/src/main/java/com/spectramonitor/socket/SignalHandler.java
@@ -11,7 +13,9 @@
 /Users/developer/Tarun/java/SpectraMonitor/backend/src/main/java/com/spectramonitor/repository/PerformanceMetricRepository.java
 /Users/developer/Tarun/java/SpectraMonitor/backend/src/main/java/com/spectramonitor/model/App.java
 /Users/developer/Tarun/java/SpectraMonitor/backend/src/main/java/com/spectramonitor/controller/LogsController.java
+/Users/developer/Tarun/java/SpectraMonitor/backend/src/main/java/com/spectramonitor/repository/LogSessionsRepo.java
 /Users/developer/Tarun/java/SpectraMonitor/backend/src/main/java/com/spectramonitor/model/CrashReport.java
+/Users/developer/Tarun/java/SpectraMonitor/backend/src/main/java/com/spectramonitor/model/LogSession.java
 /Users/developer/Tarun/java/SpectraMonitor/backend/src/main/java/com/spectramonitor/controller/ApiController.java
 /Users/developer/Tarun/java/SpectraMonitor/backend/src/main/java/com/spectramonitor/services/LogStash.java
 /Users/developer/Tarun/java/SpectraMonitor/backend/src/main/java/com/spectramonitor/SpectraApplication.java

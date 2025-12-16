@@ -1,7 +1,7 @@
-com/spectramonitor/model/Device.class
-com/spectramonitor/repository/CrashReportRepository.class
-com/spectramonitor/model/Device$DeviceHealth.class
 com/spectramonitor/model/FeatureFlag.class
+com/spectramonitor/model/Device.class
 com/spectramonitor/repository/FeatureFlagRepository.class
-com/spectramonitor/model/LogEntryDto.class
 com/spectramonitor/model/CrashReport.class
+com/spectramonitor/model/Device$DeviceHealth.class
+com/spectramonitor/repository/CrashReportRepository.class
+com/spectramonitor/model/LogEntryDto.class

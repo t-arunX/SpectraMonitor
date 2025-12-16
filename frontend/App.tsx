@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useNavigate } from 'react-router-dom';
+import { Routes, Route, useNavigate } from 'react-router-dom';
 import { Moon, Sun } from 'lucide-react';
 
 import AppOnboarding from './components/AppOnboarding';
@@ -67,43 +67,41 @@ const App: React.FC = () => {
   };
 
   return (
-    <Router>
-      <div className="bg-zinc-50 dark:bg-zinc-950 min-h-screen text-zinc-900 dark:text-zinc-200">
-        <Routes>
-          {/* 1. Splash Screen at Root */}
-          <Route path="/" element={<SplashScreen />} />
+    <div className="bg-zinc-50 dark:bg-zinc-950 min-h-screen text-zinc-900 dark:text-zinc-200">
+      <Routes>
+        {/* 1. Splash Screen at Root */}
+        <Route path="/" element={<SplashScreen />} />
 
-          {/* 1. Error Screen */}
-          <Route path="/ServerDown" element={<ServerDown />} />
+        {/* 1. Error Screen */}
+        <Route path="/ServerDown" element={<ServerDown />} />
 
-          {/* 2. Onboarding Page */}
-          <Route path="/onboarding" element={
-            <div className="h-screen w-screen bg-zinc-50 dark:bg-zinc-950 relative">
-              <div className="absolute top-4 right-4 z-50">
-                <button
-                  onClick={toggleTheme}
-                  className="p-2 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800 rounded-lg"
-                  aria-label="Toggle theme"
-                  title="Toggle theme"
-                >
-                  {config.theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
-                </button>
-              </div>
-              <OnboardingWrapper />
+        {/* 2. Onboarding Page */}
+        <Route path="/onboarding" element={
+          <div className="h-screen w-screen bg-zinc-50 dark:bg-zinc-950 relative">
+            <div className="absolute top-4 right-4 z-50">
+              <button
+                onClick={toggleTheme}
+                className="p-2 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800 rounded-lg"
+                aria-label="Toggle theme"
+                title="Toggle theme"
+              >
+                {config.theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+              </button>
             </div>
-          } />
+            <OnboardingWrapper />
+          </div>
+        } />
 
-          {/* 3. Main Dashboard */}
-          <Route path="/dashboard/*" element={
-            <DashboardLayout
-              toggleTheme={toggleTheme}
-              config={config}
-              setConfig={setConfig}
-            />
-          } />
-        </Routes>
-      </div>
-    </Router>
+        {/* 3. Main Dashboard */}
+        <Route path="/dashboard/*" element={
+          <DashboardLayout
+            toggleTheme={toggleTheme}
+            config={config}
+            setConfig={setConfig}
+          />
+        } />
+      </Routes>
+    </div>
   );
 };
 
