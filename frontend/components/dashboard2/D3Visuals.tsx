@@ -64,7 +64,7 @@ export const ApiHeatmap: React.FC<ApiHeatmapProps> = ({ data }) => {
       .on("mouseout", function () { d3.select(this).style("stroke", "none"); });
 
     // Ensure text is gray to be visible on both white and dark bg, though dark bg prefers lighter gray.
-    // D3 doesn't auto-update on react state change unless we pass theme prop. 
+    // D3 doesn't auto-update on react state change unless we pass theme prop.
     // We'll stick to a neutral zinc-500 (#71717a) for axis text.
     svg.selectAll("text").style("fill", "#71717a").style("font-size", "10px").style("font-family", "Inter, sans-serif");
 

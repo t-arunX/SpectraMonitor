@@ -12,7 +12,7 @@ import ServerDown from './components/ServerDown';
 const OnboardingWrapper: React.FC = () => {
   const navigate = useNavigate();
 
-  // We could pass a prop to update global apps list if needed, 
+  // We could pass a prop to update global apps list if needed,
   // but Dashboard will re-fetch.
   const handleComplete = (newApp: AppDefinition) => {
     // App created, go to dashboard

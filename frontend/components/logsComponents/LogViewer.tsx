@@ -249,10 +249,10 @@ const LogViewer: React.FC<LogViewerProps> = ({
           fetchLogs(deviceId);
         }} />
       </div>
-      <div className="relative flex flex-col w-[calc(100%-280px)] h-full 
-      bg-white dark:bg-zinc-950 
-      text-zinc-800 dark:text-zinc-200 
-      border border-zinc-300 dark:border-zinc-800 
+      <div className="relative flex flex-col w-[calc(100%-280px)] h-full
+      bg-white dark:bg-zinc-950
+      text-zinc-800 dark:text-zinc-200
+      border border-zinc-300 dark:border-zinc-800
       rounded-lg shadow-sm overflow-hidden">
 
         {/* Clear confirmation */}
@@ -287,8 +287,8 @@ const LogViewer: React.FC<LogViewerProps> = ({
         )}
 
         {/* Toolbar */}
-        <div className="flex items-center justify-between px-2 py-2 
-        bg-zinc-100 dark:bg-zinc-950 
+        <div className="flex items-center justify-between px-2 py-2
+        bg-zinc-100 dark:bg-zinc-950
         border-b border-zinc-300 dark:border-zinc-800">
 
           {/* Left controls */}
@@ -300,10 +300,10 @@ const LogViewer: React.FC<LogViewerProps> = ({
               <input
                 type="text"
                 placeholder="Filter logs…"
-                className="bg-white dark:bg-black 
+                className="bg-white dark:bg-black
                 text-zinc-700 dark:text-zinc-200
-                border border-zinc-300 dark:border-zinc-700 
-                placeholder:text-zinc-400 dark:placeholder:text-zinc-500 
+                border border-zinc-300 dark:border-zinc-700
+                placeholder:text-zinc-400 dark:placeholder:text-zinc-500
                 text-xs pl-7 pr-2 py-1.5 rounded-md
                 w-52 md:w-64"
                 value={filter}
@@ -438,8 +438,8 @@ const LogViewer: React.FC<LogViewerProps> = ({
       ${isLoading ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}
     `}
           >
-            <div className="flex flex-col h-full bg-white dark:bg-zinc-950 
-                    border border-zinc-200 dark:border-zinc-800 
+            <div className="flex flex-col h-full bg-white dark:bg-zinc-950
+                    border border-zinc-200 dark:border-zinc-800
                     rounded-lg shadow-sm p-4 space-y-4">
 
               {/* HEADER skeleton */}
@@ -541,8 +541,8 @@ const LogViewer: React.FC<LogViewerProps> = ({
                 onClick={() => {
                   fetchLogs(activeSessionId);
                 }}
-                className="mt-4 px-4 py-1.5 text-xs bg-zinc-200 dark:bg-zinc-800 
-                 hover:bg-zinc-300 dark:hover:bg-zinc-700 
+                className="mt-4 px-4 py-1.5 text-xs bg-zinc-200 dark:bg-zinc-800
+                 hover:bg-zinc-300 dark:hover:bg-zinc-700
                  rounded-md text-zinc-700 dark:text-zinc-300"
               >
                 Retry
@@ -672,15 +672,15 @@ const SessionSidebar: React.FC<Props> = ({
 
   return (
     <div className="
-        w-72 h-full bg-white dark:bg-black 
-        border-r border-zinc-200 dark:border-zinc-800 
+        w-72 h-full bg-white dark:bg-black
+        border-r border-zinc-200 dark:border-zinc-800
         flex flex-col
     ">
 
       {/* Header */}
       <div className="
-        flex items-center justify-between 
-        px-4 py-3 
+        flex items-center justify-between
+        px-4 py-3
         border-b border-zinc-200 dark:border-zinc-800
         bg-white dark:bg-black/80
       ">
@@ -692,9 +692,9 @@ const SessionSidebar: React.FC<Props> = ({
         {/* <button
           onClick={onNewSession}
           className="
-            p-1.5 rounded-md 
-            bg-zinc-200/60 dark:bg-zinc-800 
-            hover:bg-zinc-300 dark:hover:bg-zinc-700 
+            p-1.5 rounded-md
+            bg-zinc-200/60 dark:bg-zinc-800
+            hover:bg-zinc-300 dark:hover:bg-zinc-700
             transition-colors
           "
         >
@@ -704,7 +704,7 @@ const SessionSidebar: React.FC<Props> = ({
 
       <div className="relative w-50 mx-2 max-w-xs">
         <Search
-          className="absolute left-3 top-1/2 -tranzinc-y-1/2 w-4 h-4 
+          className="absolute left-3 top-1/2 -tranzinc-y-1/2 w-4 h-4
                text-zinc-500 dark:text-zinc-400 transition-colors"
         />
 
@@ -725,7 +725,7 @@ const SessionSidebar: React.FC<Props> = ({
       focus:ring-2 focus:ring-indigo-500/50
       dark:focus:ring-indigo-400/40
       focus:border-indigo-500 dark:focus:border-indigo-400
-      
+
       transition-all duration-300
     "
           onChange={(e) => console.log(e.target.value)}
@@ -832,7 +832,7 @@ const SessionSidebar: React.FC<Props> = ({
                 {/* Preview text */}
                 <p
                   className={`
-              text-xs mt-1 line-clamp-2 leading-snug 
+              text-xs mt-1 line-clamp-2 leading-snug
               ${isActive ? "text-indigo-100" : "text-zinc-500 dark:text-zinc-400"}
               `}
                 >

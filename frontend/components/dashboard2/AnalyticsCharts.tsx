@@ -1,6 +1,6 @@
 import { CrashMetric, UserActivityMetric } from '@/types';
 import React from 'react';
-import { 
+import {
   LineChart, Line, AreaChart, Area, PieChart, Pie, Cell,
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   BarChart, Bar, ReferenceLine
@@ -48,19 +48,19 @@ export const CrashTrendChart: React.FC<CrashChartProps> = ({ data }) => {
         <XAxis dataKey="date" stroke="#71717a" fontSize={10} tickLine={false} axisLine={false} />
         <YAxis stroke="#71717a" fontSize={10} tickLine={false} axisLine={false} />
         <Tooltip content={<CustomTooltip />} cursor={{ stroke: '#52525b', strokeWidth: 1, strokeDasharray: '3 3' }} />
-        <Line 
-          type="monotone" 
-          dataKey="crashes" 
-          stroke="#e4e4e7" 
-          strokeWidth={2} 
-          dot={{ r: 3, fill: '#e4e4e7', strokeWidth: 0 }} 
+        <Line
+          type="monotone"
+          dataKey="crashes"
+          stroke="#e4e4e7"
+          strokeWidth={2}
+          dot={{ r: 3, fill: '#e4e4e7', strokeWidth: 0 }}
           activeDot={{ r: 5, stroke: '#000', strokeWidth: 2 }}
         />
-        <Line 
-          type="monotone" 
-          dataKey="handled" 
-          stroke="#52525b" 
-          strokeWidth={2} 
+        <Line
+          type="monotone"
+          dataKey="handled"
+          stroke="#52525b"
+          strokeWidth={2}
           strokeDasharray="4 4"
           dot={false}
         />
@@ -140,7 +140,7 @@ interface EngagementChartProps {
 export const EngagementChart: React.FC<EngagementChartProps> = ({ data }) => {
   const highT = 240;
   const midT = 200;
-  
+
   const splitData = {
     high: data.map((d) => ({ ...d, value: d.value >= highT ? d.value : null })),
     mid: data.map((d) => ({ ...d, value: d.value < highT && d.value >= midT ? d.value : null })),
@@ -163,9 +163,9 @@ export const EngagementChart: React.FC<EngagementChartProps> = ({ data }) => {
         <XAxis dataKey="date" stroke="#71717a" fontSize={10} tickLine={false} axisLine={false} />
         <YAxis stroke="#71717a" fontSize={10} tickLine={false} axisLine={false} />
         <Tooltip content={<CustomTooltip />} cursor={{ stroke: '#52525b', strokeWidth: 1 }} />
-        
+
         <Line type="monotone" data={data} dataKey="value" stroke="#52525b" strokeWidth={1} strokeOpacity={0.3} dot={false} />
-        
+
         <Line connectNulls type="monotone" data={splitData.high} dataKey="value" stroke="#e4e4e7" strokeWidth={2} dot={HeatDot} />
         <Line connectNulls type="monotone" data={splitData.mid} dataKey="value" stroke="#a1a1aa" strokeWidth={2} dot={HeatDot} />
         <Line connectNulls type="monotone" data={splitData.low} dataKey="value" stroke="#52525b" strokeWidth={2} dot={HeatDot} />
@@ -213,9 +213,9 @@ export const RealtimeUserChart: React.FC<RealtimeUserChartProps> = ({ data }) =>
         <Tooltip content={<CustomTooltip />} cursor={{ fill: '#52525b', opacity: 0.1 }} />
         <Bar dataKey="users" radius={[2, 2, 0, 0]}>
           {data.map((entry, index) => (
-            <Cell 
-              key={`cell-${index}`} 
-              fill={entry.users > 200 ? '#e4e4e7' : entry.users > 150 ? '#a1a1aa' : '#52525b'} 
+            <Cell
+              key={`cell-${index}`}
+              fill={entry.users > 200 ? '#e4e4e7' : entry.users > 150 ? '#a1a1aa' : '#52525b'}
             />
           ))}
         </Bar>
@@ -249,7 +249,7 @@ interface CohortHeatmapProps {
 
 export const CohortHeatmap: React.FC<CohortHeatmapProps> = ({ rows }) => {
   const max = Math.max(...rows.flat());
-  
+
   return (
     <div className="flex flex-col gap-1.5 mt-2">
       {rows.map((row, i) => (
@@ -263,12 +263,12 @@ export const CohortHeatmap: React.FC<CohortHeatmapProps> = ({ rows }) => {
               else if (intensity > 0.6) bgClass = "bg-zinc-600 dark:bg-zinc-400";
               else if (intensity > 0.4) bgClass = "bg-zinc-400 dark:bg-zinc-600";
               else if (intensity > 0.2) bgClass = "bg-zinc-300 dark:bg-zinc-700";
-              
+
               return (
-                <div 
-                  key={j} 
+                <div
+                  key={j}
                   className={`flex-1 h-5 rounded-sm ${bgClass} transition-all hover:scale-105 hover:brightness-110 cursor-pointer`}
-                  title={`${v} users`} 
+                  title={`${v} users`}
                 />
               );
             })}

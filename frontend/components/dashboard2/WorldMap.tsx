@@ -8,7 +8,7 @@ const getIntensityColor = (count: number) => {
   if (count > 200) return "#52525b"; // zinc-600
   if (count > 50) return "#3f3f46"; // zinc-700
   if (count > 5) return "#27272a"; // zinc-800
-  return null; 
+  return null;
 };
 
 export default function FirebaseMapCard() {
@@ -57,12 +57,12 @@ export default function FirebaseMapCard() {
           >
             {/* Background for "water" */}
             <rect width="1000" height="500" className="fill-zinc-100 dark:fill-zinc-950 transition-colors duration-300" />
-            
+
             {countriesShapes.map((c) => {
               const count = userStats[c.id];
               const hasData = count !== undefined;
               const isHovered = hoveredId === c.id;
-              
+
               let fill = "fill-zinc-300 dark:fill-zinc-900"; // Base land color
               if (isHovered) fill = "fill-zinc-500 dark:fill-zinc-400";
               else if (hasData) {

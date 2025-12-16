@@ -27,8 +27,8 @@ export const generateDashboardInsights = async (
   try {
     const prompt = `
       Analyze the following mobile app crash metrics for the period: ${currentPeriod}.
-      Data: ${JSON.stringify(crashData.slice(-7))} 
-      
+      Data: ${JSON.stringify(crashData.slice(-7))}
+
       Provide a response in JSON format with:
       1. A short, professional summary of the health status (max 20 words).
       2. 3 actionable suggestions to improve stability based on trends (e.g., if crashes satisfy a pattern).
@@ -44,7 +44,7 @@ export const generateDashboardInsights = async (
           type: Type.OBJECT,
           properties: {
             summary: { type: Type.STRING },
-            suggestions: { 
+            suggestions: {
               type: Type.ARRAY,
               items: { type: Type.STRING }
             },
@@ -56,7 +56,7 @@ export const generateDashboardInsights = async (
 
     const text = response.text;
     if (!text) throw new Error("No response from AI");
-    
+
     return JSON.parse(text) as GeminiInsightResponse;
 
   } catch (error) {

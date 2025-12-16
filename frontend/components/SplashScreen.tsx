@@ -29,7 +29,7 @@ const SplashScreen: React.FC = () => {
             setTimeout(() => {
                 if (!isServerUp) {
                     // If server is down, we might want to stay here or go to a specific error route?
-                    // For now, let's go to dashboard which handles ServerDown state, 
+                    // For now, let's go to dashboard which handles ServerDown state,
                     // OR ideally we pass state. But the current App.tsx handles ServerDown globally.
                     // Let's navigate to dashboard, and let the layout handle the error.
                     navigate('/ServerDown');
@@ -55,7 +55,7 @@ const SplashScreen: React.FC = () => {
             </div>
 
             <h1 className="text-4xl font-bold tracking-tighter bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent animate-fade-in-up">
-                SpectraMonitor
+                Watchdog
             </h1>
 
             <div className="mt-8 flex gap-2">

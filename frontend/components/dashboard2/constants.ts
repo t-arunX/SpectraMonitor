@@ -68,9 +68,9 @@ export const MOCK_ENGAGEMENT_DATA = [
   { date: "Dec 07", value: 250 },
 ];
 
-export const MOCK_RETENTION_DATA = Array.from({ length: 14 }).map((_, i) => ({ 
-  day: i + 1, 
-  pct: Math.max(72 - i * 3 + Math.round((Math.random() - 0.5) * 6), 8) 
+export const MOCK_RETENTION_DATA = Array.from({ length: 14 }).map((_, i) => ({
+  day: i + 1,
+  pct: Math.max(72 - i * 3 + Math.round((Math.random() - 0.5) * 6), 8)
 }));
 
 export const MOCK_COHORT_ROWS = [
@@ -82,9 +82,9 @@ export const MOCK_COHORT_ROWS = [
   [140, 102, 73, 50, 33, 22],
 ];
 
-export const MOCK_REALTIME_USERS = Array.from({ length: 30 }).map((_, i) => ({ 
-  minute: i, 
-  users: Math.round(140 + 70 * Math.abs(Math.sin(i / 3)) + Math.random() * 30) 
+export const MOCK_REALTIME_USERS = Array.from({ length: 30 }).map((_, i) => ({
+  minute: i,
+  users: Math.round(140 + 70 * Math.abs(Math.sin(i / 3)) + Math.random() * 30)
 }));
 
 export const MOCK_APP_VERSIONS_TREND = [
@@ -132,7 +132,7 @@ export const MOCK_PAGE_VIEWS = [
 ];
 
 export const MOCK_COUNTRY_SHAPES = [
-  { id: 'US', name: 'United States', shape: "M 250 150 L 350 150 L 360 220 L 260 220 Z" }, 
+  { id: 'US', name: 'United States', shape: "M 250 150 L 350 150 L 360 220 L 260 220 Z" },
   { id: 'IN', name: 'India', shape: "M 680 230 L 720 230 L 710 280 L 690 280 Z" },
   { id: 'CA', name: 'Canada', shape: "M 220 50 L 380 50 L 380 140 L 220 140 Z" },
   { id: 'DE', name: 'Germany', shape: "M 480 160 L 500 160 L 500 180 L 480 180 Z" },

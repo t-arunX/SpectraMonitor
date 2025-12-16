@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { X, Layers, Settings, UserCircle, LayoutDashboard, Menu, HelpCircle, Moon, Sun } from 'lucide-react';
+import { X, Layers, Settings, UserCircle, LayoutDashboard, Menu, HelpCircle, Moon, Sun, ChevronsUpDown, LogOut, Smartphone } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 import AppSelector from './AppSelector';
@@ -8,7 +8,6 @@ import DeviceSession from './DeviceSession';
 import ProfileScreen from './ProfileScreen';
 import SettingsModal from './SettingsModal';
 import UserGuide from './UserGuide';
-import Sidebar from './Sidebar';
 import { Dashboard } from './dashboard2/Dashboard';
 import ServerDown from './ServerDown';
 
@@ -20,6 +19,20 @@ interface DashboardLayoutProps {
     config: AppConfig;
     setConfig: React.Dispatch<React.SetStateAction<AppConfig>>;
 }
+
+const NavItem = ({ active, icon: Icon, label, onClick }: any) => (
+    <button
+       onClick={onClick}
+       className={`w-full flex items-center gap-4 px-5 py-3 mb-2 transition-all duration-100 group relative ${
+       active
+           ? 'bg-brand-purple text-white shadow-pixel border-2 border-brand-purple translate-x-1'
+           : 'text-gray-500 hover:text-white hover:bg-white/5 border-2 border-transparent hover:border-white/10'
+       }`}
+   >
+       <Icon size={18} className={`relative z-10 ${active ? 'text-white' : 'text-gray-500 group-hover:text-brand-cyan'}`} strokeWidth={active ? 3 : 2} />
+       <span className="font-bold text-xs uppercase tracking-widest relative z-10">{label}</span>
+   </button>
+);
 
 const DashboardLayout: React.FC<DashboardLayoutProps> = ({ toggleTheme, config, setConfig }) => {
     const navigate = useNavigate();
@@ -169,8 +182,8 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ toggleTheme, config, 
 
     if (isLoadingApps) {
         return (
-            <div className="flex justify-center items-center h-screen w-screen bg-zinc-50 dark:bg-zinc-950 relative">
-                <div className=" w-8 h-8 border-4 border-zinc-300 border-t-zinc-600 rounded-full animate-spin"></div>
+            <div className="flex justify-center items-center h-screen w-screen bg-background relative">
+                <div className=" w-8 h-8 border-4 border-border border-t-brand-cyan rounded-full animate-spin"></div>
             </div>
         )
     }
@@ -178,11 +191,11 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ toggleTheme, config, 
 
     if (!isServerUp) {
         return (
-            <div className="h-screen w-screen bg-zinc-50 dark:bg-zinc-950 relative">
+            <div className="h-screen w-screen bg-background relative">
                 <div className="absolute top-4 right-4 z-50">
                     <button
                         onClick={toggleTheme}
-                        className="p-2 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800 rounded-lg"
+                        className="p-2 text-gray-500 hover:bg-white/10 rounded-lg"
                         aria-label="Toggle theme"
                         title="Toggle theme"
                     >
@@ -196,11 +209,11 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ toggleTheme, config, 
 
     if (showAppSelector) {
         return (
-            <div className="h-screen w-screen bg-zinc-50 dark:bg-zinc-950 relative">
+            <div className="h-screen w-screen bg-background relative">
                 <div className="absolute top-4 right-4 z-50">
                     <button
                         onClick={toggleTheme}
-                        className="p-2 text-zinc-500 hover:bg-zinc-200 dark:hover:bg-zinc-800 rounded-lg"
+                        className="p-2 text-gray-500 hover:bg-white/10 rounded-lg"
                         aria-label="Toggle theme"
                         title="Toggle theme"
                     >
@@ -234,20 +247,20 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ toggleTheme, config, 
     const selectedApp = apps.find(a => a.id === selectedAppId);
 
     return (
-        <div className="flex h-screen w-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-200 font-sans transition-colors duration-200">
+        <div className="flex h-screen w-screen bg-background text-gray-200 font-mono transition-colors duration-200 overflow-hidden">
 
             {/* Session Timeout Warning Modal */}
             {showTimeoutWarning && (
                 <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-md animate-fade-in">
-                    <div className="bg-white dark:bg-zinc-900 p-8 rounded-3xl shadow-2xl max-w-sm text-center border border-zinc-200 dark:border-zinc-700 animate-scale-in">
-                        <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-indigo-600 text-white rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                    <div className="bg-surface p-8 border-2 border-brand-purple shadow-pixel text-center">
+                        <div className="w-20 h-20 bg-brand-cyan/10 border-2 border-brand-cyan text-brand-cyan flex items-center justify-center mx-auto mb-6">
                             <UserCircle size={40} />
                         </div>
-                        <h2 className="text-2xl font-bold mb-3 text-zinc-900 dark:text-white">Still here?</h2>
-                        <p className="text-zinc-600 dark:text-zinc-400 mb-8 text-sm leading-relaxed">You've been inactive for 15 minutes. Click below to keep your session active.</p>
+                        <h2 className="text-2xl font-black mb-3 text-white uppercase tracking-tighter">Still here?</h2>
+                        <p className="text-gray-400 mb-8 text-xs font-bold uppercase tracking-widest">Session timeout in progress</p>
                         <button
                             onClick={resetTimeout}
-                            className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-8 py-3.5 rounded-xl font-semibold hover:from-blue-700 hover:to-indigo-700 transition-all w-full shadow-lg hover:shadow-xl transform hover:scale-[1.02] active:scale-[0.98]"
+                            className="bg-brand-purple text-white px-8 py-3.5 font-bold uppercase tracking-widest hover:bg-brand-pink transition-all w-full shadow-pixel"
                         >
                             I'm Active
                         </button>
@@ -255,174 +268,153 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ toggleTheme, config, 
                 </div>
             )}
 
-            {/* Mobile Header */}
-            <div className="md:hidden fixed top-0 left-0 right-0 h-16 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-lg border-b border-zinc-200 dark:border-zinc-800 flex items-center px-4 z-40 justify-between shadow-sm">
-                <div className="flex items-center gap-3">
+            {/* Desktop Sidebar (Reskinned) */}
+            <div className={`hidden md:flex w-72 h-screen flex-col border-r-2 border-border bg-background z-20`}>
+                 {/* Org Switcher Header */}
+                <div className="p-4 border-b-2 border-border bg-surface">
                     <button
-                        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                        className="p-2 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors"
-                        aria-label="Open menu"
-                        title="Open menu"
+                        onClick={() => setShowAppSelector(true)}
+                        className="w-full flex items-center justify-between p-2 border-2 border-border hover:border-brand-cyan bg-background transition-colors group"
                     >
-                        <Menu />
+                        <div className="flex items-center gap-3">
+                            <div className="w-8 h-8 bg-brand-cyan flex items-center justify-center shadow-pixel-sm">
+                                <span className="font-black text-black">W</span>
+                            </div>
+                            <div className="text-left">
+                                <div className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Project</div>
+                                <div className="text-xs font-bold text-white uppercase group-hover:text-brand-cyan truncate max-w-[120px]">{selectedApp ? selectedApp.name : 'Select App'}</div>
+                            </div>
+                        </div>
+                        <ChevronsUpDown size={14} className="text-gray-500" />
                     </button>
-                    <span className="font-bold text-lg bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">SpectraMonitor</span>
                 </div>
-                <div className="flex gap-1">
+
+                <div className="flex-1 overflow-y-auto py-6 px-4 space-y-1">
+                     <p className="px-5 text-[10px] font-bold text-brand-cyan/70 uppercase tracking-[0.2em] mb-3">:: Monitor</p>
+
+                     {/* If App Selected, show its options, else show selector trigger */}
+                     {selectedApp ? (
+                        <>
+                             {/* Device List integrated here or separate? Original had DeviceList component.
+                                 We will try to reuse DeviceList but wrap/style it or just list devices here manually if simpler.
+                                 Let's keep DeviceList but pass className to style it? Or recreate the list here.
+                                 The prompt says "dont modify logic". DeviceList has logic.
+                                 So I should render DeviceList but maybe it needs styling updates internally.
+                             */}
+                             <DeviceList
+                                appName={selectedApp.name}
+                                appId={selectedApp.id}
+                                devices={devices}
+                                onSelectDevice={handleDeviceSelect}
+                                onDeviceAdded={handleDeviceAdded}
+                                className="bg-transparent shadow-none"
+                                isLoading={isLoadingDevices}
+                                onNavigateBack={() => setShowAppSelector(true)}
+                                // Pass a prop to force "NeoPop" style if I update DeviceList?
+                                // Or rely on global CSS overrides?
+                            />
+                        </>
+                     ) : (
+                        <div className="text-center p-4">
+                            <button onClick={() => setShowAppSelector(true)} className="text-brand-cyan underline uppercase font-bold text-xs">Select App</button>
+                        </div>
+                     )}
+
+                     <div className="my-6 border-t-2 border-border border-dashed mx-4"></div>
+                     <p className="px-5 text-[10px] font-bold text-brand-pink/70 uppercase tracking-[0.2em] mb-3">:: System</p>
+                     <NavItem active={activeTab?.type === 'profile'} icon={UserCircle} label="Profile" onClick={openProfile} />
+                     <NavItem active={showSettings} icon={Settings} label="Settings" onClick={() => setShowSettings(true)} />
+
+                </div>
+
+                 <div className="p-4 border-t-2 border-border bg-surface">
                     <button
-                        onClick={toggleTheme}
-                        className="p-2.5 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors"
-                        aria-label="Toggle theme"
-                        title="Toggle theme"
+                    onClick={() => navigate('/')}
+                    className="w-full flex items-center justify-center gap-3 px-4 py-3 border-2 border-brand-pink/30 text-brand-pink hover:bg-brand-pink hover:text-white hover:border-brand-pink transition-all font-bold text-xs uppercase tracking-widest shadow-none hover:shadow-pixel"
                     >
-                        {config.theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
-                    </button>
-                    <button
-                        onClick={() => setShowSettings(true)}
-                        className="p-2.5 text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg transition-colors"
-                        aria-label="Open settings"
-                        title="Open settings"
-                    >
-                        <Settings size={20} />
+                    <LogOut size={16} />
+                    <span>Exit</span>
                     </button>
                 </div>
             </div>
 
-            {/* Sidebar Container */}
-            <div className={`fixed inset-0 z-50 transform ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'} md:relative md:translate-x-0 md:flex md:flex-row transition-transform duration-300 ease-in-out`}>
-                {/* <Sidebar
-                    apps={apps}
-                    selectedAppId={selectedAppId}
-                    onSelectApp={(id) => { setSelectedAppId(id); }}
-                    onAddApp={() => navigate('/onboarding')}
-                    className="h-full"
-                /> */}
 
-                {selectedApp ? (
-                    <DeviceList
-                        appName={selectedApp.name}
-                        appId={selectedApp.id}
-                        devices={devices}
-                        onSelectDevice={handleDeviceSelect}
-                        onDeviceAdded={handleDeviceAdded}
-                        className="h-full shadow-xl md:shadow-none"
-                        isLoading={isLoadingDevices}
-                        onNavigateBack={() => setShowAppSelector(true)}
-                    />
-                ) : (
-                    <div className="w-80 bg-white dark:bg-black border-r border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-400">
-                        {isLoadingApps ? <div className="w-8 h-8 border-4 border-zinc-300 border-t-[#607AD6] rounded-full animate-spin"></div> : "Select an App"}
+            {/* Main Workspace */}
+            <div className="flex-1 flex flex-col min-w-0 bg-dot-grid pt-14 md:pt-0 relative">
+
+                {/* Mobile Header (Reskinned) */}
+                <div className="md:hidden fixed top-0 left-0 right-0 h-16 bg-surface border-b-2 border-border flex items-center px-4 z-40 justify-between shadow-lg">
+                     <span className="font-black text-white text-lg tracking-tighter uppercase">WATCH<span className="text-brand-purple">DOG</span></span>
+                     <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="text-brand-cyan border-2 border-brand-cyan p-2 active:bg-brand-cyan active:text-black">
+                        {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                    </button>
+                </div>
+
+                 {/* Mobile Sidebar Overlay */}
+                 {isMobileMenuOpen && (
+                    <div className="fixed inset-0 z-50 md:hidden flex">
+                        <div className="w-72 h-full bg-background border-r-2 border-border shadow-2xl overflow-y-auto">
+                             {/* Mobile Sidebar Content - Duplicate of Desktop for now */}
+                             <DeviceList
+                                appName={selectedApp?.name || 'App'}
+                                appId={selectedApp?.id || ''}
+                                devices={devices}
+                                onSelectDevice={handleDeviceSelect}
+                                onDeviceAdded={handleDeviceAdded}
+                                className="bg-transparent"
+                                isLoading={isLoadingDevices}
+                                onNavigateBack={() => setShowAppSelector(true)}
+                            />
+                        </div>
+                        <div className="flex-1 bg-black/90" onClick={() => setIsMobileMenuOpen(false)} />
                     </div>
                 )}
 
-                <div
-                    className="md:hidden absolute inset-0 -z-10 bg-black/50"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    style={{ display: isMobileMenuOpen ? 'block' : 'none' }}
-                ></div>
-            </div>
 
-            {/* Floating Action Buttons */}
-            <div className="hidden md:flex fixed bottom-6 left-6 z-50 flex-col gap-3">
-                <button
-                    onClick={() => setShowGuide(true)}
-                    className="group w-12 h-12 rounded-2xl flex items-center justify-center bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 hover:border-blue-500 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 hover:shadow-lg transition-all transform hover:scale-110 active:scale-95"
-                    title="User Guide"
-                    aria-label="Open user guide"
-                >
-                    <HelpCircle size={20} className="group-hover:animate-pulse" />
-                </button>
-                <button
-                    onClick={openProfile}
-                    className="group w-12 h-12 rounded-2xl flex items-center justify-center bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 hover:border-indigo-500 dark:hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 hover:shadow-lg transition-all transform hover:scale-110 active:scale-95"
-                    title="Profile"
-                    aria-label="Open profile"
-                >
-                    <UserCircle size={20} />
-                </button>
-                <button
-                    onClick={() => setShowSettings(true)}
-                    className="group w-12 h-12 rounded-2xl flex items-center justify-center bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 hover:border-purple-500 dark:hover:border-purple-500 hover:text-purple-600 dark:hover:text-purple-400 hover:shadow-lg transition-all transform hover:scale-110 active:scale-95"
-                    title="Settings"
-                    aria-label="Open settings"
-                >
-                    <Settings size={20} className="group-hover:rotate-90 transition-transform duration-300" />
-                </button>
-            </div>
-
-            {/* Main Workspace */}
-            <div className="flex-1 flex flex-col min-w-0 bg-zinc-50 dark:bg-zinc-950 pt-14 md:pt-0 transition-colors">
-
-                {/* Tabs Bar */}
-                <div className="h-12 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-xl border-b border-zinc-200 dark:border-zinc-800 flex items-end px-4 space-x-2 overflow-x-auto no-scrollbar shadow-sm z-20">
-                    <button
+                {/* Tabs Bar (Reskinned) */}
+                <div className="h-10 bg-background border-b-2 border-border flex items-end px-2 gap-1 overflow-x-auto no-scrollbar z-20">
+                     <button
                         onClick={() => setShowAppSelector(true)}
                         className="
-                            mb-2 px-3 py-1.5 text-xs font-semibold text-zinc-700 dark:text-zinc-300
-                            bg-zinc-100 dark:bg-zinc-900 
-                            hover:bg-zinc-200 dark:hover:bg-zinc-800 
-                            border border-zinc-200 dark:border-zinc-800
-                            active:scale-95
-                            rounded-md flex items-center gap-2 transition-all group
+                            mb-0 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-gray-400
+                            hover:text-brand-cyan
+                            flex items-center gap-2 transition-all group
                         "
                     >
-                        <Layers size={14} className="text-zinc-500 group-hover:text-white transition-colors" />
+                        <Layers size={14} />
                         <span>Apps</span>
                     </button>
-
-                    <div className="h-6 w-[1px] bg-zinc-200 dark:bg-zinc-800 mb-3 mx-2"></div>
+                    <div className="h-4 w-[2px] bg-border mb-3 mx-2"></div>
 
                     {tabs.map((tab) => (
                         <div
                             key={tab.id}
                             onClick={() => setActiveTabId(tab.id)}
                             className={`
-                                group flex items-center min-w-[140px] max-w-[200px] h-9 px-4 rounded-t-lg text-xs cursor-pointer 
-                                border-t border-x transition-all select-none relative
+                                flex items-center min-w-[140px] max-w-[200px] h-8 px-4 text-[10px] font-bold uppercase tracking-widest cursor-pointer
+                                border-t-2 border-x-2 transition-all select-none relative
                                 ${activeTabId === tab.id
-                                    ? `
-                                        bg-white dark:bg-zinc-950 
-                                        text-white font-semibold
-                                        border-zinc-200 dark:border-zinc-800
-                                        border-b-transparent
-                                        mb-[-1px] z-10 
-                                        shadow-[0_-2px_5px_rgba(0,0,0,0.02)]
-                                        before:content-[''] before:absolute before:top-0 before:left-0 before:right-0 before:h-[2px] before:bg-white before:rounded-t-lg
-                                      `
-                                    : `
-                                        bg-zinc-50/50 dark:bg-zinc-900/50 
-                                        border-transparent
-                                        text-zinc-500 dark:text-zinc-400
-                                        hover:bg-zinc-100 dark:hover:bg-zinc-800
-                                        hover:text-zinc-700 dark:hover:text-zinc-300
-                                        mb-1 rounded-lg border-b border-b-transparent
-                                      `
+                                    ? 'bg-[#180a29] border-[#361b54] border-b-[#180a29] text-white -mb-[2px] z-10'
+                                    : 'bg-transparent border-transparent text-gray-500 hover:bg-white/5 hover:text-white'
                                 }
                             `}
                         >
-                            {tab.type === "app-overview" && (
-                                <LayoutDashboard
-                                    size={13}
-                                    className={`mr-2.5 transition-colors ${activeTabId === tab.id ? "text-zinc-300" : "text-zinc-400 group-hover:text-zinc-500"}`}
-                                />
-                            )}
+                             {tab.type === "app-overview" && <LayoutDashboard size={12} className="mr-2 text-brand-purple" />}
+                             {tab.type === "device" && <Smartphone size={12} className="mr-2 text-brand-cyan" />}
+
                             <span className="truncate mr-2 flex-1">{tab.title}</span>
                             <button
                                 onClick={(e) => closeTab(e, tab.id)}
-                                className={`
-                                    p-0.5 rounded-full transition-all
-                                    ${activeTabId === tab.id ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}
-                                    hover:bg-red-500/10 hover:text-red-500 text-zinc-400
-                                `}
+                                className={`hover:text-brand-pink transition-colors`}
                             >
-                                <X size={15} />
+                                <X size={12} />
                             </button>
                         </div>
                     ))}
                 </div>
 
                 {/* Content Area */}
-                <div className="flex-1 relative overflow-hidden bg-white dark:bg-black shadow-inner">
+                <div className="flex-1 relative overflow-hidden bg-background/50 backdrop-blur-sm">
                     {activeTab?.type === 'device' && activeTab.data && (
                         <DeviceSession
                             key={activeTab.id}
@@ -438,9 +430,11 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ toggleTheme, config, 
                         <Dashboard />
                     )}
                     {!activeTab && (
-                        <div className="absolute inset-0 flex flex-col items-center justify-center text-zinc-300 dark:text-zinc-800 pointer-events-none select-none">
-                            <Layers size={96} />
-                            <h1 className="text-4xl font-bold mt-4 tracking-tighter text-zinc-400 dark:text-zinc-700">SpectraMonitor</h1>
+                        <div className="absolute inset-0 flex flex-col items-center justify-center text-zinc-300 dark:text-zinc-800 pointer-events-none select-none opacity-20">
+                             <div className="w-24 h-24 border-4 border-dashed border-brand-purple rounded-full flex items-center justify-center animate-spin-slow">
+                                <Layers size={48} className="text-brand-cyan" />
+                             </div>
+                            <h1 className="text-4xl font-black mt-8 tracking-tighter text-white uppercase">Watchdog</h1>
                         </div>
                     )}
                 </div>

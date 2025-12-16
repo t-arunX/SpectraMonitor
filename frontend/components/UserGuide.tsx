@@ -21,7 +21,7 @@ const UserGuide: React.FC<UserGuideProps> = ({ isOpen, onClose }) => {
                             <Book className="text-[#607AD6]" size={24} />
                         </div>
                         <div>
-                            <h2 className="text-xl font-bold text-zinc-900 dark:text-white">SpectraMonitor User Guide</h2>
+                            <h2 className="text-xl font-bold text-zinc-900 dark:text-white">Watchdog User Guide</h2>
                             <p className="text-sm text-zinc-500 dark:text-zinc-400">Complete documentation for developers & admins</p>
                         </div>
                     </div>
@@ -97,7 +97,7 @@ const UserGuide: React.FC<UserGuideProps> = ({ isOpen, onClose }) => {
                         <Section
                             icon={Settings}
                             title="SDK Integration"
-                            description="How to integrate SpectraMonitor into your mobile application."
+                            description="How to integrate Watchdog into your mobile application."
                         >
                             <div className="bg-zinc-100 dark:bg-black p-3 rounded-lg mt-2 border border-zinc-200 dark:border-zinc-700 font-mono text-xs text-zinc-600 dark:text-zinc-300">
                                 Spectra.init({'{'}<br />

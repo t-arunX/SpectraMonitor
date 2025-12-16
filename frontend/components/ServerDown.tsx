@@ -9,7 +9,7 @@ const ServerDown: React.FC = () => {
             </div>
             <h1 className="text-3xl font-bold text-zinc-800 dark:text-zinc-100 mb-3">Server Unreachable</h1>
             <p className="text-zinc-600 dark:text-zinc-400 max-w-md mb-8 leading-relaxed">
-                We can't connect to the SpectraMonitor server. It might be down or you might be experiencing network issues.
+                We can't connect to the Watchdog server. It might be down or you might be experiencing network issues.
             </p>
             <button
                 onClick={() => window.location.reload()}

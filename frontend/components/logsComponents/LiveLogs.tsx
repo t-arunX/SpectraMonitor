@@ -120,7 +120,7 @@ const LiveLogViewer: React.FC<LiveLogsViewerProps> = ({
                 <div className="absolute inset-0 flex items-center justify-center">
                     <div
                         className="px-6 py-5 rounded-xl shadow-lg
-        bg-white dark:bg-black 
+        bg-white dark:bg-black
         flex flex-col items-center gap-3"
                     >
 
@@ -139,7 +139,7 @@ const LiveLogViewer: React.FC<LiveLogsViewerProps> = ({
                 <div className="absolute inset-0 flex items-center justify-center">
                     <div
                         className="px-6 py-5 rounded-xl shadow-lg
-        bg-white dark:bg-black 
+        bg-white dark:bg-black
         flex flex-col items-center gap-3"
                     >
                         <Loader2 className="w-8 h-8 text-indigo-600 dark:text-indigo-400 animate-spin" />
@@ -163,10 +163,10 @@ const LiveLogViewer: React.FC<LiveLogsViewerProps> = ({
 
     return (
         <div className="flex h-full">
-            <div className="relative flex flex-col w-full h-full 
-      bg-white dark:bg-zinc-950 
-      text-zinc-800 dark:text-zinc-200 
-      border border-zinc-300 dark:border-zinc-800 
+            <div className="relative flex flex-col w-full h-full
+      bg-white dark:bg-zinc-950
+      text-zinc-800 dark:text-zinc-200
+      border border-zinc-300 dark:border-zinc-800
       rounded-lg shadow-sm overflow-hidden">
 
                 {/* Clear confirmation */}
@@ -207,8 +207,8 @@ const LiveLogViewer: React.FC<LiveLogsViewerProps> = ({
                 )}
 
                 {/* Toolbar */}
-                <div className="flex items-center justify-between px-2 py-2 
-        bg-zinc-100 dark:bg-zinc-950 
+                <div className="flex items-center justify-between px-2 py-2
+        bg-zinc-100 dark:bg-zinc-950
         border-b border-zinc-300 dark:border-zinc-800">
 
                     {/* Left controls */}
@@ -220,10 +220,10 @@ const LiveLogViewer: React.FC<LiveLogsViewerProps> = ({
                             <input
                                 type="text"
                                 placeholder="Filter logs…"
-                                className="bg-white dark:bg-black 
+                                className="bg-white dark:bg-black
                 text-zinc-700 dark:text-zinc-200
-                border border-zinc-300 dark:border-zinc-700 
-                placeholder:text-zinc-400 dark:placeholder:text-zinc-500 
+                border border-zinc-300 dark:border-zinc-700
+                placeholder:text-zinc-400 dark:placeholder:text-zinc-500
                 text-xs pl-7 pr-2 py-1.5 rounded-md
                 w-52 md:w-64"
                                 value={filter}
@@ -471,15 +471,15 @@ const SessionSidebar: React.FC<Props> = ({
     const [sessions, setSessions] = useState<SessionCard[]>([]);
     return (
         <div className="
-        w-72 h-full bg-white dark:bg-black 
-        border-r border-zinc-200 dark:border-zinc-800 
+        w-72 h-full bg-white dark:bg-black
+        border-r border-zinc-200 dark:border-zinc-800
         flex flex-col
     ">
 
             {/* Header */}
             <div className="
-        flex items-center justify-between 
-        px-4 py-3 
+        flex items-center justify-between
+        px-4 py-3
         border-b border-zinc-200 dark:border-zinc-800
         bg-white dark:bg-black/80
       ">
@@ -491,9 +491,9 @@ const SessionSidebar: React.FC<Props> = ({
                 <button
                     onClick={onNewSession}
                     className="
-            p-1.5 rounded-md 
-            bg-zinc-200/60 dark:bg-zinc-800 
-            hover:bg-zinc-300 dark:hover:bg-zinc-700 
+            p-1.5 rounded-md
+            bg-zinc-200/60 dark:bg-zinc-800
+            hover:bg-zinc-300 dark:hover:bg-zinc-700
             transition-colors
           "
                 >
@@ -552,7 +552,7 @@ const SessionSidebar: React.FC<Props> = ({
                             {/* Preview text */}
                             <p
                                 className={`
-            text-xs mt-1 line-clamp-2 leading-snug 
+            text-xs mt-1 line-clamp-2 leading-snug
             ${isActive ? "text-indigo-100" : "text-zinc-500 dark:text-zinc-400"}
           `}
                             >
